@@ -10,10 +10,14 @@ export default defineNuxtPlugin((nuxtApp) => {
         observer = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
+              const rect = entry.boundingClientRect;
+
               if (entry.isIntersecting) {
                 entry.target.classList.add("is-visible");
               } else {
-                entry.target.classList.remove("is-visible");
+                if (rect.top > 0) {
+                  entry.target.classList.remove("is-visible");
+                }
               }
             }
           },

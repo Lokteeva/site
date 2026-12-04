@@ -46,63 +46,12 @@
 }
 
 /* ============================================
-   Typography Scale
+   Display — только здесь, аналогов в global нет
    ============================================ */
-
-/* H1 — Onest Bold 60px */
-.typo-h1 {
-  font-family: 'Onest', sans-serif;
-  font-weight: 700;
-  font-size: 60px;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-}
-
-/* H2 — Onest Bold 40px */
-.typo-h2 {
-  font-family: 'Onest', sans-serif;
-  font-weight: 700;
-  font-size: 40px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-/* H3 — Onest Medium 32px */
-.typo-h3 {
-  font-family: 'Onest', sans-serif;
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-/* H4 — Onest Medium 24px */
-.typo-h4 {
-  font-family: 'Onest', sans-serif;
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 1.25;
-}
-
-/* Body — Onest Regular 18px */
-.typo-body {
-  font-family: 'Onest', sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-/* Caption — NT Somic Regular 16px */
-.typo-caption {
-  font-family: 'NT Somic', sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
-}
 
 /* Display Large — NEOPIXEL 88px */
 .typo-display-lg {
-  font-family: 'NEOPIXEL', sans-serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 88px;
   line-height: 1;
@@ -110,14 +59,14 @@
 
 /* Display Medium — NEOPIXEL 56px */
 .typo-display-md {
-  font-family: 'NEOPIXEL', sans-serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 56px;
   line-height: 1.05;
 }
 
 /* ============================================
-   Typography Showcase
+   Typography Showcase (Storybook)
    ============================================ */
 .typography-showcase {
   display: flex;
@@ -126,7 +75,7 @@
 }
 
 .typography-showcase__section {
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border-default);
   padding-bottom: 2rem;
 }
 
@@ -135,12 +84,12 @@
 }
 
 .typography-showcase__label {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-caption);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #94a3b8;
+  color: var(--color-text-body-subtle);
   margin-bottom: 1rem;
 }
 
@@ -149,7 +98,7 @@
 }
 
 .typography-showcase__meta {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 13px;
-  color: #64748b;
+  color: var(--color-text-body-subtle);
 }

@@ -1,29 +1,6 @@
 /* ============================================
    GLOBAL — CSS Variables + общие стили
    ============================================ */
-
-/* Reset */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  color: var(--color-text-heading);
-  background-color: var(--color-bg);
-}
-
-body {
-  padding: 0;
-}
-
 :root {
   /* Colors */
   --color-text-heading: #101828;
@@ -52,6 +29,28 @@ body {
   --font-display: "NEOPIXEL", sans-serif;
 }
 
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  color: var(--color-text-heading);
+  background-color: var(--color-bg);
+}
+
+body {
+  padding: 0;
+}
+
 /* ---------- Mobile (max-width: 393px) ---------- */
 @media (max-width: 393px) {
   :root {
@@ -72,6 +71,118 @@ body {
     --space-sm: 14px;
     --space-xs: 8px;
   }
+}
+
+/* ---------- Utilities ---------- */
+
+/* Выравнивание */
+.center {
+  text-align: center;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.flex {
+  display: flex;
+}
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Отступы — цифра = значение в px, на мобильных автоматически сжимается через токены */
+.mt-8 {
+  margin-top: var(--space-xs);
+}
+.mt-16 {
+  margin-top: var(--space-sm);
+}
+.mt-24 {
+  margin-top: var(--space-md);
+}
+.mt-45 {
+  margin-top: var(--space-lg);
+}
+.mt-50 {
+  margin-top: var(--space-xl);
+}
+
+.mb-8 {
+  margin-bottom: var(--space-xs);
+}
+.mb-16 {
+  margin-bottom: var(--space-sm);
+}
+.mb-24 {
+  margin-bottom: var(--space-md);
+}
+.mb-45 {
+  margin-bottom: var(--space-lg);
+}
+.mb-50 {
+  margin-bottom: var(--space-xl);
+}
+
+.gap-8 {
+  gap: var(--space-xs);
+}
+.gap-16 {
+  gap: var(--space-sm);
+}
+.gap-24 {
+  gap: var(--space-md);
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn--outline {
+  background: var(--color-bg-white);
+  color: var(--color-text-heading);
+  border: 1px solid var(--color-border-default);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-text-heading);
+}
+
+.btn--primary {
+  background: var(--color-bg-brand);
+  color: var(--color-bg-white);
+  border: none;
+}
+
+.btn--primary:hover {
+  filter: brightness(1.1);
 }
 
 /* ---------- Typography classes ---------- */
@@ -208,13 +319,13 @@ body {
 
 /* ---------- Scroll animations ---------- */
 @keyframes fade-in-up {
-  from {
+  0% {
+    transform: translateY(100px);
     opacity: 0;
-    transform: translateY(30px);
   }
-  to {
-    opacity: 1;
+  100% {
     transform: translateY(0);
+    opacity: 1;
   }
 }
 
@@ -223,7 +334,7 @@ body {
 }
 
 .fade-in.is-visible {
-  animation: fade-in-up 0.6s ease-out both;
+  animation: fade-in-up 0.8s ease-in both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
@@ -236,4 +347,3 @@ body {
     animation: none;
   }
 }
-
