@@ -1,0 +1,155 @@
+/* ============================================
+   TYPOGRAPHY — Fonts & Styles
+   ============================================ */
+
+/* ---------- Onest (local files) ---------- */
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- NEOPIXEL (local file) ---------- */
+@font-face {
+  font-family: 'NEOPIXEL';
+  src: url('/fonts/NEOPIXEL-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- NT Somic ---------- */
+@font-face {
+  font-family: 'NT Somic';
+  src: url('/fonts/NTSomic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================
+   Typography Scale
+   ============================================ */
+
+/* H1 — Onest Bold 60px */
+.typo-h1 {
+  font-family: 'Onest', sans-serif;
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* H2 — Onest Bold 40px */
+.typo-h2 {
+  font-family: 'Onest', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* H3 — Onest Medium 32px */
+.typo-h3 {
+  font-family: 'Onest', sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* H4 — Onest Medium 24px */
+.typo-h4 {
+  font-family: 'Onest', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+/* Body — Onest Regular 18px */
+.typo-body {
+  font-family: 'Onest', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Caption — NT Somic Regular 16px */
+.typo-caption {
+  font-family: 'NT Somic', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Display Large — NEOPIXEL 88px */
+.typo-display-lg {
+  font-family: 'NEOPIXEL', sans-serif;
+  font-weight: 400;
+  font-size: 88px;
+  line-height: 1;
+}
+
+/* Display Medium — NEOPIXEL 56px */
+.typo-display-md {
+  font-family: 'NEOPIXEL', sans-serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.05;
+}
+
+/* ============================================
+   Typography Showcase
+   ============================================ */
+.typography-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.typography-showcase__section {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 2rem;
+}
+
+.typography-showcase__section:last-child {
+  border-bottom: none;
+}
+
+.typography-showcase__label {
+  font-family: 'Onest', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.typography-showcase__sample {
+  margin-bottom: 0.5rem;
+}
+
+.typography-showcase__meta {
+  font-family: 'Onest', sans-serif;
+  font-size: 13px;
+  color: #64748b;
+}
