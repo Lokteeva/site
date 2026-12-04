@@ -4,16 +4,16 @@
       <h2 class="text-h4 text-heading">UI Colors</h2>
       <div class="colors__grid">
         <div
-          v-for="(value, key) in colors"
-          :key="key"
+          v-for="color in colorList"
+          :key="color.key"
           class="card color-card"
         >
-          <div class="color-card__swatch" :style="{ backgroundColor: value }">
-            <span class="color-card__hex text-heading">{{ value }}</span>
+          <div class="color-card__swatch" :style="{ backgroundColor: `var(--color-${color.var})` }">
+            <span class="color-card__hex text-heading">{{ color.value }}</span>
           </div>
           <div class="color-card__info">
-            <div class="color-card__name text-heading">{{ key }}</div>
-            <div class="color-card__value text-body-subtle">{{ value }}</div>
+            <div class="color-card__name text-heading">{{ color.label }}</div>
+            <div class="color-card__value text-body-subtle">var(--color-{{ color.var }})</div>
           </div>
         </div>
       </div>
@@ -22,20 +22,30 @@
 </template>
 
 <script setup lang="ts">
-import { uiColors } from '~/components/ui-kit/tokens/colors'
-
-const colors = uiColors
+const colorList = [
+  { key: 'textHeading', var: 'text-heading', label: 'textHeading', value: '#101828' },
+  { key: 'textBody', var: 'text-body', label: 'textBody', value: '#4A5565' },
+  { key: 'textBodySubtle', var: 'text-body-subtle', label: 'textBodySubtle', value: '#6A7282' },
+  { key: 'bgBrand', var: 'bg-brand', label: 'bgBrand', value: '#1F50FE' },
+  { key: 'orange500', var: 'orange-500', label: 'orange500', value: '#FF5A1F' },
+  { key: 'gray900', var: 'gray-900', label: 'gray900', value: '#101828' },
+  { key: 'bgWhite', var: 'bg-white', label: 'bgWhite', value: '#FFFFFF' },
+  { key: 'borderDefault', var: 'border-default', label: 'borderDefault', value: '#E5E7EB' },
+  { key: 'cardGraphite', var: 'card-graphite', label: 'cardGraphite', value: '#5D5D5D' },
+  { key: 'cardGray', var: 'card-gray', label: 'cardGray', value: '#797979' },
+  { key: 'bgNeutralSecondarySoft', var: 'bg-neutral-soft', label: 'bgNeutralSecondarySoft', value: '#F9FAFB' },
+]
 </script>
 
 <style scoped>
 .colors__section {
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-xl);
 }
 
 .colors__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
+  gap: var(--space-md);
 }
 
 .color-card__swatch {
@@ -43,12 +53,12 @@ const colors = uiColors
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0.5rem;
+  padding: var(--space-xs);
   position: relative;
 }
 
 .color-card__hex {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.9);
@@ -57,19 +67,19 @@ const colors = uiColors
 }
 
 .color-card__info {
-  padding: 0.75rem 1rem;
-  border-top: 1px solid #E5E7EB;
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--color-border-default);
 }
 
 .color-card__name {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-xs);
 }
 
 .color-card__value {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
 }
 </style>

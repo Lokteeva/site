@@ -19,7 +19,7 @@ import UiKitSidebar from '~/components/ui-kit/Sidebar.vue'
 
 .storybook-layout__content {
   flex: 1;
-  padding: 3rem;
+  padding: var(--space-xl);
   max-width: 960px;
   overflow-y: auto;
 }

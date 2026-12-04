@@ -1,5 +1,8 @@
 <template>
-  <UiKitTypographyShowcase />
+  <div>
+    <h1 class="text-h3 text-heading">Типографика</h1>
+    <UiKitTypographyShowcase />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -9,3 +12,9 @@ definePageMeta({
   layout: 'storybook',
 })
 </script>
+
+<style scoped>
+h1 {
+  margin-bottom: var(--space-lg);
+}
+</style>

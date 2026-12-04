@@ -54,9 +54,9 @@
 
 <style scoped>
 .typography__section {
-  border-bottom: 1px solid #E5E7EB;
-  padding-bottom: 2rem;
-  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border-default);
+  padding-bottom: var(--space-lg);
+  margin-bottom: var(--space-lg);
 }
 
 .typography__section:last-child {
@@ -65,6 +65,6 @@
 }
 
 .typography__sample {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-xs);
 }
 </style>

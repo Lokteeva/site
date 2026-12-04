@@ -30,21 +30,21 @@ onMounted(() => {
 
 <style scoped>
 .icons__section {
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-xl);
 }
 
 .icons__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 1rem;
+  gap: var(--space-md);
 }
 
 .icon-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1.5rem;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
   transition: box-shadow 0.15s;
 }
 
@@ -55,11 +55,11 @@ onMounted(() => {
 .icon-card__svg {
   width: 32px;
   height: 32px;
-  color: #101828;
+  color: var(--color-text-heading);
 }
 
 .icon-card__name {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   text-align: center;
   word-break: break-word;

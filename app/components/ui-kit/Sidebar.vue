@@ -37,8 +37,8 @@ function isActive(path: string): boolean {
 .sidebar {
   width: 240px;
   min-width: 240px;
-  border-right: 1px solid #E5E7EB;
-  padding: 1.5rem 0;
+  border-right: 1px solid var(--color-border-default);
+  padding: var(--space-lg) 0;
   height: 100vh;
   position: sticky;
   top: 0;
@@ -48,30 +48,30 @@ function isActive(path: string): boolean {
 .sidebar__nav {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-xs);
 }
 
 .sidebar__link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 1.5rem;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
   text-decoration: none;
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 500;
-  color: #4A5565;
+  color: var(--color-text-body);
   transition: background-color 0.15s, color 0.15s;
 }
 
 .sidebar__link:hover {
-  background-color: #F9FAFB;
-  color: #101828;
+  background-color: var(--color-bg-neutral-soft);
+  color: var(--color-text-heading);
 }
 
 .sidebar__link--active {
   background-color: #f0f4ff;
-  color: #1F50FE;
+  color: var(--color-bg-brand);
   font-weight: 600;
 }
 

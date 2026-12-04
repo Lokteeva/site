@@ -12,3 +12,9 @@ definePageMeta({
   layout: 'storybook',
 })
 </script>
+
+<style scoped>
+h1 {
+  margin-bottom: var(--space-lg);
+}
+</style>

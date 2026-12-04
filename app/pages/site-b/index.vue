@@ -4,12 +4,14 @@
     <p class="text-body text-body-subtle">Главная страница сайта B</p>
 
     <section class="demo-section">
-    123
+      <h2 class="text-h4 text-heading">Примеры из UI-kit</h2>
+      <ColorsShowcase />
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import ColorsShowcase from '~/components/ui-kit/ColorsShowcase.vue'
 
 definePageMeta({
   layout: 'site-b',
@@ -18,8 +20,8 @@ definePageMeta({
 
 <style scoped>
 .demo-section {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid #E5E7EB;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-default);
 }
 </style>

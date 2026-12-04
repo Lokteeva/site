@@ -22,12 +22,12 @@
 .site-layout__header {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 2rem;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
 }
 
 .site-layout__main {
-  padding: 2rem;
+  padding: var(--space-md);
   max-width: 960px;
   margin: 0 auto;
 }

@@ -2,24 +2,81 @@
    GLOBAL — CSS Variables + общие стили
    ============================================ */
 
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  color: var(--color-text-heading);
+  background-color: var(--color-bg);
+}
+
+body {
+  padding: var(--space-lg, --space-xl);
+}
+
 :root {
   /* Colors */
   --color-text-heading: #101828;
-  --color-text-body: #4A5565;
-  --color-text-body-subtle: #6A7282;
-  --color-bg-brand: #1F50FE;
-  --color-orange-500: #FF5A1F;
+  --color-text-body: #4a5565;
+  --color-text-body-subtle: #6a7282;
+  --color-bg: #f0f0f0;
+  --color-bg-brand: #1f50fe;
+  --color-bg-white: #ffffff;
+  --color-bg-neutral-soft: #f9fafb;
+  --color-orange-500: #ff5a1f;
   --color-gray-900: #101828;
-  --color-bg-white: #FFFFFF;
-  --color-border-default: #E5E7EB;
-  --color-card-graphite: #5D5D5D;
+  --color-border-default: #e5e7eb;
+  --color-card-graphite: #5d5d5d;
   --color-card-gray: #797979;
-  --color-bg-neutral-soft: #F9FAFB;
+
+  /* Spacing */
+  --space-xl: 50px;
+  --space-lg: 45px;
+  --space-md: 24px;
+  --space-sm: 16px;
+  --space-xs: 8px;
+
+  /* Typography */
+  --font-heading: "Onest", sans-serif;
+  --font-caption: "NT Somic", sans-serif;
+  --font-display: "NEOPIXEL", sans-serif;
+}
+
+/* ---------- Mobile (max-width: 393px) ---------- */
+@media (max-width: 393px) {
+  :root {
+    --space-xl: 20px;
+    --space-lg: 20px;
+    --space-md: 16px;
+    --space-sm: 12px;
+    --space-xs: 8px;
+  }
+}
+
+/* ---------- Tablet (max-width: 768px) ---------- */
+@media (max-width: 768px) {
+  :root {
+    --space-xl: 32px;
+    --space-lg: 28px;
+    --space-md: 20px;
+    --space-sm: 14px;
+    --space-xs: 8px;
+  }
 }
 
 /* ---------- Typography classes ---------- */
 .text-h1 {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 60px;
   line-height: 1.1;
@@ -27,7 +84,7 @@
 }
 
 .text-h2 {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 40px;
   line-height: 1.15;
@@ -35,7 +92,7 @@
 }
 
 .text-h3 {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: 32px;
   line-height: 1.2;
@@ -43,28 +100,28 @@
 }
 
 .text-h4 {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: 24px;
   line-height: 1.25;
 }
 
 .text-body {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-weight: 400;
   font-size: 18px;
   line-height: 1.6;
 }
 
 .text-caption {
-  font-family: 'NT Somic', sans-serif;
+  font-family: var(--font-caption);
   font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
 }
 
 .text-label {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -72,7 +129,7 @@
 }
 
 .text-link {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -84,18 +141,38 @@
 }
 
 /* ---------- Color utility classes ---------- */
-.text-heading { color: var(--color-text-heading); }
-.text-body { color: var(--color-text-body); }
-.text-body-subtle { color: var(--color-text-body-subtle); }
-.text-brand { color: var(--color-bg-brand); }
-.text-orange { color: var(--color-orange-500); }
-.text-white { color: var(--color-bg-white); }
+.text-heading {
+  color: var(--color-text-heading);
+}
+.text-body {
+  color: var(--color-text-body);
+}
+.text-body-subtle {
+  color: var(--color-text-body-subtle);
+}
+.text-brand {
+  color: var(--color-bg-brand);
+}
+.text-orange {
+  color: var(--color-orange-500);
+}
+.text-white {
+  color: var(--color-bg-white);
+}
 
-.bg-brand { background-color: var(--color-bg-brand); }
-.bg-white { background-color: var(--color-bg-white); }
-.bg-neutral-soft { background-color: var(--color-bg-neutral-soft); }
+.bg-brand {
+  background-color: var(--color-bg-brand);
+}
+.bg-white {
+  background-color: var(--color-bg-white);
+}
+.bg-neutral-soft {
+  background-color: var(--color-bg-neutral-soft);
+}
 
-.border-default { border-color: var(--color-border-default); }
+.border-default {
+  border-color: var(--color-border-default);
+}
 
 /* ---------- Common components ---------- */
 .card {
