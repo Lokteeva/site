@@ -205,3 +205,35 @@ body {
   margin-left: calc(-1 * var(--space-xl));
   margin-right: calc(-1 * var(--space-xl));
 }
+
+/* ---------- Scroll animations ---------- */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+}
+
+.fade-in.is-visible {
+  animation: fade-in-up 0.6s ease-out both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* уважаем настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+  }
+  .fade-in.is-visible {
+    animation: none;
+  }
+}
+

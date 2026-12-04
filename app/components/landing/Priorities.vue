@@ -1,9 +1,14 @@
 <template>
   <section id="priorities" class="landing-section">
-    <div class="landing-section__inner">
+    <div v-reveal class="landing-section__inner fade-in">
       <h2 class="text-h2 text-heading">Приоритеты</h2>
       <div class="priorities__list">
-        <div v-for="i in 5" :key="i" class="priorities__item">
+        <div
+          v-for="i in 5"
+          :key="i"
+          v-reveal
+          class="priorities__item fade-in"
+        >
           <div class="text-h4 text-heading">Приоритет {{ i }}</div>
           <p class="text-body text-body-subtle" style="margin-top: var(--space-sm);">
             Описание приоритета.

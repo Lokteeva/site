@@ -1,28 +1,30 @@
 <template>
   <section id="stats" class="landing-section landing-section--alt">
-    <div class="landing-section__inner">
+    <div v-reveal class="landing-section__inner fade-in">
       <h2 class="text-h2 text-heading">Статистика</h2>
       <div class="stats__grid">
-        <div class="stats__card">
-          <div class="text-h1 text-brand">10+</div>
-          <div class="text-body text-body-subtle">Лет на рынке</div>
-        </div>
-        <div class="stats__card">
-          <div class="text-h1 text-brand">500+</div>
-          <div class="text-body text-body-subtle">Клиентов</div>
-        </div>
-        <div class="stats__card">
-          <div class="text-h1 text-brand">50+</div>
-          <div class="text-body text-body-subtle">Сотрудников</div>
-        </div>
-        <div class="stats__card">
-          <div class="text-h1 text-brand">1M+</div>
-          <div class="text-body text-body-subtle">Пользователей</div>
+        <div
+          v-for="stat in stats"
+          :key="stat.label"
+          v-reveal
+          class="stats__card fade-in"
+        >
+          <div class="text-h1 text-brand">{{ stat.value }}</div>
+          <div class="text-body text-body-subtle">{{ stat.label }}</div>
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+const stats = [
+  { value: "10+", label: "Лет на рынке" },
+  { value: "500+", label: "Клиентов" },
+  { value: "50+", label: "Сотрудников" },
+  { value: "1M+", label: "Пользователей" },
+];
+</script>
 
 <style scoped>
 .landing-section--alt {

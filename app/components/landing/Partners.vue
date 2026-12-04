@@ -1,9 +1,14 @@
 <template>
   <section id="partners" class="landing-section">
-    <div class="landing-section__inner">
+    <div v-reveal class="landing-section__inner fade-in">
       <h2 class="text-h2 text-heading">Партнёры</h2>
       <div class="partners__grid">
-        <div v-for="i in 6" :key="i" class="partners__item card">
+        <div
+          v-for="i in 6"
+          :key="i"
+          v-reveal
+          class="partners__item card fade-in"
+        >
           <div class="text-body-subtle" style="text-align: center; padding: var(--space-md);">
             Партнер {{ i }}
           </div>

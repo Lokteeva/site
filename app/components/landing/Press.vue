@@ -1,9 +1,14 @@
 <template>
   <section id="press" class="landing-section">
-    <div class="landing-section__inner">
+    <div v-reveal class="landing-section__inner fade-in">
       <h2 class="text-h2 text-heading">О нас пишут</h2>
       <div class="press__grid">
-        <div v-for="i in 3" :key="i" class="card press-card">
+        <div
+          v-for="i in 3"
+          :key="i"
+          v-reveal
+          class="card press-card fade-in"
+        >
           <p class="text-body text-body" style="font-style: italic; margin-top: var(--space-sm);">
             «Цитата из СМИ о нашей компании.»
           </p>

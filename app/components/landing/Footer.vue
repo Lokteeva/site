@@ -1,13 +1,18 @@
 <template>
-  <footer class="landing-footer landing-footer--full">
+  <footer v-reveal class="landing-footer landing-footer--full fade-in">
     <div class="landing-footer__inner">
       <div class="text-h4 text-heading">Logo</div>
       <div class="landing-footer__links">
-        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="text-body text-body-subtle">
+        <NuxtLink
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          class="text-body text-body-subtle"
+        >
           {{ link.label }}
         </NuxtLink>
       </div>
-      <div class="text-body-subtle" style="margin-top: var(--space-md);">
+      <div class="text-body-subtle" style="margin-top: var(--space-md)">
         © 2026 Все права защищены
       </div>
     </div>
@@ -16,11 +21,11 @@
 
 <script setup lang="ts">
 const links = [
-  { to: '/', label: 'Главная' },
-  { to: '/site-a', label: 'Site A' },
-  { to: '/site-b', label: 'Site B' },
-  { to: '/storybook', label: 'Storybook' },
-]
+  { to: "/", label: "Главная" },
+  { to: "/site-a", label: "Site A" },
+  { to: "/site-b", label: "Site B" },
+  { to: "/storybook", label: "Storybook" },
+];
 </script>
 
 <style scoped>
@@ -28,11 +33,6 @@ const links = [
   background: var(--color-text-heading);
   color: var(--color-bg-white);
   padding: var(--space-lg) 0;
-}
-
-.landing-footer--full {
-  margin-left: calc(-1 * var(--space-xl));
-  margin-right: calc(-1 * var(--space-xl));
 }
 
 .landing-footer__inner {
@@ -59,5 +59,10 @@ const links = [
 
 .landing-footer__links a:hover {
   opacity: 1;
+}
+
+.landing-footer--full {
+  margin-left: calc(-1 * var(--space-xl));
+  margin-right: calc(-1 * var(--space-xl));
 }
 </style>

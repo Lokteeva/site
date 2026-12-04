@@ -1,9 +1,14 @@
 <template>
   <section id="advantages" class="landing-section landing-section--full">
-    <div class="landing-section__inner">
+    <div v-reveal class="landing-section__inner fade-in">
       <h2 class="text-h2 text-heading">Преимущества</h2>
       <div class="advantages__grid">
-        <div v-for="i in 4" :key="i" class="advantages__item">
+        <div
+          v-for="i in 4"
+          :key="i"
+          v-reveal
+          class="advantages__item fade-in"
+        >
           <div class="text-h3 text-heading">Преимущество {{ i }}</div>
           <p class="text-body text-body-subtle" style="margin-top: var(--space-sm);">
             Описание преимущества.
