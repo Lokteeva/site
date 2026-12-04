@@ -1,24 +1,25 @@
 <template>
-  <div class="page">
-    <header class="page__header divider--thick">
-      <h1 class="text-h2 text-heading">Главная</h1>
-    </header>
-
-    <main class="page__main">
-    </main>
+  <div class="landing">
+    <LandingHeader />
+    <LandingMain />
+    <LandingAbout />
+    <LandingStats />
+    <LandingPartners />
+    <LandingSolutions />
+    <LandingAdvantages />
+    <LandingCases />
+    <LandingPriorities />
+    <LandingCareer />
+    <LandingPress />
+    <LandingFooter />
   </div>
 </template>
 
+<script setup lang="ts">
+</script>
+
 <style scoped>
-.page {
-
-  height: 100dvh;
-  background: grey;
-}
-
-.page__header {
-  text-align: center;
-  /* margin-bottom: var(--space-lg); */
-  /* padding-bottom: var(--space-md); */
+.landing {
+  min-height: 100vh;
 }
 </style>

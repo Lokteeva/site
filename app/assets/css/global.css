@@ -21,7 +21,7 @@ body {
 }
 
 body {
-  padding: var(--space-lg, --space-xl);
+  padding: 0;
 }
 
 :root {
@@ -198,4 +198,10 @@ body {
 .divider--thick {
   border-bottom-width: 2px;
   border-bottom-color: #e2e8f0;
+}
+
+/* ---------- Full-width sections ---------- */
+.landing-section--full {
+  margin-left: calc(-1 * var(--space-xl));
+  margin-right: calc(-1 * var(--space-xl));
 }
