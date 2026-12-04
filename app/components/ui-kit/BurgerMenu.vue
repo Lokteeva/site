@@ -1,189 +1,256 @@
-<template>
-  <div class="burger">
-    <MotionButton
-      class="burger__button"
-      :class="{ 'burger__button--open': isOpen }"
-      @click="toggle"
-      :whileHover="{ scale: 1.1 }"
-      :whileTap="{ scale: 0.95 }"
-      aria-label="Меню"
-    >
-      <MotionSpan
-        class="burger__line"
-        :variants="lineVariants.top"
-        :animate="isOpen ? 'open' : 'closed'"
-      />
-      <MotionSpan
-        class="burger__line"
-        :variants="lineVariants.middle"
-        :animate="isOpen ? 'open' : 'closed'"
-      />
-      <MotionSpan
-        class="burger__line"
-        :variants="lineVariants.bottom"
-        :animate="isOpen ? 'open' : 'closed'"
-      />
-    </MotionButton>
+<script setup lang="ts">
+import { ref, onMounted } from "vue";
+import { motion, stagger, useDomRef, type MotionProps } from "motion-v";
 
-    <AnimatePresence>
-      <MotionDiv
-        v-if="isOpen"
-        class="burger__overlay"
-        :variants="overlayVariants"
-        :initial="false"
-        :animate="'visible'"
-        :exit="'hidden'"
-        @click="close"
-      >
-        <MotionDiv
-          class="burger__panel"
-          :variants="panelVariants"
-          :initial="false"
-          :animate="'visible'"
-          :exit="'hidden'"
-          :transition="{ type: 'tween', duration: 0.3 }"
-          @click.stop
+const isOpen = ref(false);
+const containerRef = useDomRef();
+const dimensions = ref({ width: 0, height: 0 });
+
+onMounted(() => {
+  if (containerRef.value) {
+    dimensions.value.width = containerRef.value.offsetWidth;
+    dimensions.value.height = containerRef.value.offsetHeight;
+  }
+});
+
+const toggle = () => {
+  isOpen.value = !isOpen.value;
+};
+
+const navVariants: MotionProps["variants"] = {
+  open: {
+    transition: { delayChildren: stagger(0.07, { startDelay: 0.2 }) },
+  },
+  closed: {
+    transition: { delayChildren: stagger(0.05, { from: "last" }) },
+  },
+};
+
+const itemVariants = {
+  open: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      y: { stiffness: 1000, velocity: -100 },
+    },
+  },
+  closed: {
+    y: 50,
+    opacity: 0,
+    transition: {
+      y: { stiffness: 1000 },
+    },
+  },
+};
+
+const sidebarVariants: MotionProps["variants"] = {
+  open: (height: number = 1000) => ({
+    clipPath: `circle(${height * 2 + 200}px at calc(100% - 40px) 40px)`,
+    transition: {
+      type: "spring",
+      stiffness: 20,
+      restDelta: 2,
+    },
+  }),
+  closed: {
+    clipPath: "circle(30px at calc(100% - 40px) 40px)",
+    transition: {
+      delay: 0.2,
+      type: "spring",
+      stiffness: 400,
+      damping: 40,
+    },
+  },
+};
+
+const colors = ["#FF008C", "#D309E1", "#9C1AFF", "#7700FF", "#4400FF"];
+
+
+const items = [
+  { path: '/', label: 'Главная', icon: 'icon-home', color: '#FF008C' },
+  { path: '/search', label: 'Поиск', icon: 'icon-search', color: '#D309E1' },
+  { path: '/favorites', label: 'Избранное', icon: 'icon-heart', color: '#9C1AFF' },
+  { path: '/ratings', label: 'Рейтинги', icon: 'icon-star', color: '#7700FF' },
+  { path: '/tasks', label: 'Задачи', icon: 'icon-check', color: '#4400FF' },
+]
+
+</script>
+
+<template>
+  <div>
+    <motion.nav
+      :initial="false"
+      :animate="isOpen ? 'open' : 'closed'"
+      :custom="dimensions.height"
+      ref="containerRef"
+      class="nav"
+    >
+      <motion.div class="background" :variants="sidebarVariants" />
+
+      <!-- Navigation -->
+      <motion.ul class="list" :variants="navVariants">
+        <motion.li
+          v-for="i in 5"
+          :key="i - 1"
+          class="list-item"
+          :variants="itemVariants"
+          :whilePress="{ scale: 0.95 }"
+          :whileHover="{ scale: 1.1 }"
         >
-          <h3 class="burger__title text-h4 text-heading">Variants</h3>
-          <nav class="burger__nav">
-            <MotionDiv
-              v-for="variant in variants"
-              :key="variant.id"
-              :variants="linkVariants"
-              :initial="false"
-              :animate="'visible'"
-              :transition="{ delay: 0.05 * variant.id, duration: 0.2 }"
-            >
-              <NuxtLink
-                :to="variant.path"
-                class="burger__link"
-                :class="{ 'burger__link--active': variant.active }"
-                @click="close"
-              >
-                {{ variant.label }}
-              </NuxtLink>
-            </MotionDiv>
-          </nav>
-        </MotionDiv>
-      </MotionDiv>
-    </AnimatePresence>
+          <div
+            class="icon-placeholder"
+            :style="{ border: `2px solid ${colors[i - 1]}` }"
+          />
+          <div
+            class="text-placeholder"
+            :style="{ border: `2px solid ${colors[i - 1]}` }"
+          />
+        </motion.li>
+        
+        <motion.li
+          v-for="item in items"
+          :key="item.path"
+          class="list-item"
+          :variants="itemVariants"
+          :whilePress="{ scale: 0.95 }"
+          :whileHover="{ scale: 1.1 }"
+        >
+          <NuxtLink :to="item.path" class="list-link">
+            <span class="list-item__icon" :style="{ color: item.color }">
+              <!-- иконка: SVG, спрайт через <use> или текстовый глиф -->
+              <svg width="20" height="20">
+                <use :href="`sprite.svg#${item.icon}`" />
+              </svg>
+            </span>
+            <span class="list-item__text">{{ item.label }}</span>
+          </NuxtLink>
+        </motion.li>
+
+                <motion.li
+          v-for="item in items"
+          :key="item.path"
+          class="list-item"
+          :variants="itemVariants"
+          :whilePress="{ scale: 0.95 }"
+          :whileHover="{ scale: 1.1 }"
+        >
+          <NuxtLink :to="item.path" class="list-link" @click="toggle()">
+            <span class="list-item__icon" :style="{ color: item.color }">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <use :href="`#${item.icon}`" />
+              </svg>
+            </span>
+            <span class="list-item__text">{{ item.label }}</span>
+          </NuxtLink>
+        </motion.li>
+      </motion.ul>
+
+      <!-- Menu Toggle -->
+      <button class="toggle-container" @click="toggle">
+        <svg width="23" height="23" viewBox="0 0 23 23">
+          <motion.path
+            fill="transparent"
+            stroke-width="3"
+            stroke="hsl(0, 0%, 18%)"
+            stroke-linecap="round"
+            :variants="{
+              closed: { d: 'M 2 2.5 L 20 2.5' },
+              open: { d: 'M 3 16.5 L 17 2.5' },
+            }"
+          />
+          <motion.path
+            fill="transparent"
+            stroke-width="3"
+            stroke="hsl(0, 0%, 18%)"
+            stroke-linecap="round"
+            d="M 2 9.423 L 20 9.423"
+            :variants="{
+              closed: { opacity: 1 },
+              open: { opacity: 0 },
+            }"
+            :transition="{ duration: 0.1 }"
+          />
+          <motion.path
+            fill="transparent"
+            stroke-width="3"
+            stroke="hsl(0, 0%, 18%)"
+            stroke-linecap="round"
+            :variants="{
+              closed: { d: 'M 2 16.346 L 20 16.346' },
+              open: { d: 'M 3 2.5 L 17 16.346' },
+            }"
+          />
+        </svg>
+      </button>
+    </motion.nav>
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref } from 'vue'
-import { MotionButton, MotionSpan, MotionDiv, AnimatePresence } from 'motion-v'
-
-const isOpen = ref(false)
-
-const variants = [
-  { id: 1, label: 'Site A', path: '/site-a', active: true },
-  { id: 2, label: 'Site B', path: '/site-b', active: false },
-]
-
-const lineVariants = {
-  top: {
-    closed: { rotate: 0, y: 0 },
-    open: { rotate: 45, y: 5 },
-  },
-  middle: {
-    closed: { opacity: 1 },
-    open: { opacity: 0 },
-  },
-  bottom: {
-    closed: { rotate: 0, y: 0 },
-    open: { rotate: -45, y: -5 },
-  },
-}
-
-const overlayVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-}
-
-const panelVariants = {
-  hidden: { x: '-100%', opacity: 0 },
-  visible: { x: 0, opacity: 1 },
-}
-
-const linkVariants = {
-  hidden: { x: -20, opacity: 0 },
-  visible: { x: 0, opacity: 1 },
-}
-
-function toggle() {
-  isOpen.value = !isOpen.value
-}
-
-function close() {
-  isOpen.value = false
-}
-</script>
-
 <style scoped>
-.burger {
-  position: fixed;
-  top: var(--space-md);
-  right: var(--space-md);
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--space-xs);
-}
-
-.burger__line {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-text-heading);
-}
-
-.burger__overlay {
+.nav {
   position: fixed;
   top: 0;
-  left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 999;
+  width: 300px;
+  height: 100vh;
+  z-index: 1000;
 }
 
-.burger__panel {
+.background {
+  background-color: var(--color-bg-neutral-soft);
   position: absolute;
   top: 0;
   left: 0;
-  width: 280px;
-  height: 100%;
-  background: var(--color-bg-white);
-  padding: var(--space-lg);
-  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  bottom: 0;
+  width: 300px;
 }
 
-.burger__title {
-  margin-bottom: var(--space-md);
+.toggle-container {
+  outline: none;
+  border: none;
+  cursor: pointer;
+  position: fixed;
+  top: 18px;
+  right: 15px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: transparent;
+  z-index: 1001;
 }
 
-.burger__nav {
+.list {
+  list-style: none;
+  padding: 25px;
+  margin: 0;
+  position: absolute;
+  top: 80px;
+  width: 230px;
+}
+
+.list-item {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  margin-bottom: 20px;
+  cursor: pointer;
 }
 
-.burger__link {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--color-text-body);
-  text-decoration: none;
-  padding: var(--space-xs) 0;
+.icon-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: 40px 0;
+  margin-right: 20px;
 }
 
-.burger__link--active {
-  color: var(--color-bg-brand);
-  font-weight: 600;
+.text-placeholder {
+  border-radius: 5px;
+  width: 200px;
+  height: 20px;
+  flex: 1;
 }
 </style>
