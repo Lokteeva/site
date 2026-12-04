@@ -19,12 +19,17 @@
 const route = useRoute()
 
 const items = [
+  { path: '/storybook', label: 'Главная', icon: '⌂' },
   { path: '/storybook/typography', label: 'Типографика', icon: 'T' },
   { path: '/storybook/colors', label: 'Цвета', icon: '◐' },
+  { path: '/storybook/icons', label: 'Иконки', icon: '★' },
 ]
 
 function isActive(path: string): boolean {
-  return route.path === path
+  if (path === '/storybook') {
+    return route.path === path
+  }
+  return route.path.startsWith(path)
 }
 </script>
 
@@ -32,7 +37,7 @@ function isActive(path: string): boolean {
 .sidebar {
   width: 240px;
   min-width: 240px;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid #E5E7EB;
   padding: 1.5rem 0;
   height: 100vh;
   position: sticky;
@@ -52,15 +57,15 @@ function isActive(path: string): boolean {
   gap: 0.75rem;
   padding: 0.625rem 1.5rem;
   text-decoration: none;
-  color: #4A5565;
   font-family: 'Onest', sans-serif;
   font-size: 14px;
   font-weight: 500;
+  color: #4A5565;
   transition: background-color 0.15s, color 0.15s;
 }
 
 .sidebar__link:hover {
-  background-color: #f9fafb;
+  background-color: #F9FAFB;
   color: #101828;
 }
 
