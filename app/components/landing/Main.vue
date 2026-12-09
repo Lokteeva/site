@@ -86,20 +86,20 @@
 
 <style scoped>
 .landing-main {
-  padding: var(--space-sm);
+  padding: 0 var(--space-xl);
 }
 
 .landing-main__grid {
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: var(--space-sm);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
   border-radius: 16px;
-  padding: var(--space-xl);
+  padding: 60px;
+  margin-right: 10px;
   min-height: 640px;
   display: flex;
   flex-direction: column;
@@ -115,6 +115,8 @@
     ),
     radial-gradient(100% 80% at 80% 100%, #0a2fb8 0%, rgba(10, 47, 184, 0) 60%),
     linear-gradient(180deg, #05070d 0%, #071433 55%, #0a2fb8 100%);
+
+  grid-column: 1 / 4;
 }
 
 .hero__logo {
@@ -198,13 +200,13 @@
 .side {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 10px;
 }
 
 .side-card {
   flex: 1;
   border-radius: 16px;
-  padding: var(--space-lg);
+  padding: 30px;
   background: #1f50fe;
   color: #fff;
   display: flex;
@@ -255,7 +257,6 @@
   color: #0a0f1e;
 }
 
-/* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
   .landing-main__grid {
     grid-template-columns: 1fr;

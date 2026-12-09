@@ -16,20 +16,21 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
+const route = useRoute();
 
 const items = [
-  { path: '/storybook', label: 'Главная', icon: '⌂' },
-  { path: '/storybook/typography', label: 'Типографика', icon: 'T' },
-  { path: '/storybook/colors', label: 'Цвета', icon: '◐' },
-  { path: '/storybook/icons', label: 'Иконки', icon: '★' },
-]
+  { path: "/storybook", label: "Главная", icon: "⌂" },
+  { path: "/storybook/typography", label: "Типографика", icon: "T" },
+  { path: "/storybook/colors", label: "Цвета", icon: "◐" },
+  { path: "/storybook/icons", label: "Иконки", icon: "★" },
+  { path: "/storybook/buttons", label: "Кнопки", icon: "B" },
+];
 
 function isActive(path: string): boolean {
-  if (path === '/storybook') {
-    return route.path === path
+  if (path === "/storybook") {
+    return route.path === path;
   }
-  return route.path.startsWith(path)
+  return route.path.startsWith(path);
 }
 </script>
 
@@ -61,7 +62,9 @@ function isActive(path: string): boolean {
   font-size: 14px;
   font-weight: 500;
   color: var(--color-text-body);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 .sidebar__link:hover {

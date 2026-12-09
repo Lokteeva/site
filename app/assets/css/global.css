@@ -63,7 +63,7 @@ body {
 }
 
 /* ---------- Mobile (max-width: 393px) ---------- */
-@media (max-width: 393px) {
+@media (max-width: 1024px) {
   :root {
     --space-xl: 20px;
     --space-lg: 20px;
@@ -73,16 +73,7 @@ body {
   }
 }
 
-/* ---------- Tablet (max-width: 768px) ---------- */
-@media (max-width: 768px) {
-  :root {
-    --space-xl: 32px;
-    --space-lg: 28px;
-    --space-md: 20px;
-    --space-sm: 14px;
-    --space-xs: 8px;
-  }
-}
+
 
 /* ---------- Utilities ---------- */
 
@@ -338,15 +329,18 @@ body {
   0% {
     transform: translateY(100px);
     opacity: 0;
+    filter: blur(10px);
   }
   100% {
     transform: translateY(0);
     opacity: 1;
+    filter: blur(0);
   }
 }
 
 .fade-in {
   opacity: 0;
+  filter: blur(10px);
 }
 
 .fade-in.is-visible {

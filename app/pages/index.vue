@@ -31,7 +31,6 @@
     var(--grid-margin)
     repeat(var(--grid-cols), minmax(0, 1fr))
     var(--grid-margin);
-  gap: 120px 0;
 }
 
 /* Все секции растягиваются на всю сетку по горизонтали */
@@ -59,13 +58,12 @@
 /* Секции и футер должны быть выше линий */
 .landing > :deep(*) {
   position: relative;
-  z-index: 1;
+  /* z-index: 1; */
 }
 
-@media (max-width: 393px) {
+@media (max-width: 1024px) {
   .landing {
     --grid-cols: 3;
-    gap: 60px 0;
   }
 }
 </style>

@@ -1,4 +1,5 @@
 <template>
+  <NuxtLoadingIndicator color="#1f50fe" :height="3" />
   <NuxtLayout>
     <NuxtPage />
     <div v-html="iconsSprite" />
