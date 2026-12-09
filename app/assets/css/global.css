@@ -16,6 +16,10 @@
   --color-card-graphite: #5d5d5d;
   --color-card-gray: #797979;
 
+  /* не по макету. проверить! */
+  --color-bg-brand-dark: #0a2fb8; /* тёмно-синий для градиентов */
+  --color-ink: #0a0f1e;
+
   /* Dark theme tokens */
   --color-bg-on-dark: #05070d;
   --color-text-on-dark: #f4f6fa;
@@ -25,6 +29,7 @@
   /* Spacing */
   --space-xl: 50px;
   --space-lg: 45px;
+  --space-40: 40px;
   --space-md: 24px;
   --space-sm: 16px;
   --space-xs: 8px;
@@ -38,6 +43,12 @@
   --grid-margin: var(--space-xl);
   --grid-cols: 4;
   --grid-line: rgba(16, 24, 40, 0.2);
+
+  /* Radius */
+  --radius-md: 8px; /* карточки */
+  --radius-lg: 16px; /* крупные блоки лендинга */
+  --radius-xl: 24px; /* полноширинные тёмные секции */
+  --radius-pill: 999px;
 }
 
 /* Reset */
@@ -47,6 +58,14 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+*:focus-visible {
+  outline: 1px solid var(--color-bg-brand);
+}
+
+a {
+  text-decoration: none;
 }
 
 html,
@@ -72,8 +91,6 @@ body {
     --space-xs: 8px;
   }
 }
-
-
 
 /* ---------- Utilities ---------- */
 
@@ -145,46 +162,11 @@ body {
 .gap-24 {
   gap: var(--space-md);
 }
-
-/* Кнопки */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  padding: 14px 28px;
-  border-radius: 999px;
-  font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+.gap-45 {
+  gap: var(--space-lg);
 }
-
-.btn--outline {
-  background: var(--color-bg-white);
-  color: var(--color-text-heading);
-  border: 1px solid var(--color-border-default);
-}
-
-.btn--outline:hover {
-  border-color: var(--color-text-heading);
-}
-
-.btn--primary {
-  background: var(--color-bg-brand);
-  color: var(--color-bg-white);
-  border: none;
-}
-
-.btn--primary:hover {
-  filter: brightness(1.1);
+.gap-50 {
+  gap: var(--space-xl);
 }
 
 /* ---------- Typography classes ---------- */
@@ -388,14 +370,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font-family: var(--font-heading);
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
   color: var(--color-text-on-dark-subtle);
 }
 
 .section-label__icon {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   color: var(--color-bg-brand);
 }
 
@@ -427,4 +410,98 @@ body {
   max-width: none;
   margin: 0 auto;
   padding: 0 var(--space-xl);
+}
+
+
+/*  */
+.max-content {
+  width: max-content;
+}
+
+.center {
+  display: grid;
+  place-content: center;
+}
+
+.spread {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.rotate90 {
+  transform: rotate(90deg);
+}
+
+.rotate180 {
+  transform: rotate(180deg);
+}
+
+.rotate270 {
+  transform: rotate(270deg);
+}
+
+.truncate-cell {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.container {
+  width: 1440px;
+  margin: 0 auto;
+}
+
+.flex {
+  display: flex;
+}
+
+.svg14 {
+  width: 14px;
+  height: 14px;
+  --svg-width: 14px;
+  --svg-height: 14px;
+}
+
+.svg16 {
+  width: 16px;
+  height: 16px;
+  --svg-width: 16px;
+  --svg-height: 16px;
+}
+
+.svg18 {
+  width: 18px;
+  height: 18px;
+  --svg-width: 18px;
+  --svg-height: 18px;
+}
+
+.svg20 {
+  width: 20px;
+  height: 20px;
+  --svg-width: 20px;
+  --svg-height: 20px;
+}
+
+.svg22 {
+  width: 22px;
+  height: 22px;
+  --svg-width: 22px;
+  --svg-height: 22px;
+}
+
+.svg24 {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  min-width: 24px;
+  --svg-width: 24px;
+  --svg-height: 24px;
 }

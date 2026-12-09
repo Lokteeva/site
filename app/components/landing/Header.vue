@@ -9,7 +9,8 @@
           {{ link.label }}
         </NuxtLink>
       </nav>
-      <UiKitBurgerMenu />
+      <!-- переделать потом -->
+      <!-- <UiKitBurgerMenu /> -->
     </div>
   </header>
 </template>

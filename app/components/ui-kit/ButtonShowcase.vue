@@ -1,10 +1,40 @@
 <template>
-  <Button to="/site-a" />
-  <Button to="/site-a" icon="plus" variant="blue" text="Добавить" />
-  <Button to="/about" icon="none" variant="transparent" />
-  <Button to="/site-a" icon="arrow" variant="white" icon-only />
-  <Button to="/site-a" icon="plus" variant="blue" icon-only />
-  <Button to="/site-a" icon="arrow" variant="transparent" icon-only />
+  <div class="buttons-demo">
+    <UiKitButton variant="ghost" to="/site-a">
+      Подробнее
+      <svg class="hero__cta-icon svg24" aria-hidden="true">
+        <use href="#icon-arrow-up" />
+      </svg>
+    </UiKitButton>
+
+    <!-- Только иконка без фона-->
+    <UiKitButton variant="icon">
+      <svg class="hero__cta-icon svg24" aria-hidden="true">
+        <use href="#icon-arrow-up" />
+      </svg>
+    </UiKitButton>
+
+    <!-- Только иконка с фоном-->
+    <UiKitButton to="/site-a" variant="icon-white">
+      <svg class="svg24" aria-hidden="true">
+        <use href="#icon-arrow-up" />
+      </svg>
+    </UiKitButton>
+
+    <!-- Только текст -->
+    <UiKitButton variant="primary">Все вакансии</UiKitButton>
+
+    <!-- С обводкой -->
+    <UiKitButton variant="outline">Подробнее</UiKitButton>
+
+    <!-- Белая (для тёмных фонов) -->
+    <UiKitButton variant="hero">
+      Подробнее
+      <svg class="hero__cta-icon svg24" aria-hidden="true">
+        <use href="#icon-arrow-up" />
+      </svg>
+    </UiKitButton>
+  </div>
 </template>
 
 <style scoped>
