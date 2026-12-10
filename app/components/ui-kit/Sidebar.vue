@@ -58,7 +58,7 @@ function isActive(path: string): boolean {
   gap: var(--space-sm);
   padding: var(--space-xs) var(--space-md);
   text-decoration: none;
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 14px;
   font-weight: 500;
   color: var(--color-text-body);

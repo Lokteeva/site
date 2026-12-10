@@ -252,7 +252,7 @@ const activeId = ref(items[0]?.id ?? null)
   border-radius: 10px;
   background: var(--color-bg-brand);
   color: var(--color-bg-white);
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 12px;
   font-weight: 700;
 }

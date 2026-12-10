@@ -249,7 +249,7 @@ const socials = [
 }
 
 .footer__wordmark-part {
-  font-family: var(--font-heading, sans-serif);
+  font-family: var(--font-onest, sans-serif);
   font-size: clamp(48px, 8.5vw, 120px);
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -285,7 +285,7 @@ const socials = [
 
 .footer__nav-title {
   margin: 0;
-  font-family: var(--font-heading, sans-serif);
+  font-family: var(--font-onest, sans-serif);
   font-size: 17px;
   font-weight: 600;
   color: var(--color-bg-white);
@@ -375,7 +375,7 @@ const socials = [
 .footer__cta-text {
   margin: 0;
   max-width: 26ch;
-  font-family: var(--font-heading, sans-serif);
+  font-family: var(--font-onest, sans-serif);
   font-size: 20px;
   font-weight: 600;
   line-height: 1.3;

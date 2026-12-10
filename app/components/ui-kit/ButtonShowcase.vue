@@ -1,39 +1,93 @@
 <template>
   <div class="buttons-demo">
-    <UiKitButton variant="ghost" to="/site-a">
-      Подробнее
-      <svg class="hero__cta-icon svg24" aria-hidden="true">
-        <use href="#icon-arrow-up" />
-      </svg>
-    </UiKitButton>
+    <!-- Ghost: текст + иконка, без фона -->
+    <div class="buttons-demo__item">
+      <UiKitButton variant="ghost" to="/site-b">
+        Подробнее
+        <svg class="svg24" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>ghost</span>
+    </div>
 
-    <!-- Только иконка без фона-->
-    <UiKitButton variant="icon">
-      <svg class="hero__cta-icon svg24" aria-hidden="true">
-        <use href="#icon-arrow-up" />
-      </svg>
-    </UiKitButton>
+    <!-- Только иконка без фона -->
+    <div class="buttons-demo__item">
+      <UiKitButton variant="icon">
+        <svg class="svg24" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>icon · 44×44</span>
+    </div>
 
-    <!-- Только иконка с фоном-->
-    <UiKitButton to="/site-a" variant="icon-white">
-      <svg class="svg24" aria-hidden="true">
-        <use href="#icon-arrow-up" />
-      </svg>
-    </UiKitButton>
+    <!-- Только иконка с белым фоном -->
+    <div class="buttons-demo__item">
+      <UiKitButton to="/site-b" variant="icon-white">
+        <svg class="svg24" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>icon-white · 44×44</span>
+    </div>
 
     <!-- Только текст -->
-    <UiKitButton variant="primary">Все вакансии</UiKitButton>
+    <div class="buttons-demo__item">
+      <UiKitButton variant="primary">Все вакансии</UiKitButton>
+      <span>primary · lg 60px</span>
+    </div>
 
     <!-- С обводкой -->
-    <UiKitButton variant="outline">Подробнее</UiKitButton>
+    <div class="buttons-demo__item">
+      <UiKitButton variant="outline">Подробнее</UiKitButton>
+      <span>outline · lg 60px</span>
+    </div>
 
     <!-- Белая (для тёмных фонов) -->
-    <UiKitButton variant="hero">
-      Подробнее
-      <svg class="hero__cta-icon svg24" aria-hidden="true">
-        <use href="#icon-arrow-up" />
-      </svg>
-    </UiKitButton>
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitButton variant="hero">
+        Подробнее
+        <svg class="svg14" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>hero · lg 60px</span>
+    </div>
+
+    <!-- Dark: по умолчанию md (40px, обычный регистр) -->
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitButton variant="dark" to="/site-a">Подробнее</UiKitButton>
+      <span>dark · md 40px</span>
+    </div>
+
+    <!-- Dark с иконкой -->
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitButton variant="dark" to="/site-a">
+        Подробнее
+        <svg class="svg14" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>dark + icon · md 40px</span>
+    </div>
+
+    <!-- Dark: sm (38px, uppercase) -->
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitButton variant="dark" size="sm" to="/site-a">
+        Подробнее
+      </UiKitButton>
+      <span>dark · sm 38px</span>
+    </div>
+
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitButton variant="dark" size="sm" to="/site-a">
+        Подробнее
+        <svg class="svg14" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>dark · sm 38px</span>
+    </div>
   </div>
 </template>
 
@@ -50,12 +104,12 @@
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-md);
-  background: var(--color-bg-neutral-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-card-gray);
 }
 
 .buttons-demo__item span {
   font-size: 12px;
-  color: var(--color-text-body-subtle);
+  color: var(--color-text-body);
 }
 </style>

@@ -51,7 +51,7 @@
 
 /* Display Large — NEOPIXEL 88px */
 .typo-display-lg {
-  font-family: var(--font-display);
+  font-family: var(--font-neo);
   font-weight: 400;
   font-size: 88px;
   line-height: 1;
@@ -59,7 +59,7 @@
 
 /* Display Medium — NEOPIXEL 56px */
 .typo-display-md {
-  font-family: var(--font-display);
+  font-family: var(--font-neo);
   font-weight: 400;
   font-size: 56px;
   line-height: 1.05;
@@ -84,7 +84,7 @@
 }
 
 .typography-showcase__label {
-  font-family: var(--font-caption);
+  font-family: var(--font-somic);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -98,7 +98,7 @@
 }
 
 .typography-showcase__meta {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 13px;
   color: var(--color-text-body-subtle);
 }

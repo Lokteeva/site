@@ -19,13 +19,16 @@
 
 <style scoped>
 .landing {
-  /* Сетка: край — 50px, 4 равные колонки, край — 50px */
+  /* Сетка: край — минимум 50px, 4 равные колонки, край — минимум 50px */
   --grid-margin: var(--space-xl); /* 50px десктоп, 20px мобильные */
   --grid-cols: 4;
   --grid-line: rgba(16, 24, 40, 0.2); /* цвет вертикальных линий */
+  --landing-max-width: 1440px; /* общая ширина макета вместе с краями */
 
   position: relative;
   min-height: 100vh;
+  max-width: var(--landing-max-width);
+  margin: 0 auto;
   display: grid;
   grid-template-columns:
     var(--grid-margin)

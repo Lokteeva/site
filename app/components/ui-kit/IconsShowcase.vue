@@ -59,7 +59,7 @@ onMounted(() => {
 }
 
 .icon-card__name {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 12px;
   text-align: center;
   word-break: break-word;

@@ -43,7 +43,7 @@
             Analyst Days по системному и бизнес-анализу в Санкт-Петербурге.
           </p>
           <div class="side-card__footer">
-            <UiKitButton to="/site-a" variant="icon-white">
+            <UiKitButton to="/hr" variant="icon-white">
               <svg class="svg24" aria-hidden="true">
                 <use href="#icon-arrow-up" />
               </svg>
@@ -105,7 +105,7 @@
     radial-gradient(100% 80% at 80% 100%, #0a2fb8 0%, rgba(10, 47, 184, 0) 60%),
     linear-gradient(
       180deg,
-      var(--color-bg-on-dark) 0%,
+      var(--color-gray-900) 0%,
       #071433 55%,
       #0a2fb8 100%
     );
@@ -121,7 +121,7 @@
 }
 
 .hero__logo-name {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 56px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -133,7 +133,7 @@
 }
 
 .hero__logo-sub {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 22px;
   font-weight: 500;
   letter-spacing: 0.6em;
@@ -148,7 +148,7 @@
 }
 
 .hero__title {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 40px;
   font-weight: 600;
   line-height: 1.15;
@@ -157,7 +157,7 @@
 }
 
 .hero__desc {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 16px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.85);
@@ -201,7 +201,7 @@
 }
 
 .side-card__title {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.3;
@@ -214,7 +214,7 @@
 }
 
 .side-card__desc {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 14px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.8);

@@ -98,7 +98,7 @@
 }
 
 .about__logo-text {
-  font-family: var(--font-caption);
+  font-family: var(--font-somic);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.35em;

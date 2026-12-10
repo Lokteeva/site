@@ -137,24 +137,35 @@ export const iconsSprite = `
       <clipPath id="icon-logo-clip"><path fill="#fff" d="M0 0h172.117v48H0z" /></clipPath>
     </defs>
   </symbol>
+
+  
+  <symbol id="icon-down" viewBox="0 0 16 16" fill="none">
+    <path
+      fill="currentColor"
+      fill-rule="evenodd"
+      d="M7.529 11.138c.26.26.682.26.942 0l4.667-4.667a.667.667 0 1 0-.943-.942L8 9.724 3.805 5.529a.667.667 0 1 0-.943.942z"
+      clip-rule="evenodd"
+    />
+  </symbol>
 </svg>
-` as const
+` as const;
 
 export const iconNames = [
-  'arrow-right',
-  'home',
-  'search',
-  'heart',
-  'star',
-  'check',
-  'x',
-  'menu',
-  'logo-small',
-  'mark-1',
-  'mark-2',
-  'mark-3',
-  'mark-4',
-  'mark-5',
-  'arrow-up',
-  'logo',
-] as const
+  "arrow-right",
+  "home",
+  "search",
+  "heart",
+  "star",
+  "check",
+  "x",
+  "menu",
+  "logo-small",
+  "mark-1",
+  "mark-2",
+  "mark-3",
+  "mark-4",
+  "mark-5",
+  "arrow-up",
+  "logo",
+  "down",
+] as const;

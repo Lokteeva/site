@@ -283,7 +283,7 @@ function next() {
 
 .press-card__title {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-weight: 700;
   font-size: 18px;
   line-height: 1.3;

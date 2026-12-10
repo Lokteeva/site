@@ -58,7 +58,7 @@ const colorList = [
 }
 
 .color-card__hex {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 12px;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.9);
@@ -72,14 +72,14 @@ const colorList = [
 }
 
 .color-card__name {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 14px;
   font-weight: 600;
   margin-bottom: var(--space-xs);
 }
 
 .color-card__value {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 12px;
 }
 </style>

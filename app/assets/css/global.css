@@ -3,10 +3,10 @@
    ============================================ */
 :root {
   /* Colors */
+  --color-bg: #f0f0f0;
   --color-text-heading: #101828;
   --color-text-body: #4a5565;
   --color-text-body-subtle: #6a7282;
-  --color-bg: #f0f0f0;
   --color-bg-brand: #1f50fe;
   --color-bg-white: #ffffff;
   --color-bg-neutral-soft: #f9fafb;
@@ -18,26 +18,20 @@
 
   /* не по макету. проверить! */
   --color-bg-brand-dark: #0a2fb8; /* тёмно-синий для градиентов */
-  --color-ink: #0a0f1e;
-
-  /* Dark theme tokens */
-  --color-bg-on-dark: #05070d;
-  --color-text-on-dark: #f4f6fa;
-  --color-text-on-dark-subtle: #8a93a6;
-  --color-border-on-dark: rgba(255, 255, 255, 0.12);
+  --color-border-on-dark: rgba(0, 0, 0, 0.4);
 
   /* Spacing */
   --space-xl: 50px;
   --space-lg: 45px;
-  --space-40: 40px;
+  --space-l: 40px;
   --space-md: 24px;
   --space-sm: 16px;
   --space-xs: 8px;
 
   /* Typography */
-  --font-heading: "Onest", sans-serif;
-  --font-caption: "NT Somic", sans-serif;
-  --font-display: "NEOPIXEL", sans-serif;
+  --font-onest: "Onest", sans-serif;
+  --font-somic: "NT Somic", sans-serif;
+  --font-neo: "NEOPIXEL", sans-serif;
 
   /* Landing grid */
   --grid-margin: var(--space-xl);
@@ -86,6 +80,7 @@ body {
   :root {
     --space-xl: 20px;
     --space-lg: 20px;
+    --space-l: 20px;
     --space-md: 16px;
     --space-sm: 12px;
     --space-xs: 8px;
@@ -97,6 +92,10 @@ body {
 /* Выравнивание */
 .center {
   text-align: center;
+}
+.align-items-center {
+  display: flex;
+  align-items: center;
 }
 .mx-auto {
   margin-left: auto;
@@ -130,6 +129,9 @@ body {
 .mt-24 {
   margin-top: var(--space-md);
 }
+.mt-40 {
+  margin-top: var(--space-l);
+}
 .mt-45 {
   margin-top: var(--space-lg);
 }
@@ -146,6 +148,9 @@ body {
 .mb-24 {
   margin-bottom: var(--space-md);
 }
+.mb-40 {
+  margin-bottom: var(--space-l);
+}
 .mb-45 {
   margin-bottom: var(--space-lg);
 }
@@ -153,6 +158,9 @@ body {
   margin-bottom: var(--space-xl);
 }
 
+.gap-4 {
+  gap: 4px;
+}
 .gap-8 {
   gap: var(--space-xs);
 }
@@ -171,7 +179,7 @@ body {
 
 /* ---------- Typography classes ---------- */
 .text-h1 {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-weight: 700;
   font-size: 60px;
   line-height: 1.1;
@@ -179,7 +187,7 @@ body {
 }
 
 .text-h2 {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-weight: 700;
   font-size: 40px;
   line-height: 1.15;
@@ -187,7 +195,7 @@ body {
 }
 
 .text-h3 {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-weight: 500;
   font-size: 32px;
   line-height: 1.2;
@@ -195,28 +203,28 @@ body {
 }
 
 .text-h4 {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-weight: 500;
   font-size: 24px;
   line-height: 1.25;
 }
 
 .text-body {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-weight: 400;
   font-size: 18px;
   line-height: 1.6;
 }
 
 .text-caption {
-  font-family: var(--font-caption);
+  font-family: var(--font-somic);
   font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
 }
 
 .text-label {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -224,7 +232,7 @@ body {
 }
 
 .text-link {
-  font-family: var(--font-heading);
+  font-family: var(--font-onest);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -342,10 +350,6 @@ body {
 
 /* ---------- Dark landing sections ---------- */
 :root {
-  --color-bg-dark: #05060a;
-  --color-text-on-dark: #ffffff;
-  --color-text-on-dark-subtle: rgba(255, 255, 255, 0.6);
-  --color-border-on-dark: rgba(255, 255, 255, 0.16);
   --gradient-dark-blue:
     radial-gradient(
       120% 90% at 85% 10%,
@@ -358,11 +362,11 @@ body {
 .section--dark {
   background: var(--gradient-dark-blue), var(--color-bg-dark);
   border-radius: var(--radius-xl, 24px);
-  color: var(--color-text-on-dark);
+  color: var(--color-bg-neutral-soft);
 }
 
 .section--dark .text-heading {
-  color: var(--color-text-on-dark);
+  color: var(--color-bg-neutral-soft);
 }
 
 /* Метка-категория слева от заголовка («✦ Преимущества») */
@@ -370,10 +374,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font-family: var(--font-display);
+  font-family: var(--font-neo);
   font-size: 16px;
   font-weight: 400;
-  color: var(--color-text-on-dark-subtle);
+  color: var(--color-text-body-subtle);
 }
 
 .section-label__icon {
@@ -390,7 +394,7 @@ body {
   border-radius: 999px;
   background: var(--color-bg-white);
   color: var(--color-bg-dark);
-  font-family: var(--font-caption);
+  font-family: var(--font-somic);
   font-size: 13px;
   white-space: nowrap;
 }
@@ -412,15 +416,9 @@ body {
   padding: 0 var(--space-xl);
 }
 
-
 /*  */
 .max-content {
   width: max-content;
-}
-
-.center {
-  display: grid;
-  place-content: center;
 }
 
 .spread {
@@ -451,15 +449,6 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.container {
-  width: 1440px;
-  margin: 0 auto;
-}
-
-.flex {
-  display: flex;
 }
 
 .svg14 {
