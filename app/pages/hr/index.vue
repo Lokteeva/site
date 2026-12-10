@@ -1,7 +1,10 @@
 <template>
   <div class="landing">
     <HrLandingHeader />
-
+    <!-- <HrLandingMain /> -->
+    <HrLandingAbout />
+    <HrLandingDirection />
+    <HrLandingCare />
   </div>
 </template>
 

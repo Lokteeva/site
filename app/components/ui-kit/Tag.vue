@@ -1,0 +1,54 @@
+<template>
+  <span class="tag" :class="`tag--${variant}`"><slot /></span>
+</template>
+
+<script setup lang="ts">
+interface Props {
+  variant?: 'dark' | 'light';
+}
+
+withDefaults(defineProps<Props>(), {
+  variant: 'dark',
+});
+</script>
+
+<style scoped>
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-somic);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16.8px;
+  letter-spacing: -0.28;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+
+.tag--dark {
+  border: 1px solid var(--color-gray-900);
+  color: var(--color-gray-900);
+  background: transparent;
+}
+
+.tag--dark:hover {
+  background: var(--color-gray-900);
+  color: var(--color-bg-white);
+}
+
+.tag--light {
+  border: 1px solid var(--color-bg-white);
+  color: var(--color-bg-white);
+  background: transparent;
+}
+
+.tag--light:hover {
+  background: var(--color-bg-white);
+  color: var(--color-gray-900);
+}
+</style>

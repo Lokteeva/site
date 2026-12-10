@@ -21,6 +21,7 @@
   --color-border-on-dark: rgba(0, 0, 0, 0.4);
 
   /* Spacing */
+  --space-x: 120px;
   --space-xl: 50px;
   --space-lg: 45px;
   --space-l: 40px;
@@ -78,6 +79,8 @@ body {
 /* ---------- Mobile (max-width: 393px) ---------- */
 @media (max-width: 1024px) {
   :root {
+    /* 70 свеить в мобилкой отступ на десктопе 120 */
+    --space-x: 70px;
     --space-xl: 20px;
     --space-lg: 20px;
     --space-l: 20px;
@@ -138,6 +141,9 @@ body {
 .mt-50 {
   margin-top: var(--space-xl);
 }
+.mt-120 {
+  margin-top: var(--space-x);
+}
 
 .mb-8 {
   margin-bottom: var(--space-xs);
@@ -156,6 +162,9 @@ body {
 }
 .mb-50 {
   margin-bottom: var(--space-xl);
+}
+.mb-120 {
+  margin-bottom: var(--space-x);
 }
 
 .gap-4 {

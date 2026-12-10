@@ -89,6 +89,10 @@
       <span>dark · sm 38px</span>
     </div>
   </div>
+
+  Тэг
+  <UiKitTag variant="dark">Я тэг</UiKitTag>
+  <UiKitTag variant="light">Я тэг</UiKitTag>
 </template>
 
 <style scoped>
