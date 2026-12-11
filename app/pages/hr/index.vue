@@ -2,6 +2,7 @@
   <div class="landing">
     <HrLandingHeader />
     <!-- <HrLandingMain /> -->
+     <HrLandingHero/>
     <HrLandingAbout />
     <HrLandingDirection />
     <HrLandingCare />

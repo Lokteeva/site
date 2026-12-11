@@ -1,214 +1,134 @@
+<script setup lang="ts">
+interface Props {
+  duration?: number
+  reverse?: boolean
+  pauseOnHover?: boolean
+  fadeEdges?: boolean
+  curve?: boolean       // изогнутая дуга
+  curveHeight?: number  // глубина прогиба, px
+  curveAngle?: number   // наклон крайних карточек, deg
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  duration: 30,
+  reverse: false,
+  pauseOnHover: true,
+  fadeEdges: true,
+  curve: true,
+  curveHeight: 40,
+  curveAngle: 5,
+})
+
+const containerEl = ref<HTMLElement | null>(null)
+const trackEl = ref<HTMLElement | null>(null)
+
+let rafId = 0
+
+function updateArc() {
+  if (!containerEl.value || !trackEl.value) return
+
+  const rect = containerEl.value.getBoundingClientRect()
+  const centerX = rect.left + rect.width / 2
+  const height = props.curveHeight
+  const angle = props.curveAngle
+
+  trackEl.value.querySelectorAll<HTMLElement>('.carousel__item').forEach((item) => {
+    const r = item.getBoundingClientRect()
+    // dx: -1 у левого края, 0 в центре, 1 у правого
+    const dx = (r.left + r.width / 2 - centerX) / rect.width
+    const y = height * dx * dx           // парабола: края ниже центра
+    const rot = -dx * angle              // карточки разворачиваются по дуге
+    item.style.transform = `translate3d(0, ${y}px, 0) rotate(${rot}deg)`
+  })
+
+  rafId = requestAnimationFrame(updateArc)
+}
+
+onMounted(() => {
+  if (props.curve) rafId = requestAnimationFrame(updateArc)
+})
+
+onBeforeUnmount(() => cancelAnimationFrame(rafId))
+</script>
+
 <template>
   <div
-    class="tunnel"
-    role="region"
-    aria-label="Фотографии команды"
-    @mouseenter="pause"
-    @mouseleave="resume"
+    ref="containerEl"
+    class="carousel"
+    :class="{
+      'carousel--masked': fadeEdges,
+      'carousel--pause-hover': pauseOnHover,
+    }"
   >
-    <div class="tunnel__stage">
-      <div
-        v-for="(slide, i) in slides"
-        :key="slide.src"
-        class="tunnel__slide"
-        :class="{
-          'tunnel__slide--active': i === active,
-          'tunnel__slide--far': Math.abs(offset(i)) > 1,
-        }"
-        :style="slideStyle(i)"
-      >
-        <img :src="slide.src" :alt="slide.alt" loading="lazy" draggable="false" />
+    <div
+      ref="trackEl"
+      class="carousel__track"
+      :class="[reverse ? 'carousel__track--reverse' : 'carousel__track--forward']"
+      :style="{ '--duration': `${duration}s` }"
+    >
+      <div class="carousel__item">
+        <slot />
+      </div>
+      <div class="carousel__item" aria-hidden="true">
+        <slot />
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
-
-const props = defineProps<{
-  slides: Array<{ src: string; alt: string }>;
-}>();
-
-const active = ref(0);
-const paused = ref(false);
-
-let timer: ReturnType<typeof setInterval> | undefined;
-
-const start = () => {
-  if (timer) return;
-  timer = setInterval(() => {
-    active.value = (active.value + 1) % props.slides.length;
-  }, 3000);
-};
-
-const stop = () => {
-  clearInterval(timer);
-  timer = undefined;
-};
-
-const pause = () => (paused.value = true);
-const resume = () => (paused.value = false);
-
-watch(paused, (p) => (p ? stop() : start()));
-onMounted(start);
-onBeforeUnmount(stop);
-
-// Вычисляем смещение относительно активного слайда
-const offset = (i: number) => {
-  const n = props.slides.length;
-  const raw = i - active.value;
-  // Находим кратчайший путь (учитываем закольцованность)
-  return raw - n * Math.round(raw / n);
-};
-
-const slideStyle = (i: number) => {
-  const o = offset(i);
-  const abs = Math.abs(o);
-
-  return {
-    // o — номер слайда относительно центра (может быть отрицательным)
-    // o2 — квадрат смещения: именно он задаёт параболу подъёма
-    '--o': o,
-    '--o2': o * o,
-    '--abs': abs,
-    zIndex: 100 - abs,
-    // Дальние слайды уходят в прозрачность и не мешают композиции
-    opacity: abs > 2 ? 0 : abs === 2 ? 0.65 : 1,
-  };
-};
-</script>
-
 <style scoped>
-.tunnel {
+.carousel {
   position: relative;
-  /* Галерея должна быть поверх фона */
-  z-index: 2;
+  display: flex;
   width: 100%;
-  /* Воздух сверху/снизу: дуга и тени не упираются в границы секции */
-  padding: clamp(16px, 3vh, 40px) 0 clamp(28px, 5vh, 64px);
-  /* Не ставим overflow: hidden — слайды должны выходить за пределы stage */
-  overflow: visible;
-}
-
-.tunnel__stage {
-  position: relative;
-  width: 100%;
-  /* Высота сцены в vh: дуга масштабируется вместе с экраном */
-  height: clamp(320px, 46vh, 620px);
-  /* Перспектива на родителе — объём и наклон слайдов */
-  perspective: 1800px;
-  perspective-origin: 50% 82%;
-  transform-style: preserve-3d;
-}
-
-.tunnel__slide {
-  /* Настройки дуги: шаг по X и подъём по Y */
-  --spread: 96%;
-  --lift: 4.2vh;
-
-  position: absolute;
-  left: 50%;
-  /* Центральный слайд стоит на нижней линии сцены */
-  bottom: 0;
-  width: clamp(126px, 13.5vw, 216px);
-  aspect-ratio: 3 / 4;
-  border-radius: clamp(10px, 1vw, 18px);
   overflow: hidden;
-  background: #dfe6ff;
-  box-shadow: 0 18px 40px rgba(16, 24, 40, 0.18);
-  transform-origin: 50% 100%;
-  /* Математическая дуга:
-     translateX — шаг в сторону,
-     translateY — подъём по параболе (o²),
-     rotateY — наклон к центру,
-     scale — уменьшение к краям */
-  transform: translateX(-50%)
-    translateX(calc(var(--o) * var(--spread)))
-    translateY(calc(var(--o2) * var(--lift) * -1))
-    translateZ(calc(var(--abs) * -70px))
-    rotateY(calc(var(--o) * -15deg))
-    scale(calc(1.06 - var(--abs) * 0.09));
-  transition:
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.75s ease,
-    box-shadow 0.75s ease;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-.tunnel__slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  /* запас снизу, чтобы крайние карточки с прогибом не обрезались */
+  padding-bottom: 3rem;
   user-select: none;
-  -webkit-user-drag: none;
-  pointer-events: none;
 }
 
-/* Затемнение боковых слайдов — глубина и акцент на центре */
-.tunnel__slide::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    180deg,
-    rgba(16, 24, 40, 0) 38%,
-    rgba(16, 24, 40, 0.3) 100%
-  );
-  opacity: calc(var(--abs) * 0.22);
-  transition: opacity 0.75s ease;
-  pointer-events: none;
+.carousel--masked {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
-.tunnel__slide--active {
-  box-shadow: 0 30px 60px rgba(16, 24, 40, 0.28);
+.carousel__track {
+  --gap: 1.5rem;
+
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--gap);
+  padding: 1rem 0;
+  will-change: transform;
 }
 
-@media (max-width: 1024px) {
-  .tunnel__slide {
-    --spread: 92%;
-  }
+.carousel__item {
+  display: flex;
+  flex-shrink: 0;
+  will-change: transform;
 }
 
-@media (max-width: 768px) {
-  .tunnel__stage {
-    height: clamp(280px, 44vh, 400px);
-    perspective: 1200px;
-  }
-
-  .tunnel__slide {
-    --spread: 84%;
-    --lift: 3.8vh;
-    width: clamp(112px, 26vw, 170px);
-  }
-
-  /* На узких экранах оставляем только центр и ближайшие слайды */
-  .tunnel__slide--far {
-    display: none;
-  }
+.carousel__track--forward {
+  animation: scroll-left var(--duration) linear infinite;
 }
 
-@media (max-width: 480px) {
-  .tunnel__slide {
-    --spread: 78%;
-    width: clamp(104px, 33vw, 144px);
-  }
+.carousel__track--reverse {
+  animation: scroll-right var(--duration) linear infinite;
 }
 
-/* На низких экранах уменьшаем амплитуду дуги, чтобы не задевать контент */
-@media (max-height: 680px) {
-  .tunnel__slide {
-    --lift: 3.2vh;
-  }
+.carousel--pause-hover:hover .carousel__track {
+  animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tunnel__slide,
-  .tunnel__slide::after {
-    transition: none;
-  }
+@keyframes scroll-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(calc(-50% - 0.75rem), 0, 0); }
+}
+
+@keyframes scroll-right {
+  0% { transform: translate3d(calc(-50% - 0.75rem), 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 </style>
