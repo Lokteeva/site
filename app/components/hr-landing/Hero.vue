@@ -1,18 +1,9 @@
 <script setup lang="ts">
-interface Card {
-  id: number
-  title: string
-  tag: string
-  image: string
-}
-
-const cards: Card[] = [
-  { id: 1, title: 'Analytics', tag: 'Real-time', image: '/image/img/1.jpg' },
-  { id: 2, title: 'Automation', tag: 'AI-driven', image: '/image/img/2.jpg' },
-  { id: 3, title: 'Security', tag: 'Enterprise', image: '/image/img/3.jpg' },
-  { id: 4, title: 'Workflows', tag: 'Seamless', image: '/image/img/4.jpg' },
-  { id: 5, title: 'Integrations', tag: '200+ Apps', image: '/image/img/5.jpg' },
-]
+// const images = Array.from({ length: 25 }, (_, i) => ({
+const images = Array.from({ length: 16 }, (_, i) => ({
+  src: `https://picsum.photos/seed/tunnel-${i}/520/680`,
+  alt: `Работа ${i + 1}`,
+}));
 </script>
 
 <template>
@@ -20,46 +11,32 @@ const cards: Card[] = [
     <UiKitAnimatedBackground />
 
     <section class="hero">
-      <h1 class="hero__title">Заголовок вашего продукта</h1>
+      <h1 class="hero__title">
+        Развивайся. Создавай.<br />
+        Строй будущее вместе с нами
+      </h1>
+
       <p class="hero__subtitle">
-        Подзаголовок с описанием ключевой ценности платформы.
+        <a href="#" class="hero__brand">Centicore Group</a> — команда ИТ-специалистов,
+        которая создаёт технологические решения, реализует масштабные проекты
+        и помогает бизнесу развиваться.
       </p>
 
-      <div class="hero__carousel">
-        <UiKitImageCarousel :duration="25">
-          <div v-for="card in cards" :key="card.id" class="card">
-            <img
-              :src="card.image"
-              alt=""
-              aria-hidden="true"
-              class="card__image"
-              loading="lazy"
-            />
-            <div class="card__glass" />
+      <a href="#" class="hero__cta">Познакомиться с Centicore</a>
 
-            <span class="card__tag">{{ card.tag }}</span>
-            <h3 class="card__title">{{ card.title }}</h3>
-          </div>
-        </UiKitImageCarousel>
+      <div class="hero__carousel">
+        <UiKitImageCarousel :images="images" :cruise="0.05" :max-bend="32" />
       </div>
     </section>
   </main>
 </template>
 
 <style scoped>
-.page {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  overflow-x: hidden;
-  color: #0f172a;
-}
-
 .hero {
   display: flex;
-  max-width: 72rem;
+  /* max-width: 72rem; */
   margin: 0 auto;
-  padding: 7rem 1rem 4rem;
+  /* padding: var(--space-xxl) var(--space-xl) 4rem; */
   flex-direction: column;
   align-items: center;
   text-align: center;
@@ -67,80 +44,51 @@ const cards: Card[] = [
 
 .hero__title {
   max-width: 48rem;
+  font-family: var(--font-onest);
   font-size: 3.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.1;
+  color: var(--color-gray-900);
 }
 
 .hero__subtitle {
-  margin-top: 1.5rem;
+  margin-top: var(--space-md);
   max-width: 36rem;
+  font-family: var(--font-onest);
   font-size: 1.125rem;
-  color: #475569;
+  line-height: 1.6;
+  color: var(--color-text-body);
+}
+
+.hero__brand {
+  color: var(--color-bg-brand);
+  transition: opacity 0.15s;
+}
+.hero__brand:hover {
+  opacity: 0.8;
+}
+
+.hero__cta {
+  margin-top: var(--space-md);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-900);
+  color: var(--color-bg-white);
+  font-family: var(--font-onest);
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+.hero__cta:hover {
+  opacity: 0.85;
 }
 
 .hero__carousel {
-  margin-top: 3.5rem;
-  width: 100%;
+  width: 100dvw;
+  margin-top: -200px;
 }
 
-/* Карточка со стеклом поверх картинки */
-.card {
-  position: relative;
-  display: flex;
-  height: 11rem;
-  width: 18rem;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 1rem;
-  text-align: left;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-}
-
-.card__image {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-
-.card__glass {
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.card__tag {
-  position: relative;
-  width: fit-content;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.7);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #2563eb;
-}
-
-.card__title {
-  position: relative;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: #0f172a;
-}
-
-/* Планшеты и меньше */
 @media (max-width: 768px) {
   .hero__title {
     font-size: 2.5rem;

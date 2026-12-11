@@ -1,134 +1,188 @@
 <script setup lang="ts">
-interface Props {
-  duration?: number
-  reverse?: boolean
-  pauseOnHover?: boolean
-  fadeEdges?: boolean
-  curve?: boolean       // изогнутая дуга
-  curveHeight?: number  // глубина прогиба, px
-  curveAngle?: number   // наклон крайних карточек, deg
+export interface TunnelImage {
+  src: string;
+  alt?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  duration: 30,
-  reverse: false,
-  pauseOnHover: true,
-  fadeEdges: true,
-  curve: true,
-  curveHeight: 40,
-  curveAngle: 5,
-})
+const props = withDefaults(
+  defineProps<{
+    images: TunnelImage[];
+    cruise?: number; // базовая скорость «круиза», градусов за кадр
+    maxBend?: number; // предел «загиба» карточек на скорости, deg
+  }>(),
+  { cruise: 0.05, maxBend: 32 },
+);
 
-const containerEl = ref<HTMLElement | null>(null)
-const trackEl = ref<HTMLElement | null>(null)
+const rootEl = ref<HTMLElement | null>(null);
+const tunnelEl = ref<HTMLElement | null>(null);
 
-let rafId = 0
+// шаг между карточками и радиус туннеля подбираются из количества картинок
+// const step = computed(() => 360 / Math.max(props.images.length, 1))
+// const radius = computed(() =>
+//   Math.max(900, Math.round((props.images.length * 280) / (2 * Math.PI))),
+// )
+// шаг и радиус подбираются из количества картинок
+const step = computed(() => 360 / Math.max(props.images.length, 1));
+const radius = computed(() =>
+  // 420 — примерный «шаг» карточки (ширина 360 + зазор), чтобы соседки не налезали
+  Math.max(500, Math.round((props.images.length * 280) / (2 * Math.PI))),
+);
 
-function updateArc() {
-  if (!containerEl.value || !trackEl.value) return
+const paused = ref(false);
 
-  const rect = containerEl.value.getBoundingClientRect()
-  const centerX = rect.left + rect.width / 2
-  const height = props.curveHeight
-  const angle = props.curveAngle
+let angle = 0;
+let velocity = 0;
+let effectiveCruise = props.cruise;
+let dragging = false;
+let lastX = 0;
+let lastT = 0;
+let raf = 0;
 
-  trackEl.value.querySelectorAll<HTMLElement>('.carousel__item').forEach((item) => {
-    const r = item.getBoundingClientRect()
-    // dx: -1 у левого края, 0 в центре, 1 у правого
-    const dx = (r.left + r.width / 2 - centerX) / rect.width
-    const y = height * dx * dx           // парабола: края ниже центра
-    const rot = -dx * angle              // карточки разворачиваются по дуге
-    item.style.transform = `translate3d(0, ${y}px, 0) rotate(${rot}deg)`
-  })
+function tick() {
+  if (!dragging) {
+    // после отпускания скорость плавно возвращается к круизу (или к нулю на паузе)
+    const target = paused.value ? 0 : effectiveCruise;
+    velocity += (target - velocity) * 0.06;
+    angle += velocity;
+  }
 
-  rafId = requestAnimationFrame(updateArc)
+  const el = tunnelEl.value;
+  if (el) {
+    // «загиб» к зрителю и доворот по ходу движения — пропорционально скорости
+    const bend = Math.min(Math.abs(velocity) * 3, props.maxBend);
+    const lean = Math.max(-25, Math.min(25, velocity * 20));
+    el.style.setProperty("--angle", `${angle}deg`);
+    el.style.setProperty("--lean", `${lean}deg`);
+    el.style.setProperty("--bend", `${-bend}deg`);
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+function onDown(e: PointerEvent) {
+  dragging = true;
+  lastX = e.clientX;
+  lastT = performance.now();
+  rootEl.value?.setPointerCapture(e.pointerId);
+}
+
+function onMove(e: PointerEvent) {
+  if (!dragging) return;
+  const now = performance.now();
+  const dt = Math.max(now - lastT, 1);
+  const dx = e.clientX - lastX;
+  angle += dx * 0.18;
+  velocity = dx * 0.18 * (16 / dt); // скорость в deg/кадр — ею же питается «загиб»
+  lastX = e.clientX;
+  lastT = now;
+}
+
+function onUp() {
+  dragging = false;
+}
+
+function onWheel(e: WheelEvent) {
+  // тачпад шлёт deltaX при горизонтальном скролле, мышь — только deltaY
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  velocity += d * 0.02;
+}
+
+function onKey(e: KeyboardEvent) {
+  if (e.key === "ArrowRight") velocity += 0.6;
+  else if (e.key === "ArrowLeft") velocity -= 0.6;
 }
 
 onMounted(() => {
-  if (props.curve) rafId = requestAnimationFrame(updateArc)
-})
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    effectiveCruise = 0; // авто-движение отключено, драг работает
+  }
+  raf = requestAnimationFrame(tick);
+  window.addEventListener("keydown", onKey);
+});
 
-onBeforeUnmount(() => cancelAnimationFrame(rafId))
+onBeforeUnmount(() => {
+  cancelAnimationFrame(raf);
+  window.removeEventListener("keydown", onKey);
+});
 </script>
 
 <template>
-  <div
-    ref="containerEl"
-    class="carousel"
-    :class="{
-      'carousel--masked': fadeEdges,
-      'carousel--pause-hover': pauseOnHover,
-    }"
+  <section
+    ref="rootEl"
+    class="tunnel-hero"
+    @pointerdown="onDown"
+    @pointermove="onMove"
+    @pointerup="onUp"
+    @pointercancel="onUp"
+    @wheel="onWheel"
   >
     <div
-      ref="trackEl"
-      class="carousel__track"
-      :class="[reverse ? 'carousel__track--reverse' : 'carousel__track--forward']"
-      :style="{ '--duration': `${duration}s` }"
+      ref="tunnelEl"
+      class="tunnel"
+      :style="{ '--r': `${radius}px`, '--step': `${step}deg` }"
     >
-      <div class="carousel__item">
-        <slot />
-      </div>
-      <div class="carousel__item" aria-hidden="true">
-        <slot />
+      <div
+        v-for="(img, i) in images"
+        :key="i"
+        class="card"
+        :style="{ '--i': i }"
+      >
+        <img
+          :src="img.src"
+          :alt="img.alt ?? ''"
+          draggable="false"
+          loading="lazy"
+        />
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped>
-.carousel {
+.tunnel-hero {
   position: relative;
-  display: flex;
+  height: 50svh; /* 20 */
   width: 100%;
   overflow: hidden;
-  /* запас снизу, чтобы крайние карточки с прогибом не обрезались */
-  padding-bottom: 3rem;
+  background: transparent;
+  cursor: grab;
   user-select: none;
+  touch-action: pan-y;
+  perspective: 750px; /* перспектива */
+  perspective-origin: 50% 50%;
 }
 
-.carousel--masked {
-  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+.tunnel-hero:active {
+  cursor: grabbing;
 }
 
-.carousel__track {
-  --gap: 1.5rem;
+.tunnel {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* кольцо картинок отодвинуто вглубь: получаем туннель, уходящий вдаль */
+  transform: translateZ(calc(0.2 * var(--r, 5000px)))
+    rotateY(var(--angle, 90deg));
+}
 
-  display: flex;
-  width: max-content;
-  flex-shrink: 0;
-  align-items: flex-start;
-  gap: var(--gap);
-  padding: 1rem 0;
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 340px;
+  margin: -170px 0 0 -130px;
+  border-radius: 14px;
+  overflow: hidden;
+  backface-visibility: hidden; /* дальнюю половину кольца не рисуем */
   will-change: transform;
+  transform: rotateY(calc(var(--i) * var(--step) + var(--lean, 0deg)))
+    translateZ(calc(-1 * var(--r, 1100px))) rotateX(var(--bend, 0deg));
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
 }
-
-.carousel__item {
-  display: flex;
-  flex-shrink: 0;
-  will-change: transform;
-}
-
-.carousel__track--forward {
-  animation: scroll-left var(--duration) linear infinite;
-}
-
-.carousel__track--reverse {
-  animation: scroll-right var(--duration) linear infinite;
-}
-
-.carousel--pause-hover:hover .carousel__track {
-  animation-play-state: paused;
-}
-
-@keyframes scroll-left {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(calc(-50% - 0.75rem), 0, 0); }
-}
-
-@keyframes scroll-right {
-  0% { transform: translate3d(calc(-50% - 0.75rem), 0, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
 </style>
