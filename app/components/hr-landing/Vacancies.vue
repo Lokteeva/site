@@ -7,6 +7,7 @@
       title="Возможно,"
       subtitle="мы ищем именно тебя"
       icon="icon-mark-4"
+      animation="rotate"
     />
 
     <!-- Фильтры-чипы -->

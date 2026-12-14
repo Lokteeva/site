@@ -5,6 +5,7 @@
       title="Мы больше,"
       subtitle="чем просто команда"
       icon="icon-mark-6"
+      animation="rotate"
       button-text="Наша компания"
       button-href="/about"
     />

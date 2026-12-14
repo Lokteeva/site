@@ -7,6 +7,7 @@
       title="Наши ценности"
       subtitle="- основа каждого решения"
       icon="icon-mark-2"
+      animation="rotate"
       button-text="Подробнее"
       button-href="/principles"
     />
@@ -17,7 +18,7 @@
         :key="item.num"
         v-reveal
         class="values__col fade-in"
-        :style="{ '--reveal-delay': `${i * 100}ms` }"
+        :style="{ '--stagger': i, '--reveal-delay': `${i * 100}ms` }"
       >
         <span class="values__num">{{ item.num }}</span>
 
@@ -37,43 +38,39 @@
   </section>
 </template>
 
-
-
-
 <script setup lang="ts">
 const items = [
   {
-    num: '001',
-    image: '/image/hr/12-1.png',
-    title: 'Забота',
-    text: 'Забота — внимание к людям, их потребностям и благополучию',
+    num: "001",
+    image: "/image/hr/12-1.png",
+    title: "Забота",
+    text: "Забота — внимание к людям, их потребностям и благополучию",
   },
   {
-    num: '002',
-    image: '/image/hr/13.png',
-    title: 'Уважение',
-    text: 'Доверие, открытость и признание вклада каждого',
+    num: "002",
+    image: "/image/hr/13.png",
+    title: "Уважение",
+    text: "Доверие, открытость и признание вклада каждого",
   },
   {
-    num: '003',
-    image: '/image/hr/18-1.png',
-    title: 'Инновации',
-    text: 'Интерес к новым технологиям и нестандартным решениям',
+    num: "003",
+    image: "/image/hr/18-1.png",
+    title: "Инновации",
+    text: "Интерес к новым технологиям и нестандартным решениям",
   },
   {
-    num: '004',
-    image: '/image/hr/22-1.png',
-    title: 'Развитие',
-    text: 'Постоянное движение вперёд и стремление становиться лучше',
+    num: "004",
+    image: "/image/hr/22-1.png",
+    title: "Развитие",
+    text: "Постоянное движение вперёд и стремление становиться лучше",
   },
-]
+];
 </script>
 
 <style scoped>
 .principles {
   padding: 0 var(--space-xl);
 }
-
 
 /* ---------- Ценности: 4 колонки со ступенчатым смещением ---------- */
 .values {

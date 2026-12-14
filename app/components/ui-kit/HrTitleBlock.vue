@@ -25,6 +25,7 @@
     <img
       v-if="image"
       class="hr-title-block__image"
+      :class="animationClass"
       :src="image"
       :alt="imageAlt"
       loading="lazy"
@@ -32,7 +33,12 @@
     />
 
     <!-- Иконка из SVG-спрайта -->
-    <svg v-else-if="icon" class="hr-title-block__sprite" aria-hidden="true">
+    <svg
+      v-else-if="icon"
+      class="hr-title-block__sprite"
+      :class="animationClass"
+      aria-hidden="true"
+    >
       <use :href="`#${icon}`"></use>
     </svg>
   </div>
@@ -48,9 +54,10 @@ interface Props {
   icon?: string; // id символа из спрайта: 'about-logo-rotate'
   buttonText?: string;
   buttonHref?: string;
+  animation?: "rotate" | "float" | "pulse" | "none";
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   topText: undefined,
   subtitle: undefined,
   image: undefined,
@@ -58,7 +65,12 @@ withDefaults(defineProps<Props>(), {
   icon: undefined,
   buttonText: undefined,
   buttonHref: undefined,
+  animation: "none",
 });
+
+const animationClass = computed(() =>
+  props.animation === "none" ? "" : `hr-title-block--anim-${props.animation}`
+);
 </script>
 
 <style scoped>
@@ -141,6 +153,61 @@ withDefaults(defineProps<Props>(), {
   color: var(
     --color-bg-brand
   ); /* работает, если в спрайте fill="currentColor" */
+}
+
+/* ---------- Анимации картинки ---------- */
+
+/* Вращение — для круглых иконок */
+@keyframes hr-title-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Плавное покачивание вверх-вниз — для картинок и блобов */
+@keyframes hr-title-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Пульсация масштаба — для акцентных фигур */
+@keyframes hr-title-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.hr-title-block--anim-rotate {
+  animation: hr-title-spin 14s linear infinite;
+}
+
+.hr-title-block--anim-float {
+  animation: hr-title-float 4s ease-in-out infinite;
+}
+
+.hr-title-block--anim-pulse {
+  animation: hr-title-pulse 3s ease-in-out infinite;
+}
+
+/* На тач-устройствах и при prefers-reduced-motion анимации отключаем */
+@media (prefers-reduced-motion: reduce) {
+  .hr-title-block--anim-rotate,
+  .hr-title-block--anim-float,
+  .hr-title-block--anim-pulse {
+    animation: none;
+  }
 }
 
 /* ---------- Адаптив ---------- */
