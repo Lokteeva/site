@@ -12,6 +12,8 @@
     <HrLandingTeam />
     <HrLandingVacancies />
     <HrLandingForm />
+    <HrLandingYourDevelopment />
+    <HrLandingFooter />
   </div>
 </template>
 

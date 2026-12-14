@@ -88,6 +88,31 @@
       </UiKitButton>
       <span>dark · sm 38px</span>
     </div>
+
+    <!-- Dark с обводкой: по умолчанию md (40px) -->
+    <div class="buttons-demo__item">
+      <UiKitButton variant="dark-outline" to="/site-a">Подробнее</UiKitButton>
+      <span>dark-outline · md 40px</span>
+    </div>
+
+    <!-- Dark с обводкой + иконка -->
+    <div class="buttons-demo__item">
+      <UiKitButton variant="dark-outline" to="/site-a">
+        Подробнее
+        <svg class="svg14" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>dark-outline + icon · md 40px</span>
+    </div>
+
+    <!-- Dark с обводкой: sm (38px) -->
+    <div class="buttons-demo__item">
+      <UiKitButton variant="dark-outline" size="sm" to="/site-a">
+        Подробнее
+      </UiKitButton>
+      <span>dark-outline · sm 38px</span>
+    </div>
   </div>
 
   Тэг

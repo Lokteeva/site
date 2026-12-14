@@ -18,6 +18,7 @@ const props = withDefaults(
       | "outline" // без фона, с обводкой
       | "ghost" // без фона, без обводки
       | "dark" // тёмный фон, белый текст
+      | "dark-outline" // без фона, тёмная обводка, тёмный текст
       | "icon" // только иконка, без фона
       | "icon-outline" // только иконка, с обводкой
       | "icon-white" // только иконка, белый фон
@@ -36,7 +37,11 @@ const NuxtLink = resolveComponent("NuxtLink");
 
 // Размер по умолчанию зависит от варианта, но всегда можно задать явно
 const resolvedSize = computed(
-  () => props.size ?? (props.variant === "dark" ? "md" : "lg"),
+  () =>
+    props.size ??
+    (props.variant === "dark" || props.variant === "dark-outline"
+      ? "md"
+      : "lg"),
 );
 
 const buttonClass = computed(
@@ -141,6 +146,20 @@ const buttonClass = computed(
   filter: brightness(1.5);
 }
 
+/* === Dark с обводкой (инверсия dark: прозрачный фон, тёмный текст) === */
+/* === Dark с обводкой (для тёмных фонов: прозрачный фон, белая обводка) === */
+.btn--dark-outline {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: var(--color-bg-white);
+  padding: 10px 16px;
+}
+
+.btn--dark-outline:hover {
+  border-color: var(--color-bg-white);
+}
+
+
 /* === Icon-варианты: общий каркас === */
 .btn--icon,
 .btn--icon-outline,
@@ -192,7 +211,7 @@ const buttonClass = computed(
 /* === Hero (белая для тёмных фонов) === */
 .btn--hero {
   gap: 10px;
-  padding: 0 32px;
+  padding: 10px 16px;
   background: var(--color-bg-white);
   color: #0a0f1e;
   font-size: 13px;

@@ -101,7 +101,7 @@ withDefaults(defineProps<Props>(), {
 
 /* Заголовок — Onest Bold по аналогии с text-h2 */
 .hr-title-block__title {
-  font-family: var(--font-onest);
+  font-family: var(--font-somic);
   font-weight: 700;
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.1;
@@ -112,7 +112,7 @@ withDefaults(defineProps<Props>(), {
 
 /* Подзаголовок — тот же кегль, но приглушённым цветом */
 .hr-title-block__subtitle {
-  font-family: var(--font-onest);
+  font-family: var(--font-somic);
   font-weight: 700;
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.1;

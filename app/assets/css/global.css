@@ -15,6 +15,8 @@
   --color-border-default: #e5e7eb;
   --color-card-graphite: #5d5d5d;
   --color-card-gray: #797979;
+  --color-grey-light:  #99A1AF;
+ 
 
   /* не по макету. проверить! */
   --color-bg-brand-dark: #0a2fb8; /* тёмно-синий для градиентов */
@@ -91,6 +93,7 @@ body {
   width: 100%;
   color: var(--color-text-heading);
   background-color: var(--color-bg);
+  overflow-x: clip;
 }
 
 body {
@@ -520,8 +523,6 @@ body {
 .svg24 {
   width: 24px;
   height: 24px;
-  min-height: 24px;
-  min-width: 24px;
   --svg-width: 24px;
   --svg-height: 24px;
 }

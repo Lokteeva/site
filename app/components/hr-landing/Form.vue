@@ -118,7 +118,7 @@
             <svg class="svg16" aria-hidden="true">
               <use href="#icon-paperclip" />
             </svg>
-            <span>Прикрепить файла</span>
+            <span>Прикрепить файл</span>
             <input
               type="file"
               class="apply__attach-input"
@@ -225,7 +225,7 @@ async function onSubmit() {
 /* ---------- Контейнер с фоном ---------- */
 .apply__inner {
   position: relative;
-  border-radius: var(--radius-xl);
+  border-radius: var(--space-l);
   padding: var(--space-lg) var(--space-xl) var(--space-xl);
   background: url("/image/bg/bg1.png") center / cover no-repeat;
   overflow: hidden;

@@ -35,8 +35,8 @@ onMounted(() => {
 
 .icons__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  max-width: 60%;
 }
 
 .icon-card {
@@ -46,6 +46,7 @@ onMounted(() => {
   gap: var(--space-sm);
   padding: var(--space-lg);
   transition: box-shadow 0.15s;
+  background: transparent;
 }
 
 .icon-card:hover {
