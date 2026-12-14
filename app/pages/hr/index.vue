@@ -11,6 +11,7 @@
     <HrLandingOutsideOfWork />
     <HrLandingTeam />
     <HrLandingVacancies />
+    <HrLandingForm />
   </div>
 </template>
 
