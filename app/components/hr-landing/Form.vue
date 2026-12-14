@@ -1,5 +1,5 @@
 <template>
-  <section class="apply mt-120">
+  <section id="apply" class="apply mt-120">
     <div class="apply__inner">
       <!-- Декор: красная лента -->
       <img
@@ -25,7 +25,7 @@
         class="apply__envelope"
       />
 
-    
+      <div v-reveal class="apply__content fade-in">
         <p class="apply__label">
           <svg class="svg18 apply__label-icon" aria-hidden="true">
             <use href="#icon-logo-small" />
@@ -38,7 +38,7 @@
           <span>подходящую вакансию?</span><br />
           Расскажи о себе!
         </h2>
-  <div class="apply__content">
+
         <form class="apply__form" @submit.prevent="onSubmit">
           <div class="apply__row">
             <div class="apply__field">
@@ -231,7 +231,7 @@ async function onSubmit() {
   overflow: hidden;
 }
 
-/* ---------- Декор ---------- */
+/* ---------- Декор: лента ---------- */
 .apply__ribbon {
   position: absolute;
   top: 0;
@@ -241,11 +241,22 @@ async function onSubmit() {
   z-index: 0;
 }
 
+/* ---------- Декор: робот — не больше 40% ширины ---------- */
 .apply__robot {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 50%;
+  width: 40%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Декор: конверт ---------- */
+.apply__envelope {
+  position: absolute;
+  top: 17%;
+  left: 62%;
+  width: 10%;
   pointer-events: none;
   z-index: 0;
 }
@@ -254,7 +265,6 @@ async function onSubmit() {
 .apply__content {
   position: relative;
   z-index: 1;
-  max-width: 50%;
 }
 
 /* ---------- Метка «Отправить резюме» ---------- */
@@ -271,15 +281,15 @@ async function onSubmit() {
   color: var(--color-bg-white);
 }
 
-/* ---------- Заголовок ---------- */
+/* ---------- Заголовок — до 60% ширины блока ---------- */
 .apply__title {
   margin-top: var(--space-md);
+  max-width: 60%;
   font-family: var(--font-somic);
   font-weight: 600;
   font-size: 60px;
   line-height: 100%;
   color: var(--color-bg-white);
-  max-width: 70%;
 }
 
 .apply__title span {
@@ -291,9 +301,10 @@ async function onSubmit() {
   ); /* приглушённая строка «подходящую вакансию?» */
 }
 
-/* ---------- Форма ---------- */
+/* ---------- Форма — до 50% ширины блока ---------- */
 .apply__form {
   margin-top: var(--space-xxl);
+  max-width: 50%;
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -337,8 +348,6 @@ async function onSubmit() {
 
 .apply__input::placeholder {
   color: var(--color-bg-white);
-  /* font-weight: 400; */
-  /* font-family: var(--font-somic); */
 }
 
 .apply__input:focus {
@@ -447,19 +456,15 @@ async function onSubmit() {
   cursor: not-allowed;
 }
 
-.apply__envelope {
-  position: absolute;
-  top: 17%;
-  left: 60%;
-  width: 12%;
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
   .apply__row {
     grid-template-columns: 1fr;
+  }
+
+  .apply__title,
+  .apply__form {
+    max-width: 100%;
   }
 
   .apply__title {
@@ -467,7 +472,7 @@ async function onSubmit() {
   }
 
   .apply__robot {
-    width: 55%;
+    width: 45%;
   }
 
   .apply__ribbon {
@@ -476,9 +481,18 @@ async function onSubmit() {
   }
 
   .apply__envelope {
-    width: 120px;
+    width: 110px;
     top: 6%;
-    left: 50%;
+    left: 55%;
+  }
+}
+
+@media (min-width: 1441px) {
+  .apply__inner {
+    width: 100vw;
+    margin-left: calc(50% - 50vw); /* вытащить блок на всю ширину вьюпорта */
+    padding: var(--space-lg) calc(50vw - 720px + var(--space-xl))
+      var(--space-xl) calc(50vw - 720px + var(--space-xl));
   }
 }
 </style>

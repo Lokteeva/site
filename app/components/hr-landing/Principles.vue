@@ -1,6 +1,8 @@
 <template>
-  <section class="principles mt-120">
+  <section id="principles" class="principles mt-120">
     <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
       top-text="Принципы"
       title="Наши ценности"
       subtitle="- основа каждого решения"
@@ -9,13 +11,13 @@
       button-href="/principles"
     />
 
-
     <div class="values mt-120">
       <div
         v-for="(item, i) in items"
         :key="item.num"
-        class="values__col"
-        :style="{ '--stagger': i }"
+        v-reveal
+        class="values__col fade-in"
+        :style="{ '--reveal-delay': `${i * 100}ms` }"
       >
         <span class="values__num">{{ item.num }}</span>
 
@@ -34,6 +36,9 @@
     </div>
   </section>
 </template>
+
+
+
 
 <script setup lang="ts">
 const items = [

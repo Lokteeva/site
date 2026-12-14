@@ -1,6 +1,8 @@
 <template>
-  <section class="why-us mt-120">
+  <section id="why-us" class="why-us mt-120">
     <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
       top-text="Почему выбирают нас"
       title="Больше возможностей"
       subtitle="для твоего развития"
@@ -11,7 +13,8 @@
         <article
           v-for="item in items"
           :key="item.num"
-          class="why-us__card"
+          v-reveal
+          class="why-us__card fade-in"
         >
           <div class="why-us__text">
             <h3 class="why-us__title">{{ item.title }}</h3>
@@ -22,7 +25,11 @@
         </article>
       </div>
 
-      <div class="why-us__media">
+      <div
+        v-reveal
+        class="why-us__media fade-in"
+        :style="{ '--reveal-delay': '150ms' }"
+      >
         <img
           src="/image/img/1.jpg"
           alt="Команда Centicore"
@@ -37,26 +44,26 @@
 <script setup lang="ts">
 const items = [
   {
-    num: '001',
-    title: 'Профессиональный рост',
-    desc: 'Развитие экспертизы и освоение новых технологий',
+    num: "001",
+    title: "Профессиональный рост",
+    desc: "Развитие экспертизы и освоение новых технологий",
   },
   {
-    num: '002',
-    title: 'Масштабные проекты',
-    desc: 'Участие в интересных задачах для крупных компаний',
+    num: "002",
+    title: "Масштабные проекты",
+    desc: "Участие в интересных задачах для крупных компаний",
   },
   {
-    num: '003',
-    title: 'Сильное окружение',
-    desc: 'Обмен опытом с профессионалами',
+    num: "003",
+    title: "Сильное окружение",
+    desc: "Обмен опытом с профессионалами",
   },
   {
-    num: '006',
-    title: 'Внутренние возможности',
-    desc: 'Участие в жизни компании, инициативах и профессиональных сообществах',
+    num: "006",
+    title: "Внутренние возможности",
+    desc: "Участие в жизни компании, инициативах и профессиональных сообществах",
   },
-]
+];
 </script>
 
 <style scoped>

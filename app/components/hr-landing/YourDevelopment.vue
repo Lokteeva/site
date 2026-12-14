@@ -1,6 +1,9 @@
 <template>
-  <section class="development">
-    <div class="development__content">
+  <section id="development" class="development">
+    <div
+      v-reveal
+      class="development__content fade-in"
+    >
       <!-- Декор: сердечко -->
       <img
         src="/image/hr/11.png"

@@ -1,6 +1,8 @@
 <template>
-  <section class="outside mt-120">
+  <section id="outside" class="outside mt-120">
     <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
       top-text="Работаем / общаемся / создаём"
       title="Centicore Group "
       subtitle="за пределами рабочих задач"
@@ -10,7 +12,10 @@
 
     <!-- Верхний ряд: крупное фото слева, поменьше справа -->
     <div class="outside__top mt-64">
-      <figure class="outside__item outside__item--sport">
+      <figure
+        v-reveal
+        class="outside__item outside__item--sport fade-in"
+      >
         <img
           src="/image/img/2.jpg"
           alt="Спортивные активности"
@@ -23,7 +28,11 @@
         </figcaption>
       </figure>
 
-      <figure class="outside__item outside__item--events">
+      <figure
+        v-reveal
+        class="outside__item outside__item--events fade-in"
+        :style="{ '--reveal-delay': '150ms' }"
+      >
         <img
           src="/image/img/3.jpg"
           alt="Корпоративные мероприятия"
@@ -39,13 +48,21 @@
 
     <!-- Нижний ряд: фото по центру с оранжевым значком -->
     <div class="outside__bottom mt-64">
-      <div class="outside__badge" aria-hidden="true">
+      <div
+        v-reveal
+        class="outside__badge fade-in"
+        :style="{ '--reveal-delay': '200ms' }"
+        aria-hidden="true"
+      >
         <svg class="outside__badge-icon">
           <use href="#icon-mark-7" />
         </svg>
       </div>
 
-      <figure class="outside__item outside__item--social">
+      <figure
+        v-reveal
+        class="outside__item outside__item--social fade-in"
+      >
         <img
           src="/image/img/4.jpg"
           alt="Социальные и благотворительные проекты"
@@ -62,6 +79,7 @@
     </div>
   </section>
 </template>
+
 
 <script setup lang="ts"></script>
 

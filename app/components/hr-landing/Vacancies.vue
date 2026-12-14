@@ -1,6 +1,8 @@
 <template>
-  <section class="vacancies mt-120">
+  <section id="vacancies" class="vacancies mt-120">
     <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
       top-text="Вакансии"
       title="Возможно,"
       subtitle="мы ищем именно тебя"
@@ -8,7 +10,7 @@
     />
 
     <!-- Фильтры-чипы -->
-    <div class="vacancies__filters mt-64">
+    <div v-reveal class="vacancies__filters mt-64 fade-in">
       <button
         v-for="filter in filters"
         :key="filter"
@@ -22,7 +24,13 @@
 
     <!-- Список вакансий -->
     <ul class="vacancies__list">
-      <li v-for="vacancy in filteredVacancies" :key="vacancy.id">
+      <li
+        v-for="(vacancy, i) in filteredVacancies"
+        :key="vacancy.id"
+        v-reveal
+        class="fade-in"
+        :style="{ '--reveal-delay': `${Math.min(i, 5) * 100}ms` }"
+      >
         <NuxtLink :to="vacancy.href" class="vacancies__card">
           <div class="vacancies__info">
             <span class="vacancies__category">{{ vacancy.category }}</span>

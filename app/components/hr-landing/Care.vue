@@ -1,6 +1,8 @@
 <template>
-  <section class="care mt-120">
+  <section id="care" class="care mt-120">
     <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
       top-text="Заботимся о том, что важно"
       title="Твоя работа"
       subtitle="— больше, чем зарплата"
@@ -8,6 +10,8 @@
 
     <div class="care__grid mt-120">
       <UiKitHrCard
+        v-reveal
+        class="fade-in"
         title="Комфорт и гибкость"
         tone="graphite"
         wide
@@ -21,6 +25,9 @@
       />
 
       <UiKitHrCard
+        v-reveal
+        class="fade-in"
+        :style="{ '--reveal-delay': '100ms' }"
         title="Здоровье и благополучие"
         tone="orange"
         wide
@@ -30,6 +37,9 @@
       />
 
       <UiKitHrCard
+        v-reveal
+        class="fade-in"
+        :style="{ '--reveal-delay': '200ms' }"
         title="Признание и мотивация"
         tone="white"
         wide
@@ -43,6 +53,9 @@
       />
 
       <UiKitHrCard
+        v-reveal
+        class="fade-in"
+        :style="{ '--reveal-delay': '300ms' }"
         title="Комьюнити и общение"
         tone="brand"
         wide
@@ -53,6 +66,7 @@
     </div>
   </section>
 </template>
+
 
 <style scoped>
 .care {

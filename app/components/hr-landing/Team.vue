@@ -1,12 +1,14 @@
 <template>
-  <section class="team mt-120">
+  <section id="team" class="team mt-120">
     <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
       top-text="Команда"
       title="За технологиями"
       subtitle="стоят люди"
     />
 
-    <div class="team__marquee mt-64">
+    <div v-reveal class="team__marquee mt-64 fade-in">
       <div class="team__track">
         <article
           v-for="(item, i) in doubledItems"

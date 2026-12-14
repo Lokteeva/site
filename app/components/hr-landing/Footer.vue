@@ -1,6 +1,6 @@
 <template>
-  <footer class="footer">
-    <div class="footer__inner">
+  <footer id="footer" class="footer">
+    <div v-reveal class="footer__inner fade-in">
       <!-- Верхняя строка: логотип + кнопки -->
       <div class="footer__top">
         <svg class="footer__logo" aria-hidden="true">
@@ -145,10 +145,12 @@
 
     <!-- Гигантский логотип внизу -->
     <img
+      v-reveal
       src="/image/footer/footer-logo.png"
       alt=""
       aria-hidden="true"
-      class="footer__watermark"
+      class="footer__watermark fade-in"
+      :style="{ '--reveal-delay': '150ms' }"
     />
   </footer>
 </template>
@@ -444,6 +446,13 @@ const certs = ["iso", "iso", "iso2"];
   .footer__legal-col:nth-child(3) {
     grid-column: auto;
     grid-row: auto;
+  }
+}
+
+@media (min-width: 1441px) {
+  .footer {
+    width: 100vw;
+    margin-left: calc(50% - 50vw); /* вытащить блок на всю ширину вьюпорта */
   }
 }
 </style>
