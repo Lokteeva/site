@@ -45,10 +45,10 @@ const images = Array.from({ length: 16 }, (_, i) => ({
 .hero__title {
   max-width: 48rem;
   font-family: var(--font-onest);
-  font-size: 3.75rem;
+  font-size: 4rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  letter-spacing: 0;
+  line-height: 120%;
   color: var(--color-gray-900);
 }
 
@@ -57,8 +57,10 @@ const images = Array.from({ length: 16 }, (_, i) => ({
   max-width: 36rem;
   font-family: var(--font-onest);
   font-size: 1.125rem;
+  font-weight: 600;
+
   line-height: 1.6;
-  color: var(--color-text-body);
+  color: var(--color-gray-900);
 }
 
 .hero__brand {

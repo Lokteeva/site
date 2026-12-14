@@ -134,6 +134,7 @@ const buttonClass = computed(
 .btn--dark {
   background: var(--color-text-heading);
   color: var(--color-bg-white);
+  padding: 10px 16px;
 }
 
 .btn--dark:hover {

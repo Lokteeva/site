@@ -1,6 +1,5 @@
 <template>
-  <section id="stats" class="landing-section">
-    <div class="landing-section__inner">
+  <section id="stats" class="landing-section mt-64">
       <div class="stats__grid">
         <div
           v-for="(stat, index) in stats"
@@ -9,7 +8,7 @@
           class="stats__card fade-in"
           :style="{ '--reveal-delay': `${index * 100}ms` }"
         >
-          <div class="typo-display-md text-brand stats__value">
+          <div class="typo-display-md text-brand">
             {{ stat.value }}
           </div>
           <div class="text-caption text-body-subtle stats__label">
@@ -17,7 +16,6 @@
           </div>
         </div>
       </div>
-    </div>
   </section>
 </template>
 
@@ -43,24 +41,13 @@ const stats = [
 </script>
 
 <style scoped>
-.landing-section__inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-xl);
-}
-
 .stats__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-lg);
 }
 
 .stats__card {
   text-align: left;
-}
-
-.stats__value {
-  font-variant-numeric: tabular-nums;
 }
 
 .stats__label {
@@ -68,7 +55,7 @@ const stats = [
   max-width: 260px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .stats__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-md) var(--space-sm);

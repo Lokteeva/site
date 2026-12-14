@@ -1,0 +1,153 @@
+<template>
+  <section class="principles mt-120">
+    <UiKitHrTitleBlock
+      top-text="Принципы"
+      title="Наши ценности"
+      subtitle="- основа каждого решения"
+      icon="icon-mark-2"
+      button-text="Подробнее"
+      button-href="/principles"
+    />
+
+
+    <div class="values mt-120">
+      <div
+        v-for="(item, i) in items"
+        :key="item.num"
+        class="values__col"
+        :style="{ '--stagger': i }"
+      >
+        <span class="values__num">{{ item.num }}</span>
+
+        <div class="values__card">
+          <img
+            :src="item.image"
+            :alt="item.title"
+            class="values__img"
+            loading="lazy"
+          />
+        </div>
+
+        <h3 class="values__title">{{ item.title }}</h3>
+        <p class="values__text">{{ item.text }}</p>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+const items = [
+  {
+    num: '001',
+    image: '/image/hr/12-1.png',
+    title: 'Забота',
+    text: 'Забота — внимание к людям, их потребностям и благополучию',
+  },
+  {
+    num: '002',
+    image: '/image/hr/13.png',
+    title: 'Уважение',
+    text: 'Доверие, открытость и признание вклада каждого',
+  },
+  {
+    num: '003',
+    image: '/image/hr/18-1.png',
+    title: 'Инновации',
+    text: 'Интерес к новым технологиям и нестандартным решениям',
+  },
+  {
+    num: '004',
+    image: '/image/hr/22-1.png',
+    title: 'Развитие',
+    text: 'Постоянное движение вперёд и стремление становиться лучше',
+  },
+]
+</script>
+
+<style scoped>
+.principles {
+  padding: 0 var(--space-xl);
+}
+
+
+/* ---------- Ценности: 4 колонки со ступенчатым смещением ---------- */
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xs);
+}
+
+.values__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* ступенька: каждая следующая колонка ниже предыдущей */
+  margin-top: calc(var(--stagger) * 48px);
+}
+
+.values__num {
+  font-family: var(--font-neo);
+  font-size: 18px;
+  color: var(--color-text-body-subtle);
+  margin-bottom: var(--space-xs);
+}
+
+.values__card {
+  width: 100%;
+  aspect-ratio: 26 / 33;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10%;
+  box-shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
+}
+
+.values__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.values__title {
+  margin-top: var(--space-md);
+  font-family: var(--font-onest);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--color-text-heading);
+}
+
+.values__text {
+  margin-top: var(--space-xs);
+  font-family: var(--font-onest);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text-body);
+  max-width: 250px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1024px) {
+  .values {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .values__col {
+    margin-top: calc(var(--stagger) * 24px);
+  }
+}
+
+@media (max-width: 600px) {
+  .values {
+    grid-template-columns: 1fr;
+  }
+
+  /* на одной колонке ступеньки не нужны */
+  .values__col {
+    margin-top: 0;
+  }
+}
+</style>

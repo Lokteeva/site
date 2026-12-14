@@ -1,5 +1,5 @@
 <template>
-  <section class="about mt-120">
+  <section class="about">
     <UiKitHrTitleBlock
       top-text="О нас"
       title="Мы больше,"
@@ -10,8 +10,14 @@
     />
 
     <div>
-      <img src="/image/bg/video.jpg" alt="video" class="about__img-video w100 mt-64" />
+      <img
+        src="/image/bg/video.jpg"
+        alt="video"
+        class="about__img-video w100 mt-64"
+      />
     </div>
+
+    <HrLandingStats />
   </section>
 </template>
 

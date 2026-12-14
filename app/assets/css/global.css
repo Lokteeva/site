@@ -269,6 +269,9 @@ body {
 }
 
 /* ---------- Color utility classes ---------- */
+.text-color {
+  color: var(--color-gray-900);
+}
 .text-heading {
   color: var(--color-text-heading);
 }

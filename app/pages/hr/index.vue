@@ -4,8 +4,13 @@
     <!-- <HrLandingMain /> -->
      <HrLandingHero/>
     <HrLandingAbout />
+    <HrLandingPrinciples />
     <HrLandingDirection />
     <HrLandingCare />
+    <HrLandingWhyUs />
+    <HrLandingOutsideOfWork />
+    <HrLandingTeam />
+    <HrLandingVacancies />
   </div>
 </template>
 
