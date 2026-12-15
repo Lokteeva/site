@@ -8,38 +8,52 @@
       subtitle="стоят люди"
     />
 
-    <div v-reveal class="team__marquee mt-64 fade-in">
-      <div class="team__track">
-        <article
-          v-for="(item, i) in doubledItems"
-          :key="`${item.id}-${i}`"
-          class="team__card"
-          :class="{ 'team__card--video': item.type === 'video' }"
-        >
-          <!-- Видео-карточка -->
-          <template v-if="item.type === 'video'">
-            <p class="team__quote team__quote--video">{{ item.text }}</p>
-            <div class="team__video">
-              <img
-                :src="item.image"
-                :alt="item.name"
-                class="team__video-img"
-                loading="lazy"
-              />
-              <button class="team__play" aria-label="Смотреть видео">
-                <svg viewBox="0 0 24 24" class="team__play-icon">
-                  <path d="M8 5v14l11-7z" fill="currentColor" />
-                </svg>
-              </button>
-            </div>
-          </template>
+    <!-- Один ряд: видео-карточка + лента -->
+    <div v-reveal class="team__row mt-64 fade-in">
+      <article
+        ref="videoBoxEl"
+        class="team__card team__card--video"
+        @mousemove="onMove"
+        @mouseleave="onLeave"
+        @click="openPlayer"
+      >
+        <p class="team__quote team__quote--video">
+          Лучшая компания, с которой посчастливилось поработать. Рекомендую!
+        </p>
 
-          <!-- Текстовая карточка -->
-          <template v-else>
-            <p
-              class="team__quote"
-              :class="{ 'team__quote--lead': item.lead }"
-            >
+        <div class="team__video">
+          <img
+            src="/image/img/1.jpg"
+            alt="Дмитрий Соколов"
+            class="team__video-img"
+            loading="lazy"
+          />
+          <div class="team__shade" />
+
+          <!-- Убегающая кнопка play -->
+          <button
+            type="button"
+            class="team__play"
+            :style="playStyle"
+            aria-label="Смотреть видео"
+            @click.stop="openPlayer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.5 7.5v9l7-4.5z" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Лента белых карточек -->
+      <div class="team__viewport">
+        <div class="team__track">
+          <article
+            v-for="(item, i) in doubledItems"
+            :key="`${item.id}-${i}`"
+            class="team__card"
+          >
+            <p class="team__quote" :class="{ 'team__quote--lead': item.lead }">
               {{ item.text }}
             </p>
 
@@ -55,10 +69,40 @@
                 <p class="team__role">{{ item.role }}</p>
               </div>
             </footer>
-          </template>
-        </article>
+          </article>
+        </div>
       </div>
     </div>
+
+    <!-- Большой видео-плеер -->
+    <Teleport to="body">
+      <div v-if="playing" class="team__modal" @click.self="closePlayer">
+        <video
+          ref="videoEl"
+          class="team__modal-video"
+          :src="videoSrc"
+          controls
+          playsinline
+          preload="auto"
+          autoplay
+        />
+        <button
+          type="button"
+          class="team__modal-close"
+          aria-label="Закрыть видео"
+          @click="closePlayer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -71,17 +115,16 @@ interface ReviewItem {
   name: string
   role?: string
   avatar?: string
-  image?: string
 }
 
+const videoSrc = ref(
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+);
+
+const playing = ref(false);
+const videoEl = ref<HTMLVideoElement | null>(null);
+
 const items: ReviewItem[] = [
-  {
-    id: 1,
-    type: 'video',
-    text: 'Лучшая компания, с которой посчастливилось поработать. Рекомендую!',
-    name: 'Дмитрий Соколов',
-    image: '/image/img/1.jpg',
-  },
   {
     id: 2,
     text: 'Компания создает условия, в которых хочется расти вместе с продуктом. Крутые эксперты рядом, современное внимание к качеству — то, что нужно для сильной карьеры.',
@@ -118,10 +161,69 @@ const items: ReviewItem[] = [
     role: 'Аналитик',
     avatar: '/image/img/avatar-1.jpg',
   },
-]
+];
 
-// дублируем список для бесшовной ленты
-const doubledItems = [...items, ...items]
+// только белые карточки — видео-карточка в ряду отдельно
+const cards = items.filter((item) => item.type !== 'video');
+const doubledItems = [...cards, ...cards];
+
+/* ---------- Убегающая кнопка play ---------- */
+const videoBoxEl = ref<HTMLElement | null>(null);
+const offset = ref({ x: 0, y: 0 });
+
+const playStyle = computed(() => ({
+  transform: `translate(calc(-50% + ${offset.value.x}px), calc(-50% + ${offset.value.y}px))`,
+}));
+
+const DODGE_RADIUS = 90;
+const DODGE_MAX = 20;
+
+function onMove(e: MouseEvent) {
+  const box = videoBoxEl.value;
+  if (!box || playing.value) return;
+
+  const rect = box.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  const dx = cx - e.clientX;
+  const dy = cy - e.clientY;
+  const dist = Math.hypot(dx, dy);
+
+  if (dist > 0 && dist < DODGE_RADIUS) {
+    const f = ((DODGE_RADIUS - dist) / DODGE_RADIUS) * DODGE_MAX;
+    offset.value = { x: (dx / dist) * f, y: (dy / dist) * f };
+  } else {
+    offset.value = { x: 0, y: 0 };
+  }
+}
+
+function onLeave() {
+  offset.value = { x: 0, y: 0 };
+}
+
+/* ---------- Плеер ---------- */
+function openPlayer() {
+  playing.value = true;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePlayer() {
+  playing.value = false;
+  document.body.style.overflow = '';
+}
+
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape' && playing.value) closePlayer();
+}
+
+onMounted(() => window.addEventListener('keydown', onKey));
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey);
+  videoEl.value?.pause();
+  document.body.style.overflow = '';
+});
 </script>
 
 <style scoped>
@@ -129,23 +231,56 @@ const doubledItems = [...items, ...items]
   padding: 0 var(--space-xl);
 }
 
-/* ---------- Лента ---------- */
-.team__marquee {
+/* ---------- Ряд: видео-карточка + лента ---------- */
+.team__row {
+  --card-h: 436px; /* единая высота ряда — карточки и видео всегда в одной линии */
+
+  display: flex;
+  gap: var(--space-xs);
+  height: var(--card-h);
   overflow: hidden;
-  /* маска: прозрачность по краям, как в макете */
+}
+
+/* ---------- Карточки ---------- */
+.team__card {
+  width: 327px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  border-radius: var(--radius-ml);
+  background: var(--color-bg-white);
+  box-shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
+  flex-shrink: 0;
+}
+
+.team__card--video {
+  background: var(--color-gray-900);
+  color: var(--color-bg-white);
+  gap: var(--space-xs);
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* ---------- Лента ---------- */
+.team__viewport {
+  flex: 1; /* занимает всё место справа от видео-карточки */
+  min-width: 0;
+  overflow: hidden;
+  /* карточки плавно «выныривают» из-за видео-карточки */
   -webkit-mask-image: linear-gradient(
     to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
+    transparent 0,
+    #000 160px,
+    #000 calc(100% - 60px),
+    transparent 100%
   );
   mask-image: linear-gradient(
     to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
+    transparent 0,
+    #000 160px,
+    #000 calc(100% - 60px),
+    transparent 100%
   );
 }
 
@@ -153,11 +288,11 @@ const doubledItems = [...items, ...items]
   display: flex;
   gap: var(--space-xs);
   width: max-content;
+  height: 100%;
   animation: team-scroll 40s linear infinite;
 }
 
-/* пауза при наведении — чтобы можно было спокойно почитать */
-.team__marquee:hover .team__track {
+.team__viewport:hover .team__track {
   animation-play-state: paused;
 }
 
@@ -165,9 +300,9 @@ const doubledItems = [...items, ...items]
   from {
     transform: translateX(0);
   }
-  /* сдвиг на длину одной половины списка (минус один gap) */
+  /* сдвиг на длину одной половины списка (минус половина gap) */
   to {
-    transform: translateX(calc(-50% - var(--space-sm) / 2));
+    transform: translateX(calc(-50% - var(--space-xs) / 2));
   }
 }
 
@@ -175,26 +310,6 @@ const doubledItems = [...items, ...items]
   .team__track {
     animation: none;
   }
-}
-
-/* ---------- Карточки ---------- */
-.team__card {
-  width: 327px;
-  aspect-ratio: 327 / 436;
-  /* min-height: 300px; */
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-md);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-white);
-  box-shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
-  /* flex-shrink: 0; */
-}
-
-.team__card--video {
-  background: var(--color-gray-900);
-  color: var(--color-bg-white);
-  gap: var(--space-xs);
 }
 
 /* ---------- Цитаты ---------- */
@@ -225,7 +340,7 @@ const doubledItems = [...items, ...items]
 .team__video {
   position: relative;
   flex: 1;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-ml);
   overflow: hidden;
 }
 
@@ -236,31 +351,43 @@ const doubledItems = [...items, ...items]
   display: block;
 }
 
+.team__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(28 60 150 / 0.35),
+    rgb(20 30 90 / 0.35)
+  );
+  pointer-events: none;
+}
+
+/* убегающая кнопка play — как в блоке «О нас» */
 .team__play {
   position: absolute;
-  top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 56px;
-  height: 56px;
-  border: none;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  border: 0;
   border-radius: 50%;
   background: var(--color-bg-white);
-  color: var(--color-text-heading);
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.team__play svg {
+  width: 70px;
+  height: 70px;
+  fill: var(--color-gray-900);
+  margin-left: 3px;
 }
 
 .team__play:hover {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.team__play-icon {
-  width: 24px;
-  height: 24px;
+  box-shadow: 0 8px 24px rgb(16 24 40 / 0.18);
 }
 
 /* ---------- Подвал карточки ---------- */
@@ -291,15 +418,79 @@ const doubledItems = [...items, ...items]
   color: var(--color-text-body-subtle);
 }
 
+/* ---------- Модальный плеер ---------- */
+.team__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgb(10 15 30 / 0.85);
+  padding: var(--space-md);
+}
+
+.team__modal-video {
+  width: min(1100px, 92vw);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-ml);
+  background: #000;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+}
+
+.team__modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-bg-white);
+  color: var(--color-gray-900);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.team__modal-close svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
+  .team__row {
+    --card-h: 380px;
+    flex-direction: column;
+    height: auto;
+  }
+
   .team__card {
     width: 280px;
-    min-height: 260px;
+    height: var(--card-h);
+  }
+
+  .team__card--video {
+    height: var(--card-h);
+  }
+
+  .team__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .team__quote--lead {
     font-size: 22px;
+  }
+
+  .team__play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .team__play svg {
+    width: 50px;
+    height: 50px;
   }
 }
 </style>

@@ -15,8 +15,7 @@
   --color-border-default: #e5e7eb;
   --color-card-graphite: #5d5d5d;
   --color-card-gray: #797979;
-  --color-grey-light:  #99A1AF;
- 
+  --color-grey-light: #99a1af;
 
   /* не по макету. проверить! */
   --color-bg-brand-dark: #0a2fb8; /* тёмно-синий для градиентов */
@@ -45,10 +44,11 @@
   --grid-line: rgba(16, 24, 40, 0.2);
 
   /* Radius */
-  --radius-md: 8px; /* карточки */
-  --radius-lg: 16px; /* крупные блоки лендинга */
-  --radius-xl: 24px; /* полноширинные тёмные секции */
-  --radius-ml: 36px;
+  --radius-md: 8px;
+  --radius-ml: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-xxxl: 60px;
   --radius-pill: 999px;
 }
 

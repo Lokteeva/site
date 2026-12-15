@@ -43,20 +43,22 @@
           <div class="apply__row">
             <div class="apply__field">
               <label class="apply__field-label" for="apply-name">Имя</label>
-              <input
-                id="apply-name"
-                v-model.trim="form.name"
-                type="text"
-                placeholder="Как к вам обращаться"
-                class="apply__input"
-              />
+              <div class="apply__input-shell">
+                <input
+                  id="apply-name"
+                  v-model.trim="form.name"
+                  type="text"
+                  placeholder="Как к вам обращаться"
+                  class="apply__input"
+                />
+              </div>
             </div>
 
             <div class="apply__field">
               <label class="apply__field-label" for="apply-direction">
                 Направление
               </label>
-              <div class="apply__select-wrap">
+              <div class="apply__input-shell">
                 <select
                   id="apply-direction"
                   v-model="form.direction"
@@ -79,26 +81,30 @@
               <label class="apply__field-label" for="apply-phone"
                 >Телефон</label
               >
-              <input
-                id="apply-phone"
-                v-model.trim="form.phone"
-                type="tel"
-                placeholder="+7 900 000 00 00"
-                class="apply__input"
-              />
+              <div class="apply__input-shell">
+                <input
+                  id="apply-phone"
+                  v-model.trim="form.phone"
+                  type="tel"
+                  placeholder="+7 900 000 00 00"
+                  class="apply__input"
+                />
+              </div>
             </div>
 
             <div class="apply__field">
               <label class="apply__field-label" for="apply-link">
                 Ссылка на резюме
               </label>
-              <input
-                id="apply-link"
-                v-model.trim="form.link"
-                type="url"
-                placeholder="https://"
-                class="apply__input"
-              />
+              <div class="apply__input-shell">
+                <input
+                  id="apply-link"
+                  v-model.trim="form.link"
+                  type="url"
+                  placeholder="https://"
+                  class="apply__input"
+                />
+              </div>
             </div>
           </div>
 
@@ -106,12 +112,14 @@
             <label class="apply__field-label" for="apply-comment">
               Комментарий
             </label>
-            <textarea
-              id="apply-comment"
-              v-model="form.comment"
-              placeholder="Оставить комментарий"
-              class="apply__input apply__textarea"
-            />
+            <div class="apply__input-shell">
+              <textarea
+                id="apply-comment"
+                v-model="form.comment"
+                placeholder="Оставить комментарий"
+                class="apply__input apply__textarea"
+              />
+            </div>
           </div>
 
           <label class="apply__attach">
@@ -333,17 +341,15 @@ async function onSubmit() {
 .apply__input {
   width: 100%;
   padding: 10px var(--space-sm);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(4px);
   font-family: var(--font-onest);
   font-size: 14px;
   color: var(--color-bg-white);
   outline: none;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease;
+  transition: background 0.25s ease;
 }
 
 .apply__input::placeholder {
@@ -351,8 +357,35 @@ async function onSubmit() {
 }
 
 .apply__input:focus {
-  border-color: var(--color-bg-white);
   background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Обёртка-«кожух»: держит рамку с прерывистыми углами ---------- */
+.apply__input-shell {
+  position: relative;
+  border-radius: var(--radius-lg);
+}
+
+.apply__input-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+
+  /* рамка везде, кроме лево-верхнего и право-нижнего углов, с плавным затуханием */
+  mask:
+    linear-gradient(#000 0 0),
+    radial-gradient(circle at top right, transparent 0 10px, #000 28px),
+    radial-gradient(circle at bottom left, transparent 0 10px, #000 28px);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in; /* Safari */
+}
+
+/* фокус: рамка на обёртке светлеет, пока поле в фокусе */
+.apply__input-shell:focus-within::before {
+  border-color: var(--color-bg-white);
 }
 
 .apply__select {
@@ -381,6 +414,7 @@ async function onSubmit() {
 .apply__textarea {
   min-height: 90px;
   resize: vertical;
+  display: block;
 }
 
 /* ---------- Прикрепить файл ---------- */
@@ -422,9 +456,39 @@ async function onSubmit() {
 }
 
 .apply__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
   width: 16px;
   height: 16px;
-  accent-color: var(--color-bg-brand);
+  margin: 0;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.2s ease;
+}
+
+/* галочка — через маску псевдоэлемента, цвет красим отдельно */
+.apply__checkbox::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-bg-brand);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.apply__checkbox:checked {
+  background-color: #fff;
+}
+
+.apply__checkbox:checked::before {
+  transform: scale(1);
 }
 
 /* ---------- Кнопка отправки ---------- */

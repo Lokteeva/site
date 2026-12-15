@@ -111,7 +111,7 @@
 
 .outside__img {
   width: 100%;
-  border-radius: var(--radius-ml);
+  border-radius: var(--radius-xxxl);
   object-fit: cover;
   display: block;
 }

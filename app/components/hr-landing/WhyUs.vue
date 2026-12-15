@@ -11,29 +11,49 @@
     <div class="why-us__layout mt-64">
       <div class="why-us__list">
         <article
-          v-for="item in items"
+          v-for="(item, i) in items"
           :key="item.num"
           v-reveal
           class="why-us__card fade-in"
+          role="button"
+          tabindex="0"
+          :aria-pressed="i === activeIndex"
+          @click="activeIndex = i"
+          @keydown.enter="activeIndex = i"
         >
-          <div class="why-us__text">
-            <h3 class="why-us__title">{{ item.title }}</h3>
-            <p class="why-us__desc">{{ item.desc }}</p>
-          </div>
+          <!-- Фото, «выезжающее» из-за карточки как из папки -->
+          <img
+            :src="item.img"
+            alt=""
+            class="why-us__peek"
+            loading="lazy"
+            aria-hidden="true"
+          />
 
-          <span class="why-us__num">{{ item.num }}</span>
+          <!-- Белая «обложка» папки -->
+          <div class="why-us__face">
+            <div class="why-us__text">
+              <h3 class="why-us__title">{{ item.title }}</h3>
+              <p class="why-us__desc">{{ item.desc }}</p>
+            </div>
+            <span class="why-us__num">{{ item.num }}</span>
+          </div>
         </article>
       </div>
 
+      <!-- Фото справа: все кадры лежат стопкой, активный — видимый -->
       <div
         v-reveal
         class="why-us__media fade-in"
         :style="{ '--reveal-delay': '150ms' }"
       >
         <img
-          src="/image/img/1.jpg"
-          alt="Команда Centicore"
+          v-for="(item, i) in items"
+          :key="item.num"
+          :src="item.img"
+          :alt="item.title"
           class="why-us__img"
+          :class="{ 'is-active': i === activeIndex }"
           loading="lazy"
         />
       </div>
@@ -42,26 +62,32 @@
 </template>
 
 <script setup lang="ts">
+const activeIndex = ref(0);
+
 const items = [
   {
     num: "001",
     title: "Профессиональный рост",
     desc: "Развитие экспертизы и освоение новых технологий",
+    img: "/image/img/1.jpg",
   },
   {
     num: "002",
     title: "Масштабные проекты",
     desc: "Участие в интересных задачах для крупных компаний",
+    img: "/image/img/2.jpg",
   },
   {
     num: "003",
     title: "Сильное окружение",
     desc: "Обмен опытом с профессионалами",
+    img: "/image/img/3.jpg",
   },
   {
     num: "006",
     title: "Внутренние возможности",
     desc: "Участие в жизни компании, инициативах и профессиональных сообществах",
+    img: "/image/img/4.jpg",
   },
 ];
 </script>
@@ -84,18 +110,71 @@ const items = [
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+  overflow: visible;
 }
 
+/* ---------- Карточка-«папка» ---------- */
 .why-us__card {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+  perspective: 800px;
+  outline: none;
+  z-index: 2;
+}
+
+.why-us__card:focus-visible .why-us__face {
+  box-shadow: 0 0 0 2px var(--color-bg-brand);
+}
+
+.why-us__face {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs);
-  flex: 1; /* карточки делят высоту колонки поровну, как в макете */
-  padding: var(--space-md) var(--space-md);
+  height: 100%;
+  padding: var(--space-md);
   background: var(--color-bg-white);
   border-radius: var(--radius-lg);
   box-shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1),
+    box-shadow 0.45s ease;
+}
+
+/* фото, которое откидывается назад за обложкой */
+.why-us__peek {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  object-fit: fill;
+  transform-origin: 50% 100%;
+  transform: rotateX(0deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 0.3s ease;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.18);
+}
+
+/* эффект «приоткрытой папки» — только при наведении и фокусе */
+.why-us__card:hover .why-us__peek,
+.why-us__card:focus-visible .why-us__peek {
+  opacity: 1;
+  transform: rotateX(-10deg) translateY(-7px);
+}
+
+.why-us__card:hover .why-us__face,
+.why-us__card:focus-visible .why-us__face {
+  transform: rotateX(-20deg) translateY(1px);
+  box-shadow: 0 8px 26px rgba(16, 24, 40, 0.12);
 }
 
 .why-us__text {
@@ -111,6 +190,11 @@ const items = [
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--color-text-heading);
+  transition: color 0.3s ease;
+}
+
+.why-us__card:hover .why-us__title {
+  color: var(--color-bg-brand);
 }
 
 .why-us__desc {
@@ -129,16 +213,29 @@ const items = [
 
 /* ---------- Фото справа ---------- */
 .why-us__media {
+  position: relative;
   height: 100%;
   overflow: hidden;
   border-radius: var(--radius-lg);
+  background: var(--color-bg-surface, #eef2f6);
 }
 
 .why-us__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s ease;
+}
+
+.why-us__img.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* ---------- Адаптив ---------- */
