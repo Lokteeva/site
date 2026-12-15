@@ -1,7 +1,6 @@
 <script setup lang="ts">
-// const images = Array.from({ length: 25 }, (_, i) => ({
 const images = Array.from({ length: 16 }, (_, i) => ({
-  src: `https://picsum.photos/seed/tunnel-${i}/520/680`,
+  src: `/image/hr-main/${i + 1}.jpg`,
   alt: `Работа ${i + 1}`,
 }));
 </script>
@@ -17,15 +16,15 @@ const images = Array.from({ length: 16 }, (_, i) => ({
       </h1>
 
       <p class="hero__subtitle">
-        <a href="#" class="hero__brand">Centicore Group</a> — команда ИТ-специалистов,
-        которая создаёт технологические решения, реализует масштабные проекты
-        и помогает бизнесу развиваться.
+        <a href="#" class="hero__brand">Centicore Group</a> — команда
+        ИТ-специалистов, которая создаёт технологические решения, реализует
+        масштабные проекты и помогает бизнесу развиваться.
       </p>
 
       <a href="#" class="hero__cta">Познакомиться с Centicore</a>
 
       <div class="hero__carousel">
-        <UiKitImageCarousel :images="images" :cruise="0.05" :max-bend="32" />
+        <UiKitImageCarousel :images="images" />
       </div>
     </section>
   </main>
@@ -34,9 +33,7 @@ const images = Array.from({ length: 16 }, (_, i) => ({
 <style scoped>
 .hero {
   display: flex;
-  /* max-width: 72rem; */
   margin: 0 auto;
-  /* padding: var(--space-xxl) var(--space-xl) 4rem; */
   flex-direction: column;
   align-items: center;
   text-align: center;
