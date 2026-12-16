@@ -98,6 +98,11 @@ vec2 warpUV(vec2 uv){
   return cos(a) * uv + sin(a) * vec2(-uv.y, uv.x);
 }
 
+// мягкое круглое пятно: 1 внутри радиуса, плавно гаснет к r + soft
+float blob(vec2 p, vec2 c, float r, float soft){
+  return 1.0 - smoothstep(r, r + soft, length(p - c));
+}
+
 void main(){
   vec2 fragCoord = v_uv * u_resolution;
   float ratio = u_resolution.x / u_resolution.y;
@@ -115,12 +120,16 @@ void main(){
   vec2 warped = warpUV(uv2) * 0.5 + 0.5;
   vec2 b = mix(tuv, warped - 0.5, u_blendAmount);
 
-  float r1 = -5.0 + sin(u_seed * 1.83) * 20.0;
-  float r2 = 10.0 + cos(u_seed * 2.47) * 20.0;
-  vec3 l1 = mix(u_c0, u_c2, smoothstep(-0.3, 0.3, (b * Rot(radians(r1))).x));
-  vec3 l2 = mix(u_c3, u_c1, smoothstep(-0.3, 0.3, (b * Rot(radians(r2))).x));
-  vec3 col = mix(l1, l2, smoothstep(0.3, -0.3, b.y));
-  col = mix(col, col * col + 0.5 * sqrt(col), 0.3);
+  // экранные координаты с поправкой на пропорции — пятна остаются круглыми
+  vec2 pb = vec2(b.x, b.y / ratio);
+
+  float m1 = blob(pb, vec2(-0.55, 0.40), 0.45, 0.40); // светлое пятно, левый верх
+  float m2 = blob(pb, vec2(0.50, 0.40), 0.50, 0.60);  // синее пятно, правый верх
+
+  vec3 l1 = mix(u_c0, u_c2, m1);
+  vec3 l2 = mix(u_c3, u_c1, m2);
+  vec3 col = mix(l1, l2, smoothstep(0.4, -0.4, pb.y));
+  col = mix(col, col * col + 0.5 * sqrt(col), 0.2);
   gl_FragColor = vec4(col, 1.0);
 }`;
 

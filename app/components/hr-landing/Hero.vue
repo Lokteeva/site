@@ -89,6 +89,7 @@ onBeforeUnmount(() => {
   text-align: center;
   position: relative;
   z-index: 1;
+  padding-top: 128px;
 }
 
 .hero__title {
