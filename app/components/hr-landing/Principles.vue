@@ -18,7 +18,7 @@
         :key="item.num"
         v-reveal
         class="values__col fade-in"
-        :style="{ '--stagger': i, '--reveal-delay': `${i * 100}ms` }"
+        :style="{ '--stagger': i, '--reveal-delay': `${i * 30}ms` }"
       >
         <span class="values__num">{{ item.num }}</span>
 

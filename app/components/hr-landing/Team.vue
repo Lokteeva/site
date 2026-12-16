@@ -175,8 +175,8 @@ const playStyle = computed(() => ({
   transform: `translate(calc(-50% + ${offset.value.x}px), calc(-50% + ${offset.value.y}px))`,
 }));
 
-const DODGE_RADIUS = 90;
-const DODGE_MAX = 20;
+const DODGE_RADIUS = 120;
+const DODGE_MAX = 50;
 
 function onMove(e: MouseEvent) {
   const box = videoBoxEl.value;

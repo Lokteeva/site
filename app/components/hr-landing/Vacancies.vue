@@ -25,13 +25,7 @@
 
     <!-- Список вакансий -->
     <ul class="vacancies__list">
-      <li
-        v-for="(vacancy, i) in filteredVacancies"
-        :key="vacancy.id"
-        v-reveal
-        class="fade-in"
-        :style="{ '--reveal-delay': `${Math.min(i, 6) * 20}ms` }"
-      >
+      <li v-for="(vacancy, i) in filteredVacancies" :key="vacancy.id">
         <NuxtLink :to="vacancy.href" class="vacancies__card">
           <div class="vacancies__info">
             <span class="vacancies__category">{{ vacancy.category }}</span>

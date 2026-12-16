@@ -9,7 +9,10 @@
         :style="{ '--reveal-delay': `${index * 100}ms` }"
       >
         <div class="typo-display-md text-brand">
-          {{ stat.value }}
+          {{ stat.value.replace(/\+$/, "") }}<span
+            v-if="stat.value.endsWith('+')"
+            class="stats__suffix"
+          >+</span>
         </div>
         <div class="text-caption text-color stats__label">
           {{ stat.label }}
@@ -54,6 +57,12 @@ const stats = [
   text-align: left;
 }
 
+/* плюс — другим шрифтом и жирным */
+.stats__suffix {
+  font-family: var(--font-somic);
+  font-weight: 500;
+}
+
 .stats__label {
   margin-top: var(--space-xs);
   max-width: 260px;
@@ -63,6 +72,7 @@ const stats = [
   .landing-section {
     margin-top: 24px;
   }
+
   .stats__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px 24px;

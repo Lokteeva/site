@@ -76,8 +76,8 @@ const playStyle = computed(() => ({
   transform: `translate(calc(-50% + ${offset.value.x}px), calc(-50% + ${offset.value.y}px))`,
 }));
 
-const DODGE_RADIUS = 90; // радиус «зоны испуга» вокруг кнопки, px
-const DODGE_MAX = 20; // максимум убегания, px — меньше, тем проще попасть
+const DODGE_RADIUS = 120; // радиус «зоны испуга» вокруг кнопки, px
+const DODGE_MAX = 50; // максимум убегания, px — меньше, тем проще попасть
 
 function onMove(e: MouseEvent) {
   const box = videoBoxEl.value;

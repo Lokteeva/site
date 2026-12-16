@@ -353,9 +353,9 @@ body {
 /* ---------- Scroll animations ---------- */
 @keyframes fade-in-up {
   0% {
-    transform: translateY(100px);
+    transform: translateY(50px);
     opacity: 0;
-    filter: blur(10px);
+    filter: blur(1px);
   }
   100% {
     transform: translateY(0);
@@ -366,7 +366,6 @@ body {
 
 .fade-in {
   opacity: 0;
-  filter: blur(10px);
 }
 
 .fade-in.is-visible {

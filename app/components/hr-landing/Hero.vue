@@ -144,16 +144,11 @@ onBeforeUnmount(() => {
 
 .hero__carousel {
   width: 100dvw;
-  margin-top: -200px;
 }
 
 @media (max-width: 1024px) {
   .hero__title {
     font-size: 2.5rem;
-  }
-
-  .hero__carousel {
-    margin-top: 0;
   }
 }
 </style>
