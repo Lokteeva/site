@@ -1,20 +1,19 @@
 <template>
   <div class="landing">
-    <HrLandingHeader />
-    <!-- <HrLandingMain /> -->
+    <!-- <HrLandingHeader /> -->
     <HrLandingHero />
     <HrLandingAbout />
-    <HrLandingPrinciples />
-    <HrLandingDirection />
-    <HrLandingCare />
-    <HrLandingWhyUs />
-    <HrLandingOutsideOfWork />
-    <HrLandingTeam />
-    <HrLandingVacancies />
-    <HrLandingForm />
-    <HrLandingYourDevelopment />
-    <HrLandingFooter />
   </div>
+  <HrLandingPrinciples />
+  <HrLandingDirection />
+  <HrLandingCare />
+  <HrLandingWhyUs />
+  <HrLandingOutsideOfWork />
+  <HrLandingTeam />
+  <HrLandingVacancies />
+  <HrLandingForm />
+  <HrLandingYourDevelopment />
+  <HrLandingFooter />
 </template>
 
 <script setup lang="ts"></script>
