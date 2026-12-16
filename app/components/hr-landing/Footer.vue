@@ -131,14 +131,14 @@
             <use href="#icon-sk" />
           </svg>
 
-          <img
+          <svg
             v-for="cert in certs"
             :key="cert"
-            :src="`/image/footer/${cert}.png`"
-            alt=""
             class="footer__cert"
-            loading="lazy"
-          />
+            aria-hidden="true"
+          >
+            <use :href="`#icon-${cert}`" />
+          </svg>
         </div>
       </div>
     </div>
@@ -202,7 +202,7 @@ const socials: Social[] = [
   },
 ];
 
-const certs = ["iso", "iso", "iso2"];
+const certs = ["iso1", "iso2", "iso3"];
 </script>
 
 <style scoped>
@@ -405,7 +405,7 @@ const certs = ["iso", "iso", "iso2"];
 .footer__cert {
   width: 54px;
   height: 54px;
-  object-fit: contain;
+  flex-shrink: 0;
 }
 
 /* ---------- Гигантский логотип ---------- */

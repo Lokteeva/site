@@ -12,10 +12,7 @@
 
     <!-- Верхний ряд: крупное фото слева, поменьше справа -->
     <div class="outside__top mt-64">
-      <figure
-        v-reveal
-        class="outside__item outside__item--sport fade-in"
-      >
+      <figure v-reveal class="outside__item outside__item--sport fade-in">
         <img
           src="/image/img/2.jpg"
           alt="Спортивные активности"
@@ -59,10 +56,7 @@
         </svg>
       </div>
 
-      <figure
-        v-reveal
-        class="outside__item outside__item--social fade-in"
-      >
+      <figure v-reveal class="outside__item outside__item--social fade-in">
         <img
           src="/image/img/4.jpg"
           alt="Социальные и благотворительные проекты"
@@ -80,12 +74,21 @@
   </section>
 </template>
 
-
 <script setup lang="ts"></script>
 
 <style scoped>
 .outside {
   padding: 0 var(--space-xl);
+  background-image: url("/image/bg/bg2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 1500px) {
+  .outside {
+    background-size: auto;
+  }
 }
 
 /* ---------- Верхний ряд ---------- */

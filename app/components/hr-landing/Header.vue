@@ -28,47 +28,29 @@
         </span>
       </nav>
 
-      <UiKitButton variant="dark">Вакансии
+      <UiKitButton variant="dark"
+        >Вакансии
         <svg class="svg16" aria-hidden="true">
-            <use href="#icon-arrow-up" />
-          </svg>
+          <use href="#icon-arrow-up" />
+        </svg>
       </UiKitButton>
     </div>
   </header>
 </template>
 
 <style scoped>
-/* .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background: transparent;
-}
-
-.header__container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin: 0 auto;
-  padding: var(--space-xl);
-} */
-
 .header {
   position: fixed;
   top: var(--space-sm);
   left: var(--space-sm);
   right: var(--space-sm);
   z-index: 100;
-  background: rgba(255, 255, 255, 0.55); /* плотность стекла — 0.5–0.7 */
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);   /* Safari */
+  -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius-pill);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
-
 
 .header__container {
   display: flex;
@@ -78,7 +60,6 @@
   margin: 0 auto;
   padding: 12px var(--space-lg);
 }
-
 
 .header__nav {
   display: flex;
