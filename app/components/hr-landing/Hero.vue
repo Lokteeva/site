@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="page">
+  <main id="hero" class="page">
     <div ref="bgEl" class="page__bg">
       <UiKitLiquidBg />
     </div>

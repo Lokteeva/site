@@ -113,6 +113,15 @@
       </UiKitButton>
       <span>dark-outline · sm 38px</span>
     </div>
+
+        <div class="buttons-demo__item">
+ <UiKitButton variant="dark-icon" aria-label="Открыть">
+  <svg aria-hidden="true"><use href="#icon-menu" /></svg>
+</UiKitButton>
+
+      <span>dark-icon · sm 38px</span>
+    </div>
+
   </div>
 
   Тэг

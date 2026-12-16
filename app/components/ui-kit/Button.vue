@@ -19,6 +19,7 @@ const props = withDefaults(
       | "ghost" // без фона, без обводки
       | "dark" // тёмный фон, белый текст
       | "dark-outline" // без фона, тёмная обводка, тёмный текст
+      | "dark-icon" // круглый 40×40
       | "icon" // только иконка, без фона
       | "icon-outline" // только иконка, с обводкой
       | "icon-white" // только иконка, белый фон
@@ -159,6 +160,24 @@ const buttonClass = computed(
   border-color: var(--color-bg-white);
 }
 
+/* === Icon Sm (круглая 40×40) === */
+.btn--dark-icon {
+  background: var(--color-text-heading);
+  color: var(--color-bg-white);
+  width: 40px;
+  height: 40px;
+  padding: 11px;
+  border-radius: 50%;
+}
+
+.btn--dark-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn--dark-icon:hover {
+  filter: brightness(1.5);
+}
 
 /* === Icon-варианты: общий каркас === */
 .btn--icon,

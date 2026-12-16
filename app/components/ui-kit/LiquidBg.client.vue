@@ -1,36 +1,22 @@
-<!--
-  Анимированный фон Wave Gradient (как в Framer) для Nuxt 3 / Vue 3.
-
-  Суффикс .client — Nuxt рендерит компонент только в браузере (WebGL на сервере не нужен).
-  Положить в components/ и использовать:
-
-    <section class="hero">
-      <LiquidBg />                       ← параметры по умолчанию = как на Framer
-      <div class="content">…</div>
-    </section>
-
-  .hero { position: relative; overflow: hidden; }
-  .hero .content { position: relative; z-index: 1; }
--->
 <template>
   <canvas ref="canvas" class="liquid-bg" aria-hidden="true" />
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 
 const props = withDefaults(
   defineProps<{
-    colors?: string[]; // 4 цвета
+    colors?: string[];
     seed?: number;
     speed?: number;
     freqX?: number;
     freqY?: number;
-    angle?: number; // градусы
+    angle?: number;
     amplitude?: number;
     softness?: number;
-    blend?: number; // 0 — простой градиент, 1 — с волнами
-    time?: number; // если задано — застывший кадр, секунды
+    blend?: number;
+    time?: number;
   }>(),
   {
     colors: () => ["#eff6ff", "#213fff", "#eff6ff", "#eff6ff"],
@@ -98,7 +84,6 @@ vec2 warpUV(vec2 uv){
   return cos(a) * uv + sin(a) * vec2(-uv.y, uv.x);
 }
 
-// мягкое круглое пятно: 1 внутри радиуса, плавно гаснет к r + soft
 float blob(vec2 p, vec2 c, float r, float soft){
   return 1.0 - smoothstep(r, r + soft, length(p - c));
 }
@@ -120,11 +105,10 @@ void main(){
   vec2 warped = warpUV(uv2) * 0.5 + 0.5;
   vec2 b = mix(tuv, warped - 0.5, u_blendAmount);
 
-  // экранные координаты с поправкой на пропорции — пятна остаются круглыми
   vec2 pb = vec2(b.x, b.y / ratio);
 
-  float m1 = blob(pb, vec2(-0.55, 0.40), 0.45, 0.40); // светлое пятно, левый верх
-  float m2 = blob(pb, vec2(0.50, 0.40), 0.50, 0.60);  // синее пятно, правый верх
+  float m1 = blob(pb, vec2(-0.55, 0.40), 0.45, 0.40);
+  float m2 = blob(pb, vec2(0.50, 0.40), 0.50, 0.60);
 
   vec3 l1 = mix(u_c0, u_c2, m1);
   vec3 l2 = mix(u_c3, u_c1, m2);
@@ -153,6 +137,8 @@ let raf = 0;
 let resizeObs: ResizeObserver | null = null;
 let visObs: IntersectionObserver | null = null;
 let visible = true;
+let inited = false;
+let pendingInit = false;
 
 function U(name: string) {
   return gl!.getUniformLocation(prog!, name);
@@ -175,17 +161,24 @@ function applyProps() {
   gl.uniform1f(U("u_blendAmount"), props.blend);
 }
 
-onMounted(() => {
-  const el = canvas.value;
-  if (!el) {
-    console.warn("LiquidBg: canvas не найден в шаблоне");
-    return;
-  }
+const uRes = ref<WebGLUniformLocation | null>(null);
+const uTime = ref<WebGLUniformLocation | null>(null);
+
+function init(el: HTMLCanvasElement) {
   gl = el.getContext("webgl", { antialias: false });
   if (!gl) {
     el.style.background = props.colors[1] ?? props.colors[0] ?? "#f0f0f0";
     return;
   }
+
+  el.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    cancelAnimationFrame(raf);
+  });
+  el.addEventListener("webglcontextrestored", () => {
+    inited = false;
+    init(el);
+  });
 
   const sh = (type: number, src: string) => {
     const s = gl!.createShader(type)!;
@@ -212,8 +205,8 @@ onMounted(() => {
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
   applyProps();
-  const uRes = U("u_resolution"),
-    uTime = U("u_time");
+  uRes.value = U("u_resolution");
+  uTime.value = U("u_time");
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -224,7 +217,7 @@ onMounted(() => {
       el.height = h;
     }
     gl!.viewport(0, 0, w, h);
-    gl!.uniform2f(uRes, w, h);
+    gl!.uniform2f(uRes.value!, w, h);
   };
   resizeObs = new ResizeObserver(resize);
   resizeObs.observe(el);
@@ -239,17 +232,31 @@ onMounted(() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const start = performance.now();
   const frame = (now: number) => {
-    if (visible) {
+    if (visible && gl && uTime.value) {
       const t = props.time ?? (reduce ? 0 : (now - start) / 1000);
-      gl!.uniform1f(uTime, t);
-      gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+      gl.uniform1f(uTime.value, t);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
-});
+}
 
-// параметры можно менять на лету
+async function tryInit() {
+  if (inited || pendingInit) return;
+  pendingInit = true;
+  await nextTick();
+  pendingInit = false;
+  const el = canvas.value;
+  if (!el) return;
+  inited = true;
+  init(el);
+}
+
+onMounted(() => tryInit());
+
+watch(canvas, () => tryInit());
+
 watch(
   () => [
     props.colors,
@@ -266,7 +273,6 @@ watch(
   { deep: true },
 );
 
-// при уходе со страницы освобождаем видеокарту (важно для навигации в Nuxt)
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf);
   resizeObs?.disconnect();

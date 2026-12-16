@@ -1,5 +1,5 @@
 <template>
-  <section class="about">
+  <section id="about" class="about">
     <UiKitHrTitleBlock
       top-text="О нас"
       title="Мы больше,"

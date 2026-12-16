@@ -1,5 +1,5 @@
 <template>
-  <section id="apply" class="apply mt-120">
+  <section id="form" class="apply mt-120">
     <div class="apply__inner">
       <!-- Декор: красная лента -->
       <img
