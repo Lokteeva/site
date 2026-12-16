@@ -30,7 +30,7 @@
         :key="vacancy.id"
         v-reveal
         class="fade-in"
-        :style="{ '--reveal-delay': `${Math.min(i, 5) * 100}ms` }"
+        :style="{ '--reveal-delay': `${Math.min(i, 6) * 20}ms` }"
       >
         <NuxtLink :to="vacancy.href" class="vacancies__card">
           <div class="vacancies__info">
@@ -140,6 +140,8 @@ const filteredVacancies = computed(() =>
 
 <style scoped>
 .vacancies {
+  max-width: 1440px;
+  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 
@@ -162,7 +164,9 @@ const filteredVacancies = computed(() =>
   text-transform: uppercase;
   color: var(--color-text-heading);
   cursor: pointer;
- transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .vacancies__filter--active,
@@ -187,7 +191,7 @@ const filteredVacancies = computed(() =>
   align-items: center;
   gap: var(--space-lg);
   padding: var(--space-md) var(--space-md);
-  background: rgba(255, 255, 255, 0.6); /* полупрозрачная белая карточка */
+  background: rgba(255, 255, 255, 0.6);
   border-radius: var(--radius-lg);
   transition: background 0.2s;
 }

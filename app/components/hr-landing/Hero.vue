@@ -6,6 +6,7 @@ const images = Array.from({ length: 16 }, (_, i) => ({
 
 const bgEl = ref<HTMLElement | null>(null);
 const carouselEl = ref<HTMLElement | null>(null);
+const heroEl = ref<HTMLElement | null>(null);
 
 let carResizeObs: ResizeObserver | null = null;
 
@@ -26,12 +27,17 @@ onMounted(() => {
   syncBgHeight();
   carResizeObs = new ResizeObserver(syncBgHeight);
   if (carouselEl.value) carResizeObs.observe(carouselEl.value);
+  if (heroEl.value) carResizeObs.observe(heroEl.value);
+
   window.addEventListener("resize", syncBgHeight);
+  window.addEventListener("load", syncBgHeight);
+  document.fonts?.ready.then(syncBgHeight);
 });
 
 onBeforeUnmount(() => {
   carResizeObs?.disconnect();
   window.removeEventListener("resize", syncBgHeight);
+  window.removeEventListener("load", syncBgHeight);
 });
 </script>
 
@@ -42,7 +48,7 @@ onBeforeUnmount(() => {
     </div>
     <HrLandingHeader />
 
-    <section class="hero">
+    <section ref="heroEl" class="hero">
       <h1 class="hero__title">
         Развивайся. Создавай.<br />
         Строй будущее вместе с нами
@@ -141,9 +147,13 @@ onBeforeUnmount(() => {
   margin-top: -200px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .hero__title {
     font-size: 2.5rem;
+  }
+
+  .hero__carousel {
+    margin-top: 0;
   }
 }
 </style>

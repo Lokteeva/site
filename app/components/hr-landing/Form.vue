@@ -234,7 +234,8 @@ async function onSubmit() {
 .apply__inner {
   position: relative;
   border-radius: var(--space-l);
-  padding: var(--space-lg) var(--space-xl) var(--space-xl);
+  /* padding: var(--space-lg) var(--space-xl) var(--space-xl); */
+  padding: var(--space-lg) 0;
   background: url("/image/bg/bg1.png") center / cover no-repeat;
   overflow: hidden;
 }
@@ -273,7 +274,11 @@ async function onSubmit() {
 .apply__content {
   position: relative;
   z-index: 1;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
 }
+
 
 /* ---------- Метка «Отправить резюме» ---------- */
 .apply__label {
@@ -548,15 +553,6 @@ async function onSubmit() {
     width: 110px;
     top: 6%;
     left: 55%;
-  }
-}
-
-@media (min-width: 1441px) {
-  .apply__inner {
-    width: 100vw;
-    margin-left: calc(50% - 50vw); /* вытащить блок на всю ширину вьюпорта */
-    padding: var(--space-lg) calc(50vw - 720px + var(--space-xl))
-      var(--space-xl) calc(50vw - 720px + var(--space-xl));
   }
 }
 </style>

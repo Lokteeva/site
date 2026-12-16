@@ -102,3 +102,9 @@
   font-size: 13px;
   color: var(--color-text-body-subtle);
 }
+
+@media (max-width: 1024px) {
+  .typo-display-md {
+  font-size: 53px;
+}
+}

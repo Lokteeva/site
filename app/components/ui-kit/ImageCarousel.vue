@@ -223,7 +223,6 @@ onBeforeUnmount(() => {
   will-change: transform;
   transform: rotateY(calc(var(--i) * var(--step) + var(--lean, 0deg)))
     translateZ(calc(-1 * var(--r, 1100px))) rotateX(var(--bend, 0deg));
-  box-shadow: 0 20px 30px rgb(0 0 0 / 0.15);
 }
 .card img {
   width: 100%;

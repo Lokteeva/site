@@ -90,9 +90,10 @@
   </section>
 </template>
 
-
 <style scoped>
 .directions {
+  max-width: 1440px;
+  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 

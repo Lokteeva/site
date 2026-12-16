@@ -29,13 +29,14 @@
       </nav>
 
       <div class="flex gap-8">
-        <UiKitButton variant="dark">
+        <UiKitButton variant="dark" to="/hr/vacancies">
           Вакансии
           <svg class="svg16" aria-hidden="true">
             <use href="#icon-arrow-up" />
           </svg>
         </UiKitButton>
         <UiKitButton
+          class="header__burger"
           variant="dark-icon"
           :aria-label="menuOpen ? 'Закрыть меню' : 'Открыть меню'"
           :aria-expanded="menuOpen"
@@ -115,9 +116,9 @@
               </div>
             </div>
 
-            <a href="#outside" class="menu__sublink" @click="close">События</a>
+            <a href="#outside" class="menu__item" @click="close">События</a>
 
-            <a href="#footer" class="menu__sublink" @click="close"
+            <a href="#footer" class="menu__item" @click="close"
               >Cenricore Group</a
             >
           </nav>
@@ -129,12 +130,6 @@
             <a href="mailto:hq@centicore.ru" class="menu__email">
               hq@centicore.ru
             </a>
-            <UiKitButton to="/vacancies" variant="dark" class="menu__cta">
-              Смотреть вакансии
-              <svg class="svg18" aria-hidden="true">
-                <use href="#icon-arrow-up" />
-              </svg>
-            </UiKitButton>
           </div>
         </div>
       </div>
@@ -320,12 +315,17 @@ onBeforeUnmount(() => {
   }
 
   .header__logo-svg {
-    height: 38px;
+    height: 32px;
+  }
+
+  .header__container {
+    padding-left: 0;
   }
 }
 
 @media (min-width: 1025px) {
-  .menu {
+  .menu,
+  .header__burger {
     display: none;
   }
 }

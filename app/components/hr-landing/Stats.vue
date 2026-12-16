@@ -1,21 +1,21 @@
 <template>
-  <section id="stats" class="landing-section mt-64">
-      <div class="stats__grid">
-        <div
-          v-for="(stat, index) in stats"
-          :key="stat.label"
-          v-reveal
-          class="stats__card fade-in"
-          :style="{ '--reveal-delay': `${index * 100}ms` }"
-        >
-          <div class="typo-display-md text-brand">
-            {{ stat.value }}
-          </div>
-          <div class="text-caption text-color stats__label">
-            {{ stat.label }}
-          </div>
+  <section id="stats" class="landing-section">
+    <div class="stats__grid">
+      <div
+        v-for="(stat, index) in stats"
+        :key="stat.label"
+        v-reveal
+        class="stats__card fade-in"
+        :style="{ '--reveal-delay': `${index * 100}ms` }"
+      >
+        <div class="typo-display-md text-brand">
+          {{ stat.value }}
+        </div>
+        <div class="text-caption text-color stats__label">
+          {{ stat.label }}
         </div>
       </div>
+    </div>
   </section>
 </template>
 
@@ -41,6 +41,10 @@ const stats = [
 </script>
 
 <style scoped>
+.landing-section {
+  margin-top: 64px;
+}
+
 .stats__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -56,19 +60,12 @@ const stats = [
 }
 
 @media (max-width: 1024px) {
+  .landing-section {
+    margin-top: 24px;
+  }
   .stats__grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md) var(--space-sm);
-  }
-}
-
-@media (max-width: 420px) {
-  .stats__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stats__value {
-    font-size: 44px; /* NEOPIXEL 56px на узком экране крупновата */
+    gap: 28px 24px;
   }
 }
 </style>

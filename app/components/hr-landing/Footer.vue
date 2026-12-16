@@ -217,9 +217,9 @@ const certs = ["iso1", "iso2", "iso3"];
 .footer__inner {
   position: relative;
   z-index: 1;
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: var(--space-l) var(--space-l) 0;
+  padding: var(--space-l) var(--space-xl) 0;
 }
 
 /* ---------- Верхняя строка ---------- */

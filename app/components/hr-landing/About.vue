@@ -5,6 +5,7 @@
       title="Мы больше,"
       subtitle="чем просто команда"
       icon="icon-mark-6"
+      icon-second="icon-mark-6.1"
       animation="rotate"
       button-text="Наша компания"
       button-href="/about"
@@ -188,7 +189,7 @@ onBeforeUnmount(() => {
   object-fit: cover;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1024px) {
   .video {
     aspect-ratio: 4 / 3;
   }
@@ -199,8 +200,8 @@ onBeforeUnmount(() => {
   }
 
   .video__play svg {
-    width: 22px;
-    height: 22px;
+    width: 40px;
+    height: 40px;
   }
 }
 </style>

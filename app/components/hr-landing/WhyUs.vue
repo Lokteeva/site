@@ -18,7 +18,7 @@
           role="button"
           tabindex="0"
           :aria-pressed="i === activeIndex"
-          @click="activeIndex = i"
+          @mouseenter="activeIndex = i"
           @keydown.enter="activeIndex = i"
         >
           <!-- Фото, «выезжающее» из-за карточки как из папки -->
@@ -94,6 +94,8 @@ const items = [
 
 <style scoped>
 .why-us {
+  max-width: 1440px;
+  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 

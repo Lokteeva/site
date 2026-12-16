@@ -32,6 +32,23 @@
       draggable="false"
     />
 
+    <!-- Две наложенные иконки: нижняя статична, верхняя вращается -->
+    <div
+      v-else-if="icon && iconSecond"
+      class="hr-title-block__sprite-wrap"
+      aria-hidden="true"
+    >
+      <svg class="hr-title-block__sprite hr-title-block__sprite--layer">
+        <use :href="`#${icon}`"></use>
+      </svg>
+      <svg
+        class="hr-title-block__sprite hr-title-block__sprite--layer"
+        :class="animationClass"
+      >
+        <use :href="`#${iconSecond}`"></use>
+      </svg>
+    </div>
+
     <!-- Иконка из SVG-спрайта -->
     <svg
       v-else-if="icon"
@@ -52,6 +69,7 @@ interface Props {
   image?: string; // путь к файлу из паблика: '/image/about/logo.png'
   imageAlt?: string;
   icon?: string; // id символа из спрайта: 'about-logo-rotate'
+  iconSecond?: string; // второй слой поверх icon: 'icon-mark-6.1'
   buttonText?: string;
   buttonHref?: string;
   animation?: "rotate" | "float" | "pulse" | "none";
@@ -63,13 +81,14 @@ const props = withDefaults(defineProps<Props>(), {
   image: undefined,
   imageAlt: "",
   icon: undefined,
+  iconSecond: undefined,
   buttonText: undefined,
   buttonHref: undefined,
   animation: "none",
 });
 
 const animationClass = computed(() =>
-  props.animation === "none" ? "" : `hr-title-block--anim-${props.animation}`
+  props.animation === "none" ? "" : `hr-title-block--anim-${props.animation}`,
 );
 </script>
 
@@ -155,6 +174,24 @@ const animationClass = computed(() =>
   ); /* работает, если в спрайте fill="currentColor" */
 }
 
+/* Обёртка для двух наложенных иконок */
+.hr-title-block__sprite-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 320px;
+  height: 240px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Слои: одинаковые габариты, центрирование через margin: auto */
+.hr-title-block__sprite--layer {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--color-bg-brand);
+}
+
 /* ---------- Анимации картинки ---------- */
 
 /* Вращение — для круглых иконок */
@@ -218,15 +255,37 @@ const animationClass = computed(() =>
   }
 
   .hr-title-block__image,
-  .hr-title-block__sprite {
-    order: -1; /* на мобильных картинка сверху */
-    max-width: 200px;
-    max-height: 180px;
+  .hr-title-block__sprite,
+  .hr-title-block__sprite-wrap {
+    max-width: 96px;
+    max-height: 96px;
   }
 
-  .hr-title-block__sprite {
-    width: 200px;
-    height: 180px;
+  .hr-title-block__top-text {
+    font-size: 14px;
+  }
+
+  .hr-title-block__title,
+  .hr-title-block__subtitle {
+    font-size: clamp(30px, 5vw, 60px);
+  }
+
+  .hr-title-block {
+    position: relative;
+  }
+
+  .hr-title-block__image,
+  .hr-title-block__sprite,
+  .hr-title-block__sprite-wrap {
+    position: absolute;
+    top: -10px;
+    right: 0;
+  }
+
+  /* на мобилке слой-иконка должен ужаться вместе с обёрткой */
+  .hr-title-block__sprite--layer {
+    width: 96px;
+    height: 96px;
   }
 }
 </style>

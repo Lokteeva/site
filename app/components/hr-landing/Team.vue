@@ -108,17 +108,17 @@
 
 <script setup lang="ts">
 interface ReviewItem {
-  id: number
-  type?: 'video' | 'text'
-  lead?: boolean
-  text: string
-  name: string
-  role?: string
-  avatar?: string
+  id: number;
+  type?: "video" | "text";
+  lead?: boolean;
+  text: string;
+  name: string;
+  role?: string;
+  avatar?: string;
 }
 
 const videoSrc = ref(
-  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
 );
 
 const playing = ref(false);
@@ -127,44 +127,44 @@ const videoEl = ref<HTMLVideoElement | null>(null);
 const items: ReviewItem[] = [
   {
     id: 2,
-    text: 'Компания создает условия, в которых хочется расти вместе с продуктом. Крутые эксперты рядом, современное внимание к качеству — то, что нужно для сильной карьеры.',
-    name: 'Иван Иванов',
-    role: 'Менеджер',
-    avatar: '/image/img/avatar-1.jpg',
+    text: "Компания создает условия, в которых хочется расти вместе с продуктом. Крутые эксперты рядом, современное внимание к качеству — то, что нужно для сильной карьеры.",
+    name: "Иван Иванов",
+    role: "Менеджер",
+    avatar: "/image/img/avatar-1.jpg",
   },
   {
     id: 3,
     lead: true,
-    text: 'Работа в этой компании дает уникальную свободу для роста',
-    name: 'Иван Иванов',
-    role: 'Менеджер',
-    avatar: '/image/img/avatar-2.jpg',
+    text: "Работа в этой компании дает уникальную свободу для роста",
+    name: "Иван Иванов",
+    role: "Менеджер",
+    avatar: "/image/img/avatar-2.jpg",
   },
   {
     id: 4,
-    text: 'Компания создает условия, в которых хочется расти вместе с продуктом. Крутые эксперты рядом, современное внимание к качеству — это именно то, что нужно для сильной карьеры.',
-    name: 'Иван Иванов',
-    role: 'Менеджер',
-    avatar: '/image/img/avatar-1.jpg',
+    text: "Компания создает условия, в которых хочется расти вместе с продуктом. Крутые эксперты рядом, современное внимание к качеству — это именно то, что нужно для сильной карьеры.",
+    name: "Иван Иванов",
+    role: "Менеджер",
+    avatar: "/image/img/avatar-1.jpg",
   },
   {
     id: 5,
-    text: 'Здесь ценят инициативу и дают пространство для своих решений. За полгода вырос от джуна до ведущего разработчика.',
-    name: 'Анна Петрова',
-    role: 'Разработчик',
-    avatar: '/image/img/avatar-2.jpg',
+    text: "Здесь ценят инициативу и дают пространство для своих решений. За полгода вырос от джуна до ведущего разработчика.",
+    name: "Анна Петрова",
+    role: "Разработчик",
+    avatar: "/image/img/avatar-2.jpg",
   },
   {
     id: 6,
-    text: 'Атмосфера открытости и поддержка на каждом этапе. Не страшно предлагать идеи и браться за сложные задачи.',
-    name: 'Сергей Морозов',
-    role: 'Аналитик',
-    avatar: '/image/img/avatar-1.jpg',
+    text: "Атмосфера открытости и поддержка на каждом этапе. Не страшно предлагать идеи и браться за сложные задачи.",
+    name: "Сергей Морозов",
+    role: "Аналитик",
+    avatar: "/image/img/avatar-1.jpg",
   },
 ];
 
 // только белые карточки — видео-карточка в ряду отдельно
-const cards = items.filter((item) => item.type !== 'video');
+const cards = items.filter((item) => item.type !== "video");
 const doubledItems = [...cards, ...cards];
 
 /* ---------- Убегающая кнопка play ---------- */
@@ -205,29 +205,31 @@ function onLeave() {
 /* ---------- Плеер ---------- */
 function openPlayer() {
   playing.value = true;
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow = "hidden";
 }
 
 function closePlayer() {
   playing.value = false;
-  document.body.style.overflow = '';
+  document.body.style.overflow = "";
 }
 
 function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape' && playing.value) closePlayer();
+  if (e.key === "Escape" && playing.value) closePlayer();
 }
 
-onMounted(() => window.addEventListener('keydown', onKey));
+onMounted(() => window.addEventListener("keydown", onKey));
 
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onKey);
+  window.removeEventListener("keydown", onKey);
   videoEl.value?.pause();
-  document.body.style.overflow = '';
+  document.body.style.overflow = "";
 });
 </script>
 
 <style scoped>
 .team {
+  max-width: 1440px;
+  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 
