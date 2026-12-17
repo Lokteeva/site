@@ -50,12 +50,11 @@ function smoothstep(a: number, b: number, x: number) {
 
 function tick() {
   if (dragging) {
-    // угол догоняет курсор — движение упругое, без рывков
-    angle += (targetAngle - angle) * 0.22;
-    // сглаженная скорость питает lean/bend/blur
-    velocity += (rawVelocity - velocity) * 0.15;
+    // угол догоняет курсор медленнее — движение тягучее, «с инерцией»
+    angle += (targetAngle - angle) * 0.1;
+    // сглаженная скорость тоже успокаивается мягче
+    velocity += (rawVelocity - velocity) * 0.08;
   } else {
-    // после отпускания скорость плавно возвращается к круизу (или к нулю на паузе)
     const target = paused.value ? 0 : effectiveCruise;
     velocity += (target - velocity) * 0.06;
     angle += velocity;
@@ -108,6 +107,7 @@ function onDown(e: PointerEvent) {
   lastX = e.clientX;
   lastT = performance.now();
   rawVelocity = 0;
+  velocity = velocity * 0.3; // круиз не обрываем резко, а гасим
   rootEl.value?.setPointerCapture(e.pointerId);
 }
 
@@ -116,20 +116,17 @@ function onMove(e: PointerEvent) {
   const now = performance.now();
   const dt = Math.max(now - lastT, 1);
   const dx = e.clientX - lastX;
-  targetAngle += dx * 0.18; // пишем только в цель, не в реальный угол
-  rawVelocity = dx * 0.18 * (16 / dt); // скорость в deg/кадр — ею же питается «загиб»
+  targetAngle += dx * 0.12; // чувствительность снижена: 0.18 → 0.12
+  // мгновенная скорость этого события
+  const instant = dx * 0.12 * (16 / dt);
+  // сглаживаем: скорость не прыгает от события к событию
+  rawVelocity += (instant - rawVelocity) * 0.25;
   lastX = e.clientX;
   lastT = now;
 }
 
 function onUp() {
   dragging = false;
-}
-
-function onWheel(e: WheelEvent) {
-  // тачпад шлёт deltaX при горизонтальном скролле, мышь — только deltaY
-  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-  velocity += d * 0.02;
 }
 
 function onKey(e: KeyboardEvent) {
@@ -159,7 +156,6 @@ onBeforeUnmount(() => {
     @pointermove="onMove"
     @pointerup="onUp"
     @pointercancel="onUp"
-    @wheel="onWheel"
   >
     <div
       ref="tunnelEl"
