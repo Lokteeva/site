@@ -8,15 +8,38 @@
         </svg>
 
         <div class="footer__top-actions">
-          <UiKitButton to="https://centicore-group.ru" variant="dark-outline">
+          <UiKitButton
+            to="https://centicore-group.ru"
+            variant="dark-outline"
+            class="footer__btn-hide"
+          >
             Centicore Group
             <svg class="svg16" aria-hidden="true">
               <use href="#icon-arrow-up" />
             </svg>
           </UiKitButton>
 
-          <UiKitButton to="/vacancies" variant="hero" size="md">
+          <!-- десктопная: без иконки, md -->
+          <UiKitButton
+            to="/vacancies"
+            variant="hero"
+            size="md"
+            class="footer__btn-desktop"
+          >
             Вакансии
+          </UiKitButton>
+
+          <!-- мобильная: sm + стрелка -->
+          <UiKitButton
+            class="footer__btn-mobile"
+            to="/vacancies"
+            variant="white-sm"
+            size="sm"
+          >
+            Вакансии
+            <svg class="svg16" aria-hidden="true">
+              <use href="#icon-arrow-up" />
+            </svg>
           </UiKitButton>
         </div>
       </div>
@@ -64,15 +87,24 @@
 
         <div class="footer__col">
           <h3 class="footer__col-title">Контакты</h3>
-          <a href="tel:+74951616111" class="footer__link footer__link--contact">
-            +7 (495) 161-61-11
-          </a>
-          <a
-            href="mailto:hr@centicore.ru"
-            class="footer__link footer__link--contact"
-          >
-            hr@centicore.ru
-          </a>
+          <ul class="footer__links">
+            <li>
+              <a
+                href="tel:+74951616111"
+                class="footer__link footer__link--contact"
+              >
+                +7 (495) 161-61-11
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:hr@centicore.ru"
+                class="footer__link footer__link--contact"
+              >
+                hr@centicore.ru
+              </a>
+            </li>
+          </ul>
           <p class="footer__address">
             127015, г. Москва, вн.тер.г. муниципальный округ Беговой, проезд
             Бумажный, д. 19, помещ. 7/38
@@ -82,29 +114,25 @@
 
       <!-- Юридические лица -->
       <div class="footer__legal">
-        <h3 class="footer__col-title mt-24">Юридические лица</h3>
-
-        <div class="footer__legal-col">
-          <p class="footer__legal-text">
-            Общество с ограниченной ответственностью «ОБЪЕДИНЕННАЯ СЕТЕВАЯ
-            КОМПАНИЯ — ЮГ»
-          </p>
-          <p class="footer__legal-text">ИНН: 7707804672</p>
-          <p class="footer__legal-text">КПП: 771401001</p>
-          <p class="footer__legal-text">ОКВЭД: 62.01</p>
-          <p class="footer__legal-text">Код ИТ деятельности 1.01</p>
-          <p class="footer__legal-text">Код ИТ деятельности 2.01</p>
-        </div>
-
-        <div class="footer__legal-col">
-          <p class="footer__legal-text">
-            Общество с ограниченной ответственностью «СЕНТИКОР СОЛЮШНС»
-          </p>
-          <p class="footer__legal-text">ИНН: 9709032707</p>
-          <p class="footer__legal-text">КПП: 771401001</p>
-          <p class="footer__legal-text">ОКВЭД: 62.01</p>
-          <p class="footer__legal-text">Код ИТ деятельности 1.01</p>
-          <p class="footer__legal-text">Код ИТ деятельности 2.01</p>
+        <h3 class="footer__col-title">Юридические лица</h3>
+        <div class="footer__legal-wrapper">
+          <div
+            v-for="entity in legalEntities"
+            :key="entity.inn"
+            class="footer__legal-col"
+          >
+            <p class="footer__legal-name">{{ entity.name }}</p>
+            <ul class="footer__legal-details">
+              <li
+                v-for="item in entity.details"
+                :key="item"
+                class="footer__legal-text"
+              >
+                {{ item }}
+              </li>
+            </ul>
+            <p class="footer__legal-compact">{{ entity.compact }}</p>
+          </div>
         </div>
       </div>
 
@@ -203,6 +231,35 @@ const socials: Social[] = [
 ];
 
 const certs = ["iso1", "iso2", "iso3"];
+
+const legalEntities = [
+  {
+    inn: "7707804672",
+    name: "Общество с ограниченной ответственностью «ОБЪЕДИНЕННАЯ СЕТЕВАЯ КОМПАНИЯ — ЮГ»",
+    details: [
+      "ИНН: 7707804672",
+      "КПП: 771401001",
+      "ОКВЭД: 62.01",
+      "Код ИТ деятельности 1.01",
+      "Код ИТ деятельности 2.01",
+    ],
+    compact:
+      "ООО «Объединенная сетевая компания – Юг»\nИНН 7707804672 · КПП 771401001 · ОКВЭД 62.01 · Код ИТ-деятельности 1.01, 2.01",
+  },
+  {
+    inn: "9709032707",
+    name: "Общество с ограниченной ответственностью «СЕНТИКОР СОЛЮШНС»",
+    details: [
+      "ИНН: 9709032707",
+      "КПП: 771401001",
+      "ОКВЭД: 62.01",
+      "Код ИТ деятельности 1.01",
+      "Код ИТ деятельности 2.01",
+    ],
+    compact:
+      "ООО «Сентикор Солюшнс»\nИНН 9709032707 · КПП 771401001 · ОКВЭД 62.01 · Код ИТ-деятельности 1.01, 2.01",
+  },
+];
 </script>
 
 <style scoped>
@@ -225,7 +282,7 @@ const certs = ["iso1", "iso2", "iso3"];
 /* ---------- Верхняя строка ---------- */
 .footer__top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
 }
@@ -252,13 +309,15 @@ const certs = ["iso1", "iso2", "iso3"];
 .footer__col {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .footer__col-title {
   font-family: var(--font-somic);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 22px;
   margin-bottom: var(--space-md);
+  color: var(--color-bg-white);
 }
 
 .footer__links {
@@ -272,7 +331,7 @@ const certs = ["iso1", "iso2", "iso3"];
 
 .footer__link {
   font-family: var(--font-somic);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-grey-light);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -284,43 +343,43 @@ const certs = ["iso1", "iso2", "iso3"];
 
 .footer__link--contact {
   width: max-content;
+  font-weight: 500;
 }
 
 .footer__address {
   margin-top: var(--space-md);
   font-family: var(--font-somic);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--color-grey-light);
   max-width: 260px;
 }
 
-/* ---------- Юрлица ---------- */
+/* ---------- Юридические лица ---------- */
 .footer__legal {
+  margin-top: var(--space-xxl);
+}
+
+.footer__legal-details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__legal-wrapper {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-sm) var(--space-lg);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-md);
 }
 
-/* заголовок — в первой ячейке */
-.footer__legal > .footer__col-title {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-/* обе колонки — во второй строке, стартуют на одной линии */
-.footer__legal-col {
-  grid-row: 2;
-}
-
-.footer__legal-col:nth-child(2) {
-  grid-column: 1;
-  max-width: 280px;
-}
-
-.footer__legal-col:nth-child(3) {
-  grid-column: 2;
-  max-width: 280px;
+/* десктопный вид: название + отдельные строки реквизитов */
+.footer__legal-name {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-somic);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-grey-light);
 }
 
 .footer__legal-text {
@@ -332,11 +391,22 @@ const certs = ["iso1", "iso2", "iso3"];
 }
 
 /* ---------- Соцсети и сертификаты ---------- */
+.footer__legal-compact {
+  display: none;
+  margin: 0;
+  white-space: pre-line;
+  font-family: var(--font-somic);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-grey-light);
+}
+
+/* ---------- Нижняя строка: соцсети и сертификаты ---------- */
 .footer__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
   margin-top: 80px;
   margin-bottom: 16px;
   max-height: 54px;
@@ -349,6 +419,7 @@ const certs = ["iso1", "iso2", "iso3"];
   margin: 0;
   padding: 0;
   list-style: none;
+  height: 40px;
 }
 
 .footer__social {
@@ -412,47 +483,162 @@ const certs = ["iso1", "iso2", "iso3"];
 .footer__watermark {
   display: block;
   width: 100%;
-  margin-top: calc(
-    -1 * var(--space-md)
-  ); /* подтянуть к контенту, подгони по макету */
+  margin-top: calc(-1 * var(--space-md));
   pointer-events: none;
   user-select: none;
 }
 
-/* ---------- Адаптив ---------- */
+.footer__btn-mobile {
+  display: none;
+}
+
+/* ---------- Планшет и мобилка ---------- */
 @media (max-width: 1024px) {
-  .footer__nav,
-  .footer__legal {
-    grid-template-columns: repeat(2, 1fr);
+  .footer__btn-hide {
+    display: none;
   }
 
-  .footer__top {
-    flex-direction: column;
+  .footer__btn-desktop {
+    display: none;
+  }
+
+  .footer__btn-mobile {
+    display: inline-flex;
+  }
+
+  .footer__nav {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+   /* «События» тоже растворяем */
+  .footer__col:nth-child(3) {
+    display: contents;
+  }
+
+  .footer__col:nth-child(3) .footer__col-title {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+
+  .footer__col:nth-child(3) .footer__links {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  /* «Контакты» — как раньше */
+  .footer__col:nth-child(4) {
+    display: contents;
+  }
+
+  .footer__col:nth-child(4) .footer__col-title {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+
+  .footer__col:nth-child(4) .footer__links {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .footer__address {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    max-width: 100%;
+    font-family: var(--font-onest);
+    font-size: 12px;
+  }
+
+  .footer__link {
+    font-family: var(--font-onest);
+    font-size: 12px;
+  }
+
+  .footer__col-title {
+    font-family: var(--font-onest);
+    font-size: 18px;
+  }
+
+  /* юрлица: одна колонка, компактный текст */
+  .footer__legal-wrapper {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer__legal-name,
+  .footer__legal-text {
+    display: none;
+  }
+
+  .footer__legal-compact {
+    display: block;
   }
 
   .footer__bottom {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: 32px;
+    margin-bottom: 45px;
+    max-height: none;
+  }
+
+  .footer__socials {
+    width: 100%;
+  }
+
+  .footer__certs {
+    width: 100%;
+    gap: 42px;
+  }
+
+  /* Круглые иконки */
+  .footer__social-icon--tg,
+  .footer__social-icon--vk {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer__social-icon--youtube {
+    width: 32px;
+    height: auto;
+  }
+
+  /* Текстовые логотипы: ширина своя, высота — auto, чтобы не сжимались */
+  .footer__social-icon--hh {
+    width: 24px;
+    height: auto;
+  }
+
+  .footer__social-icon--habr {
+    width: 27px;
+    height: auto;
+  }
+
+  .footer__social-icon--vc {
+    width: 27px;
+    height: 24px;
+  }
+
+  .footer__social-icon--sk {
+    width: 60px;
+    height: 45px;
+  }
+
+  .footer__cert {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
   }
 }
 
-@media (max-width: 640px) {
-  .footer__nav,
-  .footer__legal {
-    grid-template-columns: 1fr;
-  }
-
-  .footer__legal-col:nth-child(2),
-  .footer__legal-col:nth-child(3) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-}
-
+/* ---------- Широкий десктоп ---------- */
 @media (min-width: 1441px) {
   .footer {
     width: 100vw;
-    margin-left: calc(50% - 50vw); /* вытащить блок на всю ширину вьюпорта */
+    margin-left: calc(50% - 50vw);
   }
 }
 </style>

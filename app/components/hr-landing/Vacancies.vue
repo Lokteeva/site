@@ -290,6 +290,7 @@ const filteredVacancies = computed(() =>
     grid-template-areas:
       "info arrow"
       "badges arrow";
+    border: 1px solid rgba(var(--color-text-heading-rgb), 0.1);
   }
 
   .vacancies__info {
@@ -307,6 +308,35 @@ const filteredVacancies = computed(() =>
 
   .vacancies__title {
     font-size: 18px;
+  }
+
+  .vacancies__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .vacancies__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vacancies__filter {
+    padding: 9px 14px;
+    background: none;
+    border: 1px solid rgba(var(--color-text-heading-rgb), 0.12);
+    font-family: var(--font-onest);
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .vacancies__filter--active,
+  .vacancies__filter:hover {
+    background: var(--color-gray-900);
+    color: var(--color-bg-white);
+  }
+  .vacancies__category {
+    font-weight: 500;
   }
 }
 </style>

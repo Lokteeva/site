@@ -9,22 +9,6 @@
         class="apply__ribbon"
       />
 
-      <!-- Декор: робот -->
-      <img
-        src="/image/hr/21.png"
-        alt=""
-        aria-hidden="true"
-        class="apply__robot"
-      />
-
-      <!-- Декор: конверт -->
-      <img
-        src="/image/hr/19.png"
-        alt=""
-        aria-hidden="true"
-        class="apply__envelope"
-      />
-
       <div v-reveal class="apply__content fade-in">
         <p class="apply__label">
           <svg class="svg18 apply__label-icon" aria-hidden="true">
@@ -38,6 +22,22 @@
           <span>подходящую вакансию?</span><br />
           Расскажи о себе!
         </h2>
+
+        <!-- Декор: обёртка-якорь для робота и конверта -->
+        <div class="apply__decor">
+          <img
+            src="/image/hr/21.png"
+            alt=""
+            aria-hidden="true"
+            class="apply__robot"
+          />
+          <img
+            src="/image/hr/19.png"
+            alt=""
+            aria-hidden="true"
+            class="apply__envelope"
+          />
+        </div>
 
         <form class="apply__form" @submit.prevent="onSubmit">
           <div class="apply__row">
@@ -249,24 +249,27 @@ async function onSubmit() {
   z-index: 0;
 }
 
-/* ---------- Декор: робот — не больше 40% ширины ---------- */
-.apply__robot {
+/* ---------- Декор: обёртка-якорь ---------- */
+.apply__decor {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 40%;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
 }
 
-/* ---------- Декор: конверт ---------- */
+/* робот прижат к низу карточки — минус нижний паддинг inner */
+.apply__robot {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--space-lg));
+  width: 40%;
+}
+
 .apply__envelope {
   position: absolute;
   top: 17%;
-  left: 62%;
+  right: 30%;
   width: 10%;
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* ---------- Контент над декором ---------- */
@@ -277,7 +280,6 @@ async function onSubmit() {
   margin-inline: auto;
   padding-inline: var(--space-xl);
 }
-
 
 /* ---------- Метка «Отправить резюме» ---------- */
 .apply__label {
@@ -305,12 +307,7 @@ async function onSubmit() {
 }
 
 .apply__title span {
-  color: rgba(
-    255,
-    255,
-    255,
-    0.4
-  ); /* приглушённая строка «подходящую вакансию?» */
+  color: rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- Форма — до 50% ширины блока ---------- */
@@ -526,32 +523,77 @@ async function onSubmit() {
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
+  .apply__inner {
+    padding: 28px 16px 24px;
+  }
+
+  .apply__content {
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .apply__decor {
+    position: relative;
+    inset: auto;
+    margin-top: var(--space-md);
+  }
+
+  .apply__robot {
+    position: static;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .apply__envelope {
+    position: absolute;
+    top: -10px;
+    right: 20%;
+  }
+
+  .apply__form {
+    max-width: 100%;
+    margin-top: var(--space-lg);
+  }
+
   .apply__row {
     grid-template-columns: 1fr;
   }
 
-  .apply__title,
-  .apply__form {
-    max-width: 100%;
+  .apply__submit {
+    width: 100%;
   }
+}
 
+@media (max-width: 789px) {
   .apply__title {
-    font-size: 32px;
-  }
-
-  .apply__robot {
-    width: 45%;
+    max-width: 100%;
+    font-size: 40px;
   }
 
   .apply__ribbon {
-    left: 40%;
-    width: 90%;
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .apply__title {
+    max-width: 100%;
+    font-size: 28px;
+  }
+
+  .apply__robot {
+    position: static;
+    display: block;
+    width: 60%;
+    max-width: 320px;
+    margin: 12px 15% 0 0;
   }
 
   .apply__envelope {
-    width: 110px;
-    top: 6%;
-    left: 55%;
+    position: absolute;
+    top: -10px;
+    right: 10%;
+    width: 75px;
   }
 }
 </style>

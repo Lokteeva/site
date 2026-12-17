@@ -68,7 +68,7 @@
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>dark + icon · md 40px</span>
+      <span>dark · md 40px</span>
     </div>
 
     <!-- Dark: sm (38px, uppercase) -->
@@ -114,14 +114,22 @@
       <span>dark-outline · sm 38px</span>
     </div>
 
-        <div class="buttons-demo__item">
- <UiKitButton variant="dark-icon" aria-label="Открыть">
-  <svg aria-hidden="true"><use href="#icon-menu" /></svg>
-</UiKitButton>
-
+    <div class="buttons-demo__item">
+      <UiKitButton variant="dark-icon" aria-label="Открыть">
+        <svg aria-hidden="true"><use href="#icon-menu" /></svg>
+      </UiKitButton>
       <span>dark-icon · sm 38px</span>
     </div>
 
+    <div class="buttons-demo__item">
+      <UiKitButton to="/vacancies" variant="white-sm" size="sm">
+        Подробнее
+        <svg class="svg16" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>white-sm · sm 38px</span>
+    </div>
   </div>
 
   Тэг

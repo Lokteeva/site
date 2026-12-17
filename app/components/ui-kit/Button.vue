@@ -14,6 +14,7 @@ const props = withDefaults(
   defineProps<{
     /** Внешний вид */
     variant?:
+      | "white-sm"
       | "primary" // цветной фон
       | "outline" // без фона, с обводкой
       | "ghost" // без фона, без обводки
@@ -241,5 +242,26 @@ const buttonClass = computed(
 .btn--hero:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* белая 38 */
+.btn--white-sm {
+  height: 38px;
+  background: var(--color-bg-white);
+  color: var(--color-text-heading);
+  padding: 10px 16px;
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.btn--white-sm svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn--white-sm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 </style>

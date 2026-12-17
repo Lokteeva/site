@@ -573,7 +573,7 @@ onBeforeUnmount(() => {
   }
 
   .team__slide {
-    flex: 0 0 85%; /* следующий слайд подглядывает справа */
+    flex: 0 0 300px;
     height: 320px;
     scroll-snap-align: start;
   }
