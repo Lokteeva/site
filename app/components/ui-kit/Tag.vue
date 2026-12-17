@@ -4,11 +4,11 @@
 
 <script setup lang="ts">
 interface Props {
-  variant?: 'dark' | 'light';
+  variant?: "dark" | "light";
 }
 
 withDefaults(defineProps<Props>(), {
-  variant: 'dark',
+  variant: "dark",
 });
 </script>
 
@@ -16,7 +16,7 @@ withDefaults(defineProps<Props>(), {
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 8px 12px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   font-family: var(--font-somic);
   font-size: 14px;
@@ -26,9 +26,10 @@ withDefaults(defineProps<Props>(), {
   text-transform: uppercase;
   overflow-wrap: break-word;
   word-break: break-word;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
-
 
 .tag--dark {
   border: 1px solid var(--color-gray-900);
@@ -50,5 +51,20 @@ withDefaults(defineProps<Props>(), {
 .tag--light:hover {
   background: var(--color-bg-white);
   color: var(--color-gray-900);
+}
+
+@media (max-width: 1024px) {
+  .tag {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+
+  .tag--dark {
+    border: 1px solid var(--color-grey-light);
+  }
+
+  .tag--light {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
 }
 </style>

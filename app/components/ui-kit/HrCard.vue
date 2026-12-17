@@ -14,10 +14,7 @@
 
     <header class="hr-card__head">
       <h3 class="hr-card__title">{{ title }}</h3>
-      <span
-        v-if="arrow"
-        class="hr-card__arrow hr-card__arrow--badge"
-      >
+      <span v-if="arrow" class="hr-card__arrow hr-card__arrow--badge">
         <svg class="svg24" aria-hidden="true">
           <use href="#icon-arrow-up"></use>
         </svg>
@@ -79,7 +76,7 @@ const tagsVariant = computed(() => (props.tone === "white" ? "dark" : "light"));
 
 /* ---------- Тоны ---------- */
 .hr-card--white {
-  background: var(--color-bg-white);
+  background: var(--color-bg-neutral-soft);
 }
 
 .hr-card--white .hr-card__title,
@@ -143,19 +140,19 @@ const tagsVariant = computed(() => (props.tone === "white" ? "dark" : "light"));
 }
 
 .hr-card__title {
-  font-family: var(--font-somic);
-  font-weight: 400;
+  font-family: var(--font-onest);
+  font-weight: 700;
   font-size: clamp(24px, 2.5vw, 36px);
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0;
-  min-width: 0;            /* заголовок сжимается, не выталкивая стрелку */
+  min-width: 0; /* заголовок сжимается, не выталкивая стрелку */
   overflow-wrap: break-word;
 }
 
 /* ---------- Стрелка ---------- */
 .hr-card__arrow {
-  flex-shrink: 0;          /* стрелка всегда видна целиком */
+  flex-shrink: 0; /* стрелка всегда видна целиком */
   display: flex;
   transition: transform 0.25s ease;
 }
@@ -172,7 +169,9 @@ const tagsVariant = computed(() => (props.tone === "white" ? "dark" : "light"));
   background: transparent;
   justify-content: center;
   align-items: center;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 /* Синяя карточка: белый круг, синяя иконка */
@@ -201,9 +200,9 @@ const tagsVariant = computed(() => (props.tone === "white" ? "dark" : "light"));
 
 /* ---------- Теги ---------- */
 .hr-card__tags {
-  margin-top: auto;        /* прижаты к низу карточки */
+  margin-top: auto;
   display: flex;
-  flex-wrap: wrap;         /* длинные теги переносятся, не выпирая за карточку */
+  flex-wrap: wrap;
   gap: 8px;
   max-width: 100%;
 }
@@ -213,10 +212,6 @@ const tagsVariant = computed(() => (props.tone === "white" ? "dark" : "light"));
   .hr-card {
     height: auto;
     min-height: 320px;
-  }
-
-  .hr-card__tags {
-    max-width: 100%;
   }
 
   .hr-card--wide {

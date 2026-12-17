@@ -8,7 +8,7 @@
       subtitle="и присоединяйтесь к команде"
     />
 
-    <div class="directions__grid mt-120">
+    <div class="directions__grid">
       <!-- Верхний ряд: 1 + 1 + 2 -->
       <UiKitHrCard
         v-reveal
@@ -92,8 +92,6 @@
 
 <style scoped>
 .directions {
-  max-width: 1440px;
-  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 
@@ -101,11 +99,13 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-sm);
+  margin-top: 120px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .directions__grid {
     grid-template-columns: 1fr;
+    margin-top: 24px;
   }
 }
 </style>

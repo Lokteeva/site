@@ -1,5 +1,5 @@
 <template>
-  <section id="care" class="care mt-120">
+  <section id="care" class="care">
     <UiKitHrTitleBlock
       v-reveal
       class="fade-in"
@@ -8,7 +8,7 @@
       subtitle="— больше, чем зарплата"
     />
 
-    <div class="care__grid mt-120">
+    <div class="care__grid">
       <UiKitHrCard
         v-reveal
         class="fade-in"
@@ -69,20 +69,23 @@
 
 <style scoped>
 .care {
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 0 var(--space-xl);
+  padding: 120px var(--space-xl) 0;
 }
 
 .care__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-sm);
+  padding-top: 120px;
 }
 
 @media (max-width: 768px) {
+  .care {
+    padding: 56px var(--space-xl) 0;
+  }
   .care__grid {
     grid-template-columns: 1fr;
+    padding-top: 24px;
   }
 }
 </style>

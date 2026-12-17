@@ -134,8 +134,6 @@ const filteredVacancies = computed(() =>
 
 <style scoped>
 .vacancies {
-  max-width: 1440px;
-  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 

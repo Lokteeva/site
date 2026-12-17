@@ -8,7 +8,7 @@
       subtitle="стоят люди"
     />
 
-    <!-- Один ряд: видео-карточка + лента -->
+    <!-- Десктоп: видео-карточка + бегущая лента -->
     <div v-reveal class="team__row mt-64 fade-in">
       <article
         ref="videoBoxEl"
@@ -30,7 +30,6 @@
           />
           <div class="team__shade" />
 
-          <!-- Убегающая кнопка play -->
           <button
             type="button"
             class="team__play"
@@ -45,7 +44,6 @@
         </div>
       </article>
 
-      <!-- Лента белых карточек -->
       <div class="team__viewport">
         <div class="team__track">
           <article
@@ -71,6 +69,76 @@
             </footer>
           </article>
         </div>
+      </div>
+    </div>
+
+    <!-- Мобилка: слайдер с точками -->
+    <div v-reveal class="team__slider mt-64 fade-in">
+      <div ref="sliderEl" class="team__slides" @scroll.passive="onSliderScroll">
+        <!-- слайд 1: видео-отзыв -->
+        <article
+          class="team__card team__card--video team__slide"
+          @click="openPlayer"
+        >
+          <div class="team__video">
+            <img
+              src="/image/img/1.jpg"
+              alt="Дмитрий Соколов"
+              class="team__video-img"
+              loading="lazy"
+            />
+            <div class="team__shade" />
+          </div>
+
+          <p class="team__quote team__quote--video">
+            Лучшая компания, с которой посчастливилось поработать. Рекомендую!
+          </p>
+
+          <button
+            type="button"
+            class="team__play"
+            aria-label="Смотреть видео"
+            @click.stop="openPlayer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.5 7.5v9l7-4.5z" />
+            </svg>
+          </button>
+        </article>
+
+        <!-- остальные отзывы -->
+        <article
+          v-for="item in cards"
+          :key="`slide-${item.id}`"
+          class="team__card team__slide"
+        >
+          <p class="team__quote" :class="{ 'team__quote--lead': item.lead }">
+            {{ item.text }}
+          </p>
+
+          <footer class="team__footer">
+            <img
+              :src="item.avatar"
+              :alt="item.name"
+              class="team__avatar"
+              loading="lazy"
+            />
+            <div>
+              <p class="team__name">{{ item.name }}</p>
+              <p class="team__role">{{ item.role }}</p>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- точки-индикаторы -->
+      <div class="team__dots">
+        <span
+          v-for="(item, i) in slidesCount"
+          :key="`dot-${i}`"
+          class="team__dot"
+          :class="{ 'team__dot--active': i === activeSlide }"
+        />
       </div>
     </div>
 
@@ -163,11 +231,33 @@ const items: ReviewItem[] = [
   },
 ];
 
-// только белые карточки — видео-карточка в ряду отдельно
 const cards = items.filter((item) => item.type !== "video");
 const doubledItems = [...cards, ...cards];
 
-/* ---------- Убегающая кнопка play ---------- */
+/* ---------- Мобильный слайдер: активная точка по скроллу ---------- */
+const sliderEl = ref<HTMLElement | null>(null);
+const slidesCount = cards.length + 1; // видео-слайд + текстовые
+const activeSlide = ref(0);
+
+function onSliderScroll() {
+  const el = sliderEl.value;
+  if (!el) return;
+
+  const children = Array.from(el.children) as HTMLElement[];
+  const first = children[0];
+  const second = children[1];
+  if (!first || !second) return;
+
+  const step = second.offsetLeft - first.offsetLeft;
+  if (step <= 0) return;
+
+  activeSlide.value = Math.min(
+    slidesCount - 1,
+    Math.round(el.scrollLeft / step),
+  );
+}
+
+/* ---------- Убегающая кнопка play (десктоп) ---------- */
 const videoBoxEl = ref<HTMLElement | null>(null);
 const offset = ref({ x: 0, y: 0 });
 
@@ -228,19 +318,22 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .team {
-  max-width: 1440px;
-  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 
 /* ---------- Ряд: видео-карточка + лента ---------- */
 .team__row {
-  --card-h: 436px; /* единая высота ряда — карточки и видео всегда в одной линии */
+  --card-h: 436px;
 
   display: flex;
   gap: var(--space-xs);
   height: var(--card-h);
   overflow: hidden;
+}
+
+/* ---------- Мобильный слайдер: на десктопе скрыт ---------- */
+.team__slider {
+  display: none;
 }
 
 /* ---------- Карточки ---------- */
@@ -266,10 +359,9 @@ onBeforeUnmount(() => {
 
 /* ---------- Лента ---------- */
 .team__viewport {
-  flex: 1; /* занимает всё место справа от видео-карточки */
+  flex: 1;
   min-width: 0;
   overflow: hidden;
-  /* карточки плавно «выныривают» из-за видео-карточки */
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -302,7 +394,6 @@ onBeforeUnmount(() => {
   from {
     transform: translateX(0);
   }
-  /* сдвиг на длину одной половины списка (минус половина gap) */
   to {
     transform: translateX(calc(-50% - var(--space-xs) / 2));
   }
@@ -364,7 +455,6 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-/* убегающая кнопка play — как в блоке «О нас» */
 .team__play {
   position: absolute;
   left: 50%;
@@ -459,40 +549,102 @@ onBeforeUnmount(() => {
   height: 20px;
 }
 
-/* ---------- Адаптив ---------- */
+/* ---------- Адаптив: слайдер по макету ---------- */
 @media (max-width: 1024px) {
+  /* десктопную связку прячем, показываем слайдер */
   .team__row {
-    --card-h: 380px;
-    flex-direction: column;
-    height: auto;
+    display: none;
   }
 
-  .team__card {
-    width: 280px;
-    height: var(--card-h);
+  .team__slider {
+    display: block;
   }
 
-  .team__card--video {
-    height: var(--card-h);
+  .team__slides {
+    display: flex;
+    gap: var(--space-xs);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .team__viewport {
-    -webkit-mask-image: none;
-    mask-image: none;
+  .team__slides::-webkit-scrollbar {
+    display: none;
   }
 
-  .team__quote--lead {
-    font-size: 22px;
+  .team__slide {
+    flex: 0 0 85%; /* следующий слайд подглядывает справа */
+    height: 320px;
+    scroll-snap-align: start;
   }
 
-  .team__play {
+  /* видео-отзыв: цитата и play поверх полноэкранного фото */
+  .team__slide.team__card--video {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-md);
+    gap: 0;
+  }
+
+  .team__slide .team__video {
+    position: absolute;
+    inset: 0;
+    flex: none;
+    border-radius: 0; /* радиус держит сама карточка */
+  }
+
+  .team__slide .team__quote--video {
+    position: relative;
+    z-index: 2;
+    max-width: 260px;
+  }
+
+  /* play строго по центру, без «убегания» */
+  .team__slide .team__play {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+  }
+
+  .team__slide .team__play svg {
     width: 56px;
     height: 56px;
   }
 
-  .team__play svg {
-    width: 50px;
-    height: 50px;
+  .team__slide .team__quote--lead {
+    font-size: 22px;
+  }
+
+  .team__slide .team__quote {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  /* точки-индикаторы */
+  .team__dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-md);
+  }
+
+  .team__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(16, 24, 40, 0.15);
+    transition:
+      width 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .team__dot--active {
+    width: 20px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-bg-brand);
   }
 }
 </style>

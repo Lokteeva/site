@@ -1,5 +1,5 @@
 <template>
-  <section id="why-us" class="why-us mt-120">
+  <section id="why-us" class="why-us">
     <UiKitHrTitleBlock
       v-reveal
       class="fade-in"
@@ -8,7 +8,7 @@
       subtitle="для твоего развития"
     />
 
-    <div class="why-us__layout mt-64">
+    <div class="why-us__layout">
       <div class="why-us__list">
         <article
           v-for="(item, i) in items"
@@ -94,9 +94,7 @@ const items = [
 
 <style scoped>
 .why-us {
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 0 var(--space-xl);
+  padding: 120px var(--space-xl) 0;
 }
 
 /* ---------- Две колонки: список карточек + фото ---------- */
@@ -105,6 +103,7 @@ const items = [
   grid-template-columns: 1fr 26%;
   gap: var(--space-sm);
   align-items: stretch;
+  padding-top: 64px;
 }
 
 /* ---------- Стопка карточек ---------- */
@@ -242,22 +241,82 @@ const items = [
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
+  .why-us {
+    padding: 56px var(--space-xl) 0;
+  }
+
   .why-us__layout {
     grid-template-columns: 1fr;
+    padding-top: 24px;
+    gap: 0;
   }
 
   .why-us__media {
-    order: -1; /* фото сверху, под ним список */
-    aspect-ratio: 4 / 3;
-    height: auto;
+    order: -1;
+    height: 300px;
+    width: 100%;
+    background: none;
   }
 
   .why-us__card {
     flex: none;
+    perspective: none;
+  }
+
+  .why-us__peek {
+    display: none;
+  }
+
+  .why-us__face {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title num"
+      "desc  desc";
+    align-items: start;
+    gap: var(--space-xs);
+    height: auto;
+    padding: var(--space-md) 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none !important;
+    transition: none;
+  }
+
+  /* разделители: над первым пунктом (под фото) и между пунктами */
+  .why-us__card + .why-us__card .why-us__face,
+  .why-us__list .why-us__card:first-child .why-us__face {
+    border-top: 1px solid rgba(16, 24, 40, 0.1);
+  }
+
+  .why-us__text {
+    display: contents; /* title и desc раскладываются по зонам face */
   }
 
   .why-us__title {
-    font-size: 22px;
+    grid-area: title;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    align-self: center;
+  }
+
+  .why-us__num {
+    grid-area: num;
+    align-self: center;
+    font-size: 12px;
+  }
+
+  .why-us__desc {
+    grid-area: desc;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .why-us__list {
+    gap: 0;
+    margin-top: 24px;
   }
 }
 </style>

@@ -234,7 +234,6 @@ async function onSubmit() {
 .apply__inner {
   position: relative;
   border-radius: var(--space-l);
-  /* padding: var(--space-lg) var(--space-xl) var(--space-xl); */
   padding: var(--space-lg) 0;
   background: url("/image/bg/bg1.png") center / cover no-repeat;
   overflow: hidden;

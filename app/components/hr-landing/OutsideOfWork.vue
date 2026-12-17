@@ -1,77 +1,75 @@
 <template>
   <section id="outside" class="outside mt-120">
-    <div class="outside__container">
-      <UiKitHrTitleBlock
+    <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
+      top-text="Работаем / общаемся / создаём"
+      title="Centicore Group "
+      subtitle="за пределами рабочих задач"
+      button-text="Подробнее"
+      button-href="/outside"
+    />
+
+    <!-- Верхний ряд: крупное фото слева, поменьше справа -->
+    <div class="outside__top mt-64">
+      <figure v-reveal class="outside__item outside__item--sport fade-in">
+        <img
+          src="/image/img/2.jpg"
+          alt="Спортивные активности"
+          class="outside__img"
+          loading="lazy"
+        />
+        <figcaption class="outside__caption">
+          <h3 class="outside__title">Спортивные активности</h3>
+          <span class="outside__city">Москва</span>
+        </figcaption>
+      </figure>
+
+      <figure
         v-reveal
-        class="fade-in"
-        top-text="Работаем / общаемся / создаём"
-        title="Centicore Group "
-        subtitle="за пределами рабочих задач"
-        button-text="Подробнее"
-        button-href="/outside"
-      />
+        class="outside__item outside__item--events fade-in"
+        :style="{ '--reveal-delay': '150ms' }"
+      >
+        <img
+          src="/image/img/3.jpg"
+          alt="Корпоративные мероприятия"
+          class="outside__img"
+          loading="lazy"
+        />
+        <figcaption class="outside__caption">
+          <h3 class="outside__title">Корпоративные мероприятия</h3>
+          <span class="outside__city">Москва</span>
+        </figcaption>
+      </figure>
+    </div>
 
-      <!-- Верхний ряд: крупное фото слева, поменьше справа -->
-      <div class="outside__top mt-64">
-        <figure v-reveal class="outside__item outside__item--sport fade-in">
-          <img
-            src="/image/img/2.jpg"
-            alt="Спортивные активности"
-            class="outside__img"
-            loading="lazy"
-          />
-          <figcaption class="outside__caption">
-            <h3 class="outside__title">Спортивные активности</h3>
-            <span class="outside__city">Москва</span>
-          </figcaption>
-        </figure>
-
-        <figure
-          v-reveal
-          class="outside__item outside__item--events fade-in"
-          :style="{ '--reveal-delay': '150ms' }"
-        >
-          <img
-            src="/image/img/3.jpg"
-            alt="Корпоративные мероприятия"
-            class="outside__img"
-            loading="lazy"
-          />
-          <figcaption class="outside__caption">
-            <h3 class="outside__title">Корпоративные мероприятия</h3>
-            <span class="outside__city">Москва</span>
-          </figcaption>
-        </figure>
+    <!-- Нижний ряд: фото по центру с оранжевым значком -->
+    <div class="outside__bottom mt-64">
+      <div
+        v-reveal
+        class="outside__badge fade-in"
+        :style="{ '--reveal-delay': '200ms' }"
+        aria-hidden="true"
+      >
+        <svg class="outside__badge-icon">
+          <use href="#icon-mark-7" />
+        </svg>
       </div>
 
-      <!-- Нижний ряд: фото по центру с оранжевым значком -->
-      <div class="outside__bottom mt-64">
-        <div
-          v-reveal
-          class="outside__badge fade-in"
-          :style="{ '--reveal-delay': '200ms' }"
-          aria-hidden="true"
-        >
-          <svg class="outside__badge-icon">
-            <use href="#icon-mark-7" />
-          </svg>
-        </div>
-
-        <figure v-reveal class="outside__item outside__item--social fade-in">
-          <img
-            src="/image/img/4.jpg"
-            alt="Социальные и благотворительные проекты"
-            class="outside__img"
-            loading="lazy"
-          />
-          <figcaption class="outside__caption">
-            <h3 class="outside__title outside__title--two-lines">
-              Социальные<br />и благотворительные проекты
-            </h3>
-            <span class="outside__city">Москва</span>
-          </figcaption>
-        </figure>
-      </div>
+      <figure v-reveal class="outside__item outside__item--social fade-in">
+        <img
+          src="/image/img/4.jpg"
+          alt="Социальные и благотворительные проекты"
+          class="outside__img"
+          loading="lazy"
+        />
+        <figcaption class="outside__caption">
+          <h3 class="outside__title outside__title--two-lines">
+            Социальные<br />и благотворительные проекты
+          </h3>
+          <span class="outside__city">Москва</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>
@@ -85,12 +83,6 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}
-
-.outside__container {
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 0 var(--space-xl);
 }
 
 @media (min-width: 1500px) {
@@ -200,7 +192,13 @@
   }
 
   .outside__title {
+    font-family: var(--font-onest);
     font-size: 20px;
+    font-weight: 600;
+  }
+
+  .outside__city {
+    font-size: 10px;
   }
 }
 </style>

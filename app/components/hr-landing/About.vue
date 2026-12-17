@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
 .video {
   position: relative;
   width: 100%;
-  aspect-ratio: 2 / 1; /* пропорция как в макете; подгоните при необходимости */
+  aspect-ratio: 2 / 1;
   border-radius: 25px;
   overflow: hidden;
   cursor: pointer;

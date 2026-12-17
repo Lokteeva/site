@@ -58,7 +58,7 @@
 @media (max-width: 1024px) {
   :root {
     --space-x: 56px;
-    --space-xxl: 32px;
+    --space-xxl: 24px;
     --space-xl: 20px;
     --space-lg: 20px;
     --space-l: 20px;
@@ -68,6 +68,8 @@
     --space-s: 14px;
     --space-sm: 12px;
     --space-xs: 8px;
+
+    --radius-xxxl: 20px;
   }
 }
 

@@ -69,8 +69,6 @@ const items = [
 
 <style scoped>
 .principles {
-  max-width: 1440px;
-  margin-inline: auto;
   padding: 0 var(--space-xl);
 }
 
@@ -116,7 +114,7 @@ const items = [
 
 .values__title {
   margin-top: var(--space-md);
-  font-family: var(--font-onest);
+  font-family: var(--font-somic);
   font-weight: 700;
   font-size: 32px;
   line-height: 1.15;
@@ -125,7 +123,7 @@ const items = [
 
 .values__text {
   margin-top: var(--space-xs);
-  font-family: var(--font-onest);
+  font-family: var(--font-somic);
   font-size: 18px;
   line-height: 1.5;
   color: var(--color-text-body);
@@ -135,23 +133,55 @@ const items = [
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
   .values {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
-  }
-
-  .values__col {
-    margin-top: calc(var(--stagger) * 24px);
-  }
-}
-
-@media (max-width: 600px) {
-  .values {
     grid-template-columns: 1fr;
+    gap: var(--space-sm);
   }
 
-  /* на одной колонке ступеньки не нужны */
   .values__col {
     margin-top: 0;
+    display: block;
+    position: relative;
+    background: var(--color-bg-neutral-soft);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
+  }
+
+  .values__num {
+    font-size: 12px;
+    margin-bottom: var(--space-xs);
+  }
+
+  .values__card {
+    aspect-ratio: auto;
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    display: block;
+  }
+
+  .values__img {
+    position: absolute;
+    right: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30%;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .values__title {
+    margin-top: var(--space-sm);
+    font-size: 20px;
+  }
+
+  .values__text {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: none;
+    padding-right: 35%;
   }
 }
 </style>
