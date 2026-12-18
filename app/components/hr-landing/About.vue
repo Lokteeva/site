@@ -55,7 +55,14 @@
       </template>
     </div>
 
-    <HrLandingStats />
+    <UiKitStats
+      :stats="[
+        { value: '13+', label: 'Лет на рынке' },
+        { value: '1000+', label: 'ИТ-специалистов' },
+        { value: '500+', label: 'Реализованных проектов' },
+        { value: '4', label: 'Место на Хабр.карьера' },
+      ]"
+    />
   </section>
 </template>
 

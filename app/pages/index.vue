@@ -3,7 +3,6 @@
     <LandingHeader />
     <LandingMain />
     <LandingAbout />
-    <LandingStats />
     <LandingPartners />
     <LandingSolutions />
     <LandingAdvantages />
@@ -22,7 +21,7 @@
   /* Сетка: край — минимум 50px, 4 равные колонки, край — минимум 50px */
   --grid-margin: var(--space-xl); /* 50px десктоп, 20px мобильные */
   --grid-cols: 4;
-  --grid-line: rgba(16, 24, 40, 0.2); /* цвет вертикальных линий */
+  --grid-line: rgba(16, 24, 40, 0.1); /* цвет вертикальных линий */
   --landing-max-width: 1440px; /* общая ширина макета вместе с краями */
 
   position: relative;
@@ -39,6 +38,7 @@
 /* Все секции растягиваются на всю сетку по горизонтали */
 .landing > :deep(*) {
   grid-column: 1 / -1;
+  position: relative;
 }
 
 /* Вертикальные линии разметки: 5 линий (края 4 колонок) на всю высоту страницы */
@@ -56,12 +56,6 @@
   background-size: calc((100% - 2 * var(--grid-margin)) / var(--grid-cols)) 100%;
   background-position: var(--grid-margin) 0;
   background-repeat: repeat-x;
-}
-
-/* Секции и футер должны быть выше линий */
-.landing > :deep(*) {
-  position: relative;
-  /* z-index: 1; */
 }
 
 @media (max-width: 1024px) {

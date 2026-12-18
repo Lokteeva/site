@@ -2,7 +2,7 @@
   <section id="stats" ref="sectionEl" class="landing-section">
     <div class="stats__grid">
       <div
-        v-for="(stat, index) in stats"
+        v-for="(stat, index) in parsed"
         :key="stat.label"
         v-reveal
         class="stats__card fade-in"
@@ -10,8 +10,8 @@
       >
         <div class="typo-display-md text-brand">
           {{ displayValues[index]
-          }}<span v-if="parsed[index]?.suffix" class="stats__suffix">{{
-            parsed[index]?.suffix
+          }}<span v-if="stat.suffix" class="stats__suffix">{{
+            stat.suffix
           }}</span>
         </div>
         <div class="text-caption text-color stats__label">
@@ -28,26 +28,50 @@ interface Stat {
   label: string;
 }
 
-const stats: Stat[] = [
-  { value: "13+", label: "Лет на рынке" },
-  { value: "1000+", label: "ИТ-специалистов" },
-  { value: "500+", label: "Реализованных проектов" },
-  { value: "4", label: "Место на Хабр.карьера" },
-];
-
-const DURATION = 1500; // мс
-
 interface ParsedStat {
   target: number;
   suffix: string;
+  label: string;
 }
 
+const props = withDefaults(
+  defineProps<{
+    stats?: Stat[];
+    duration?: number;
+  }>(),
+  {
+    stats: () => [
+      {
+        value: "2013",
+        label: "Год основания с большим опытом разработки и внедрения",
+      },
+      {
+        value: "500+",
+        label: "Успешно реализованных проектов и приносящих прибыль клиентам",
+      },
+      {
+        value: "50+",
+        label: "Крупных клиентов на постоянной основе сотрудничества",
+      },
+      {
+        value: "4",
+        label:
+          "Всесторонний подход развитию по 4-м ключевым направлениям бизнеса",
+      },
+    ],
+    duration: 1500,
+  },
+);
+
+const DURATION = props.duration;
+
 // Парсим: число + суффикс ("13+" → target=13, suffix="+")
-const parsed: ParsedStat[] = stats.map((s) => {
+const parsed: ParsedStat[] = props.stats.map((s) => {
   const match = /^(\d+)(.*)$/.exec(s.value);
   return {
     target: match?.[1] ? parseInt(match[1], 10) : 0,
     suffix: match?.[2] ?? "",
+    label: s.label,
   };
 });
 

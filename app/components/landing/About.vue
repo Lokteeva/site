@@ -17,19 +17,28 @@
             Надежные решения<br />
             <span class="text-body-subtle">для вашего бизнеса</span>
           </h2>
-          <p v-reveal class="text-body text-body mt-16 fade-in" style="--reveal-delay: 150ms">
-            Мы помогаем компаниям внедрять современные технологии, автоматизировать
-            процессы и создавать цифровые продукты, которые приносят реальную
-            бизнес-ценность. Наш опыт в системной интеграции, разработке
-            программного обеспечения и управлении ИТ-проектами позволяет решать
-            задачи любой сложности — от локальной автоматизации до масштабной
-            цифровой трансформации.
+          <p
+            v-reveal
+            class="text-body text-body mt-16 fade-in"
+            style="--reveal-delay: 150ms"
+          >
+            Мы помогаем компаниям внедрять современные технологии,
+            автоматизировать процессы и создавать цифровые продукты, которые
+            приносят реальную бизнес-ценность. Наш опыт в системной интеграции,
+            разработке программного обеспечения и управлении ИТ-проектами
+            позволяет решать задачи любой сложности — от локальной автоматизации
+            до масштабной цифровой трансформации.
           </p>
         </div>
 
         <!-- Правая колонка: круглый логотип -->
         <div v-reveal class="about__logo fade-in" style="--reveal-delay: 300ms">
-          <svg viewBox="0 0 200 200" class="about__logo-svg" role="img" aria-label="Centicore Group">
+          <svg
+            viewBox="0 0 200 200"
+            class="about__logo-svg"
+            role="img"
+            aria-label="Centicore Group"
+          >
             <circle cx="100" cy="100" r="100" fill="var(--color-bg-brand)" />
             <defs>
               <path
@@ -43,19 +52,42 @@
               </textPath>
             </text>
             <!-- фирменный знак: заглушка из окружностей -->
-            <circle cx="100" cy="100" r="36" fill="none" stroke="var(--color-bg-white)" stroke-width="2" />
-            <circle cx="100" cy="100" r="18" fill="none" stroke="var(--color-bg-white)" stroke-width="2" />
+            <circle
+              cx="100"
+              cy="100"
+              r="36"
+              fill="none"
+              stroke="var(--color-bg-white)"
+              stroke-width="2"
+            />
+            <circle
+              cx="100"
+              cy="100"
+              r="18"
+              fill="none"
+              stroke="var(--color-bg-white)"
+              stroke-width="2"
+            />
           </svg>
         </div>
       </div>
+      <UiKitTitleBlock
+        top-text="О нас"
+        title="Мы больше,"
+        subtitle="чем просто команда"
+        icon="icon-mark-6"
+        icon-second="icon-mark-6.1"
+        animation="rotate"
+        button-text="Наша компания"
+        button-href="/about"
+      />
+      <UiKitStats />
     </div>
   </section>
 </template>
 
 <style scoped>
 .landing-section__inner {
-  max-width: 1440px;
-  margin: 0 auto;
   padding: 0 var(--space-xl);
 }
 

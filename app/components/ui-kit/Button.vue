@@ -26,9 +26,10 @@ const props = withDefaults(
       | "icon-white" // только иконка, белый фон
       | "hero"; // белая (для тёмных фонов)
     /** Размер */
-    size?: "lg" | "md" | "sm";
+    size?: "xl" | "lg" | "md" | "sm";
     /** Ссылка */
     to?: string;
+    uppercase?: boolean;
   }>(),
   {
     variant: "primary",
@@ -46,8 +47,16 @@ const resolvedSize = computed(
       : "lg"),
 );
 
-const buttonClass = computed(
-  () => `btn btn--${props.variant} btn--size-${resolvedSize.value}`,
+const buttonClass = computed(() =>
+  [
+    "btn",
+    `btn--${props.variant}`,
+    `btn--size-${resolvedSize.value}`,
+    props.uppercase === true ? "btn--uppercase" : "",
+    props.uppercase === false ? "btn--no-uppercase" : "",
+  ]
+    .filter(Boolean)
+    .join(" "),
 );
 </script>
 
@@ -263,5 +272,34 @@ const buttonClass = computed(
 .btn--white-sm:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* === Размеры === */
+.btn--size-xl {
+  --btn-height: 60px;
+  --btn-font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn--size-lg {
+  --btn-height: 48px;
+  --btn-font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* === Принудительный апперкейс === */
+.btn.btn--uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* === Принудительное отключение === */
+.btn.btn--no-uppercase {
+  text-transform: none;
+  letter-spacing: normal;
 }
 </style>

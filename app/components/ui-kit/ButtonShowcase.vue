@@ -1,14 +1,14 @@
 <template>
   <div class="buttons-demo">
     <!-- Ghost: текст + иконка, без фона -->
-    <div class="buttons-demo__item">
+    <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitButton variant="ghost" to="/site-b">
         Подробнее
         <svg class="svg24" aria-hidden="true">
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>ghost</span>
+      <span>60px<br />variant="ghost"</span>
     </div>
 
     <!-- Только иконка без фона -->
@@ -18,7 +18,7 @@
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>icon · 44×44</span>
+      <span>44×44<br />variant="icon"</span>
     </div>
 
     <!-- Только иконка с белым фоном -->
@@ -28,19 +28,19 @@
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>icon-white · 44×44</span>
+      <span>44×44<br />variant="icon-white"</span>
     </div>
 
     <!-- Только текст -->
     <div class="buttons-demo__item">
       <UiKitButton variant="primary">Все вакансии</UiKitButton>
-      <span>primary · lg 60px</span>
+      <span>60px<br />variant="primary"</span>
     </div>
 
     <!-- С обводкой -->
     <div class="buttons-demo__item">
       <UiKitButton variant="outline">Подробнее</UiKitButton>
-      <span>outline · lg 60px</span>
+      <span>60px<br />variant="outline"</span>
     </div>
 
     <!-- Белая (для тёмных фонов) -->
@@ -51,91 +51,111 @@
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>hero · lg 60px</span>
+      <span>60px<br />variant="hero"</span>
     </div>
 
-    <!-- Dark: по умолчанию md (40px, обычный регистр) -->
-    <div class="buttons-demo__item buttons-demo__item--dark">
+    <!-- Dark: md по умолчанию -->
+    <div class="buttons-demo__item">
       <UiKitButton variant="dark" to="/site-a">Подробнее</UiKitButton>
-      <span>dark · md 40px</span>
+      <span>40px<br />variant="dark"</span>
     </div>
 
     <!-- Dark с иконкой -->
-    <div class="buttons-demo__item buttons-demo__item--dark">
+    <div class="buttons-demo__item">
       <UiKitButton variant="dark" to="/site-a">
         Подробнее
         <svg class="svg14" aria-hidden="true">
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>dark · md 40px</span>
+      <span>40px<br />variant="dark"</span>
     </div>
 
-    <!-- Dark: sm (38px, uppercase) -->
-    <div class="buttons-demo__item buttons-demo__item--dark">
+    <!-- Dark: sm -->
+    <div class="buttons-demo__item">
       <UiKitButton variant="dark" size="sm" to="/site-a">
         Подробнее
       </UiKitButton>
-      <span>dark · sm 38px</span>
+      <span>38px<br />variant="dark" size="sm"</span>
     </div>
 
-    <div class="buttons-demo__item buttons-demo__item--dark">
+    <div class="buttons-demo__item">
       <UiKitButton variant="dark" size="sm" to="/site-a">
         Подробнее
         <svg class="svg14" aria-hidden="true">
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>dark · sm 38px</span>
+      <span>38px<br />variant="dark" size="sm"</span>
     </div>
 
-    <!-- Dark с обводкой: по умолчанию md (40px) -->
-    <div class="buttons-demo__item">
+    <!-- Dark с обводкой: md по умолчанию -->
+    <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitButton variant="dark-outline" to="/site-a">Подробнее</UiKitButton>
-      <span>dark-outline · md 40px</span>
+      <span>40px<br />variant="dark-outline"</span>
     </div>
 
     <!-- Dark с обводкой + иконка -->
-    <div class="buttons-demo__item">
+    <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitButton variant="dark-outline" to="/site-a">
         Подробнее
         <svg class="svg14" aria-hidden="true">
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>dark-outline + icon · md 40px</span>
+      <span>40px<br />variant="dark-outline"</span>
     </div>
 
-    <!-- Dark с обводкой: sm (38px) -->
-    <div class="buttons-demo__item">
+    <!-- Dark с обводкой: sm -->
+    <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitButton variant="dark-outline" size="sm" to="/site-a">
         Подробнее
       </UiKitButton>
-      <span>dark-outline · sm 38px</span>
+      <span>38px<br />variant="dark-outline" size="sm"</span>
     </div>
 
+    <!-- Круглая тёмная иконка -->
     <div class="buttons-demo__item">
       <UiKitButton variant="dark-icon" aria-label="Открыть">
         <svg aria-hidden="true"><use href="#icon-menu" /></svg>
       </UiKitButton>
-      <span>dark-icon · sm 38px</span>
+      <span>40×40<br />variant="dark-icon" aria-label="…"</span>
     </div>
 
-    <div class="buttons-demo__item">
+    <!-- Белая sm -->
+    <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitButton to="/vacancies" variant="white-sm" size="sm">
         Подробнее
         <svg class="svg16" aria-hidden="true">
           <use href="#icon-arrow-up" />
         </svg>
       </UiKitButton>
-      <span>white-sm · sm 38px</span>
+      <span>38px<br />variant="white-sm"</span>
+    </div>
+
+    <!-- Dark с апперкейсом -->
+    <div class="buttons-demo__item">
+      <UiKitButton variant="dark" uppercase>Подробнее</UiKitButton>
+      <span>40px<br />variant="dark" uppercase</span>
+    </div>
+
+      <div class="buttons-demo__item">
+      <UiKitButton variant="dark" uppercase size="lg">Подробнее</UiKitButton>
+      <span>48px<br />variant="dark" uppercase size="lg"</span>
     </div>
   </div>
 
-  Тэг
-  <UiKitTag variant="dark">Я тэг</UiKitTag>
-  <UiKitTag variant="light">Я тэг</UiKitTag>
+  <!-- tags -->
+  <div class="mt-64 flex gap-16">
+    <div class="buttons-demo__item">
+      <UiKitTag variant="dark">Я тэг</UiKitTag>
+    </div>
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitTag variant="light">Я тэг</UiKitTag>
+    </div>
+  </div>
 </template>
+
 
 <style scoped>
 .buttons-demo {
@@ -152,10 +172,16 @@
   padding: var(--space-md);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-card-gray);
+  color: var(--color-text-body);
+  background: none;
 }
 
 .buttons-demo__item span {
-  font-size: 12px;
-  color: var(--color-text-body);
+  font-size: 18px;
+}
+
+.buttons-demo__item--dark {
+  color: var(--color-bg-white);
+  background: var(--color-card-gray);
 }
 </style>

@@ -23,7 +23,7 @@
               систем.
             </p>
           </div>
-          <UiKitButton variant="hero">
+          <UiKitButton variant="hero" uppercase>
             Подробнее
             <svg class="hero__cta-icon svg24" aria-hidden="true">
               <use href="#icon-arrow-up" />
