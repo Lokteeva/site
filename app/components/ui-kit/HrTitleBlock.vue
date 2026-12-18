@@ -32,24 +32,25 @@
       draggable="false"
     />
 
-    <!-- Две наложенные иконки: нижняя статична, верхняя вращается -->
     <div
       v-else-if="icon && iconSecond"
       class="hr-title-block__sprite-wrap"
       aria-hidden="true"
     >
-      <svg class="hr-title-block__sprite hr-title-block__sprite--layer">
+      <svg
+        class="hr-title-block__sprite hr-title-block__sprite--layer hr-title-block__sprite--layer-base"
+      >
         <use :href="`#${icon}`"></use>
       </svg>
+
       <svg
-        class="hr-title-block__sprite hr-title-block__sprite--layer"
+        class="hr-title-block__sprite hr-title-block__sprite--layer hr-title-block__sprite--layer-top"
         :class="animationClass"
       >
         <use :href="`#${iconSecond}`"></use>
       </svg>
     </div>
 
-    <!-- Иконка из SVG-спрайта -->
     <svg
       v-else-if="icon"
       class="hr-title-block__sprite"
@@ -192,6 +193,17 @@ const animationClass = computed(() =>
   color: var(--color-bg-brand);
 }
 
+/* Нижний слой: статичный, уменьшенный, под верхним */
+.hr-title-block__sprite--layer-base {
+  transform: scale(0.85);
+  z-index: 0;
+}
+
+/* Верхний слой: поверх нижнего */
+.hr-title-block__sprite--layer-top {
+  z-index: 1;
+}
+
 /* ---------- Анимации картинки ---------- */
 
 /* Вращение — для круглых иконок */
@@ -252,6 +264,7 @@ const animationClass = computed(() =>
   .hr-title-block {
     flex-direction: column;
     align-items: flex-start;
+    position: relative;
   }
 
   .hr-title-block__image,
@@ -259,6 +272,14 @@ const animationClass = computed(() =>
   .hr-title-block__sprite-wrap {
     max-width: 96px;
     max-height: 96px;
+  }
+
+  .hr-title-block__image,
+  .hr-title-block__sprite,
+  .hr-title-block__sprite-wrap {
+    position: absolute;
+    top: -10px;
+    right: 0;
   }
 
   .hr-title-block__top-text {
@@ -270,22 +291,15 @@ const animationClass = computed(() =>
     font-size: clamp(30px, 5vw, 60px);
   }
 
-  .hr-title-block {
-    position: relative;
-  }
-
-  .hr-title-block__image,
-  .hr-title-block__sprite,
-  .hr-title-block__sprite-wrap {
-    position: absolute;
-    top: -10px;
-    right: 0;
-  }
-
   /* на мобилке слой-иконка должен ужаться вместе с обёрткой */
   .hr-title-block__sprite--layer {
     width: 96px;
     height: 96px;
+  }
+
+  /* пропорция «нижний меньше верхнего» сохраняется */
+  .hr-title-block__sprite--layer-base {
+    transform: scale(0.85);
   }
 }
 </style>

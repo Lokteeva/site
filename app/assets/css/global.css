@@ -51,7 +51,7 @@
   --radius-ml: 10px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  --radius-xxxl: 60px;
+  --radius-xxxl: 35px;
   --radius-pill: 999px;
 }
 
@@ -372,7 +372,7 @@ body {
 }
 
 .fade-in.is-visible {
-  animation: fade-in-up 0.8s ease-in both;
+  animation: fade-in-up 0.4s ease-in both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 

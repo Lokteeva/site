@@ -149,6 +149,18 @@ onBeforeUnmount(() => {
 @media (max-width: 1024px) {
   .hero__title {
     font-size: 2.5rem;
+    padding-top: 50px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .hero__title {
+    padding: 150px 0 100px;
+    max-width: 100rem;
+  }
+    .hero__subtitle {
+    max-width: 60rem;
+    padding-bottom: 20px;
   }
 }
 </style>

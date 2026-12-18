@@ -175,10 +175,19 @@ onBeforeUnmount(() => {
   right: var(--space-sm);
   z-index: 100;
   background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+
   border-radius: var(--radius-pill);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: inherit;
 }
 
 .header__logo-svg {
@@ -324,8 +333,7 @@ onBeforeUnmount(() => {
 }
 
 @media (min-width: 1025px) {
-  .menu,
-  .header__burger {
+  .header .header__burger {
     display: none;
   }
 }

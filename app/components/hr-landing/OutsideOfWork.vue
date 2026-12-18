@@ -44,7 +44,7 @@
     </div>
 
     <!-- Нижний ряд: фото по центру с оранжевым значком -->
-    <div class="outside__bottom mt-64">
+    <div class="outside__bottom mt-120">
       <div
         v-reveal
         class="outside__badge fade-in"
@@ -80,22 +80,16 @@
 .outside {
   padding: 0 var(--space-xl);
   background-image: url("/image/bg/bg2.png");
-  background-size: cover;
+  background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-}
-
-@media (min-width: 1500px) {
-  .outside {
-    background-size: auto;
-  }
 }
 
 /* ---------- Верхний ряд ---------- */
 .outside__top {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: var(--space-lg);
+  gap: 90px;
   align-items: start;
 }
 
@@ -162,8 +156,8 @@
 /* ---------- Оранжевый значок ---------- */
 .outside__badge {
   position: absolute;
-  top: -90px;
-  right: -90px;
+  top: -95px;
+  right: -95px;
   z-index: 1;
   width: 191px;
   height: 191px;

@@ -1,5 +1,5 @@
 <template>
-  <section id="stats" class="landing-section">
+  <section id="stats" ref="sectionEl" class="landing-section">
     <div class="stats__grid">
       <div
         v-for="(stat, index) in stats"
@@ -9,10 +9,10 @@
         :style="{ '--reveal-delay': `${index * 100}ms` }"
       >
         <div class="typo-display-md text-brand">
-          {{ stat.value.replace(/\+$/, "") }}<span
-            v-if="stat.value.endsWith('+')"
-            class="stats__suffix"
-          >+</span>
+          {{ displayValues[index]
+          }}<span v-if="parsed[index]?.suffix" class="stats__suffix">{{
+            parsed[index]?.suffix
+          }}</span>
         </div>
         <div class="text-caption text-color stats__label">
           {{ stat.label }}
@@ -23,24 +23,88 @@
 </template>
 
 <script setup lang="ts">
-const stats = [
-  {
-    value: "13+",
-    label: "Лет на рынке",
-  },
-  {
-    value: "1000+",
-    label: "ИТ - специалистов",
-  },
-  {
-    value: "500+",
-    label: "Реализованных проектов",
-  },
-  {
-    value: "4",
-    label: "Место на Хабр.карьера",
-  },
+interface Stat {
+  value: string;
+  label: string;
+}
+
+const stats: Stat[] = [
+  { value: "13+", label: "Лет на рынке" },
+  { value: "1000+", label: "ИТ-специалистов" },
+  { value: "500+", label: "Реализованных проектов" },
+  { value: "4", label: "Место на Хабр.карьера" },
 ];
+
+const DURATION = 1500; // мс
+
+interface ParsedStat {
+  target: number;
+  suffix: string;
+}
+
+// Парсим: число + суффикс ("13+" → target=13, suffix="+")
+const parsed: ParsedStat[] = stats.map((s) => {
+  const match = /^(\d+)(.*)$/.exec(s.value);
+  return {
+    target: match?.[1] ? parseInt(match[1], 10) : 0,
+    suffix: match?.[2] ?? "",
+  };
+});
+
+const displayValues = ref<string[]>(parsed.map(() => "0"));
+
+const sectionEl = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
+const rafIds: number[] = [];
+
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function countUp(target: number, delay: number, index: number) {
+  const start = performance.now() + delay;
+
+  const tick = (now: number) => {
+    const progress = Math.min(Math.max((now - start) / DURATION, 0), 1);
+    const value = Math.round(target * easeOutCubic(progress));
+    displayValues.value[index] = String(value);
+    if (progress < 1) {
+      rafIds[index] = requestAnimationFrame(tick);
+    }
+  };
+
+  rafIds[index] = requestAnimationFrame(tick);
+}
+
+function startCounters() {
+  parsed.forEach((item, i) => {
+    countUp(item.target, i * 100, i);
+  });
+}
+
+onMounted(() => {
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          startCounters();
+          observer?.disconnect();
+          observer = null;
+        }
+      }
+    },
+    { threshold: 0.3 },
+  );
+
+  if (sectionEl.value) {
+    observer.observe(sectionEl.value);
+  }
+});
+
+onBeforeUnmount(() => {
+  observer?.disconnect();
+  rafIds.forEach((id) => cancelAnimationFrame(id));
+});
 </script>
 
 <style scoped>
@@ -57,7 +121,6 @@ const stats = [
   text-align: left;
 }
 
-/* плюс — другим шрифтом и жирным */
 .stats__suffix {
   font-family: var(--font-somic);
   font-weight: 500;

@@ -58,20 +58,51 @@
               <label class="apply__field-label" for="apply-direction">
                 Направление
               </label>
-              <div class="apply__input-shell">
-                <select
+              <div
+                ref="selectRoot"
+                class="apply__select"
+                :class="{ 'apply__select--open': selectOpen }"
+              >
+                <button
                   id="apply-direction"
-                  v-model="form.direction"
-                  class="apply__input apply__select"
+                  type="button"
+                  class="apply__input apply__select-trigger"
+                  :class="{ 'apply__select-trigger--placeholder': !form.direction }"
+                  aria-haspopup="listbox"
+                  :aria-expanded="selectOpen"
+                  @click="selectOpen = !selectOpen"
+                  @keydown.down.prevent="moveHighlight(1)"
+                  @keydown.up.prevent="moveHighlight(-1)"
+                  @keydown.enter.prevent="pickHighlighted"
+                  @keydown.esc="selectOpen = false"
                 >
-                  <option value="" disabled>Выберите специализацию</option>
-                  <option v-for="dir in directions" :key="dir" :value="dir">
+                  {{ form.direction || "Выберите специализацию" }}
+                  <svg class="svg16 apply__select-arrow" aria-hidden="true">
+                    <use href="#icon-down" />
+                  </svg>
+                </button>
+
+                <ul
+                  v-if="selectOpen"
+                  class="apply__select-menu"
+                  role="listbox"
+                >
+                  <li
+                    v-for="(dir, i) in directions"
+                    :key="dir"
+                    class="apply__select-option"
+                    :class="{
+                      'apply__select-option--active': i === highlightIndex,
+                      'apply__select-option--selected': dir === form.direction,
+                    }"
+                    role="option"
+                    :aria-selected="dir === form.direction"
+                    @click="pick(dir)"
+                    @mouseenter="highlightIndex = i"
+                  >
                     {{ dir }}
-                  </option>
-                </select>
-                <svg class="svg16 apply__select-arrow" aria-hidden="true">
-                  <use href="#icon-down" />
-                </svg>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -190,6 +221,49 @@ const form = reactive<ApplyForm>({
 const isSending = ref(false);
 const fileName = computed(() => form.file?.name ?? "");
 
+/* ---------- Кастомный селект ---------- */
+const selectOpen = ref(false);
+const highlightIndex = ref(-1);
+const selectRoot = ref<HTMLElement | null>(null);
+
+function pick(dir: string) {
+  form.direction = dir;
+  selectOpen.value = false;
+}
+
+function moveHighlight(step: number) {
+  if (!selectOpen.value) {
+    selectOpen.value = true;
+    highlightIndex.value = 0;
+    return;
+  }
+  highlightIndex.value = Math.min(
+    Math.max(highlightIndex.value + step, 0),
+    directions.length - 1,
+  );
+}
+
+function pickHighlighted() {
+  if (!selectOpen.value || highlightIndex.value < 0) return;
+
+  const dir = directions[highlightIndex.value];
+  if (dir !== undefined) {
+    pick(dir);
+  }
+}
+
+
+// клик мимо — закрыть
+function onClickOutside(e: MouseEvent) {
+  if (selectRoot.value && !selectRoot.value.contains(e.target as Node)) {
+    selectOpen.value = false;
+  }
+}
+
+onMounted(() => document.addEventListener("click", onClickOutside));
+onBeforeUnmount(() => document.removeEventListener("click", onClickOutside));
+
+/* ---------- Отправка ---------- */
 function onFileChange(e: Event) {
   const input = e.target as HTMLInputElement;
   form.file = input.files?.[0] ?? null;
@@ -389,27 +463,68 @@ async function onSubmit() {
   border-color: var(--color-bg-white);
 }
 
+/* ---------- Кастомный селект ---------- */
 .apply__select {
-  appearance: none;
-  cursor: pointer;
-}
-
-.apply__select-wrap {
   position: relative;
 }
 
-.apply__select-arrow {
-  position: absolute;
-  top: 50%;
-  right: var(--space-sm);
-  transform: translateY(-50%);
-  color: var(--color-bg-white);
-  pointer-events: none;
+.apply__select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  text-align: left;
+  cursor: pointer;
 }
 
-/* для select — тёмные пункты выпадающего списка */
-.apply__select option {
-  color: var(--color-text-heading);
+.apply__select-trigger--placeholder {
+  color: var(--color-bg-white);
+}
+
+.apply__select-arrow {
+  position: static;
+  color: var(--color-bg-white);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.apply__select--open .apply__select-arrow {
+  transform: rotate(180deg);
+}
+
+.apply__select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: #1a1f2e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.apply__select-option {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: var(--font-onest);
+  font-size: 14px;
+  color: var(--color-bg-white);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.apply__select-option--active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.apply__select-option--selected {
+  color: var(--color-bg-brand);
 }
 
 .apply__textarea {
