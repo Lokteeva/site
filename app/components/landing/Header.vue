@@ -10,7 +10,7 @@
           Мы строим успешное цифровое
           <span class="header__tagline-accent">будущее</span> компаний
         </p>
-        <span class="gap-4 header__tagline">
+        <span class="gap-4 ">
           RU
           <svg class="svg16" aria-hidden="true">
             <use href="#icon-down" />
@@ -161,11 +161,12 @@ onBeforeUnmount(() => {
 .header {
   position: fixed;
   top: var(--space-sm);
-  left: var(--space-sm);
-  right: var(--space-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2 * var(--space-xl));
+  max-width: calc(1440px - 2 * var(--space-xl));
   z-index: 100;
   background: rgba(255, 255, 255, 0.55);
-
   border-radius: var(--radius-pill);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }

@@ -14,6 +14,7 @@
         class="hr-title-block__button"
         variant="outline"
         size="md"
+        :uppercase="buttonUppercase"
         :to="buttonHref"
       >
         {{ buttonText }}
@@ -95,6 +96,7 @@ interface Props {
   buttonText?: string;
   buttonHref?: string;
   buttonIcon?: string; // иконка в кнопке: 'icon-arrow-up' и т.п.
+  buttonUppercase?: boolean;
   animation?: "rotate" | "float" | "pulse" | "none";
 }
 
@@ -110,6 +112,7 @@ const props = withDefaults(defineProps<Props>(), {
   buttonText: undefined,
   buttonHref: undefined,
   buttonIcon: undefined,
+  buttonUppercase: false,
   animation: "none",
 });
 
@@ -197,7 +200,7 @@ const iconStyle = computed(() =>
   margin: var(--space-md) 0 0;
   max-width: 490px;
   font-family: var(--font-onest);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--color-text-body);
 }
@@ -242,7 +245,7 @@ const iconStyle = computed(() =>
 
 /* Нижний слой: статичный, уменьшенный, под верхним */
 .hr-title-block__sprite--layer-base {
-  transform: scale(0.85);
+  /* transform: scale(0.85); */
   z-index: 0;
 }
 

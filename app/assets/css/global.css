@@ -279,6 +279,53 @@ body {
   opacity: 0.8;
 }
 
+/* 40px / 100% / Semibold 600 */
+.text-somic-40 {
+  font-family: var(--font-somic);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* 30px / 36px / Medium */
+.text-somic-30 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+/* 22px / 26.4px / Semibold 600 */
+.text-somic-22 {
+  font-family: var(--font-somic);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* 20px / 23.4px / Medium */
+.text-somic-20 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.17;
+}
+
+/* 18px / 22.4px / Medium */
+.text-somic-18 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.244;
+}
+
+.text-somic-16 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22.4px;
+}
+
 /* ---------- Color utility classes ---------- */
 .text-color {
   color: var(--color-gray-900);
@@ -529,4 +576,13 @@ body {
   height: 24px;
   --svg-width: 24px;
   --svg-height: 24px;
+}
+
+/*  */
+.fw500 {
+  font-weight: 500;
+}
+
+.fw600 {
+  font-weight: 600;
 }

@@ -1,6 +1,8 @@
 <template>
   <section id="form" class="apply mt-120">
     <div class="apply__inner">
+      <UiKitLiquidGradient class="apply__bg" />
+      
       <!-- Декор: красная лента -->
       <img
         src="/image/bg/bg3.png"
@@ -67,7 +69,9 @@
                   id="apply-direction"
                   type="button"
                   class="apply__input apply__select-trigger"
-                  :class="{ 'apply__select-trigger--placeholder': !form.direction }"
+                  :class="{
+                    'apply__select-trigger--placeholder': !form.direction,
+                  }"
                   aria-haspopup="listbox"
                   :aria-expanded="selectOpen"
                   @click="selectOpen = !selectOpen"
@@ -82,11 +86,7 @@
                   </svg>
                 </button>
 
-                <ul
-                  v-if="selectOpen"
-                  class="apply__select-menu"
-                  role="listbox"
-                >
+                <ul v-if="selectOpen" class="apply__select-menu" role="listbox">
                   <li
                     v-for="(dir, i) in directions"
                     :key="dir"
@@ -251,7 +251,6 @@ function pickHighlighted() {
     pick(dir);
   }
 }
-
 
 // клик мимо — закрыть
 function onClickOutside(e: MouseEvent) {
@@ -710,5 +709,18 @@ async function onSubmit() {
     right: 10%;
     width: 75px;
   }
+}
+
+.apply__inner {
+  position: relative;
+  border-radius: var(--space-l);
+  padding: var(--space-lg) 0;
+  background: #0a0a12;
+  overflow: hidden;
+}
+
+.apply__bg {
+  position: absolute;
+  inset: 0;
 }
 </style>

@@ -1,37 +1,37 @@
 <template>
   <section id="partners" class="landing-section">
     <div class="landing-section__inner">
-      <!-- Шапка: Слева заголовок, справа дата -->
       <div class="partners__head">
-        <span class="text-label text-heading">Наши партнёры</span>
-        <span class="text-label text-heading partners__date">2013-26</span>
+        <span class="text-somic-16 fw600 text-heading">Наши партнёры</span>
+        <span class="section-label text-heading partners__date">2013-26</span>
       </div>
 
-      <div class="partners__grid">
-        <!-- Логотипы -->
-        <div
-          v-for="(partner, index) in partners"
-          :key="partner.name"
-          v-reveal
-          class="partners__item fade-in"
-          :style="{ '--reveal-delay': `\${index * 60}ms` }"
-        >
-          <img
-            :src="partner.logo"
-            :alt="partner.name"
-            class="partners__logo"
-            loading="lazy"
-          />
+      <div class="partners__row">
+        <div class="partners__grid">
+          <div
+            v-for="(partner, index) in partners"
+            :key="partner.name"
+            v-reveal
+            class="partners__item fade-in"
+            :style="{ '--reveal-delay': `${index * 60}ms` }"
+          >
+            <svg
+              class="partners__logo"
+              :role="`img`"
+              :aria-label="partner.name"
+            >
+              <use :href="`#icon-${partner.icon}`" />
+            </svg>
+          </div>
         </div>
 
-        <!-- Кнопка "Все партнёры" -->
         <NuxtLink
-          to="/partners"
           v-reveal
-          class="partners__item partners__item--all fade-in"
-          :style="{ '--reveal-delay': `\${partners.length * 60}ms` }"
+          to="/partners"
+          class="partners__all fade-in"
+          :style="{ '--reveal-delay': `${partners.length * 60}ms` }"
         >
-          <span class="text-label text-heading">Все партнёры</span>
+          <span class="partners__all-label">Все партнёры</span>
         </NuxtLink>
       </div>
     </div>
@@ -40,13 +40,13 @@
 
 <script setup lang="ts">
 const partners = [
-  { name: "Уралсиб", logo: "/img/partners/uralsib.svg" },
-  { name: "BSS", logo: "/img/partners/bss.svg" },
-  { name: "Газпромбанк Лизинг", logo: "/img/partners/gazprombank-ing.svg" },
-  { name: "Газпром нефть", logo: "/img/partners/gazprom-neft.svg" },
-  { name: "X5 Group", logo: "/img/partners/x5.svg" },
-  { name: "ВТБ", logo: "/img/partners/vtb.svg" },
-  { name: "Alfa-Bank", logo: "/img/partners/alfa-bank.svg" },
+  { name: "Уралсиб", icon: "partners-1" },
+  { name: "BSS", icon: "partners-2" },
+  { name: "Газпромбанк Лизинг", icon: "partners-3" },
+  { name: "Газпром нефть", icon: "partners-4" },
+  { name: "X5 Group", icon: "partners-5" },
+  { name: "ВТБ", icon: "partners-6" },
+  { name: "Alfa-Bank", icon: "partners-7" },
 ];
 </script>
 
@@ -59,147 +59,144 @@ const partners = [
 
 /* --- Шапка --- */
 .partners__head {
+  position: relative;
   display: flex;
-  justify-content: space-between; /* Заголовок слева, дата справа */
+  justify-content: space-between;
   align-items: center;
   margin-bottom: var(--space-lg);
 }
 
+/* Дата на второй линии разметки */
 .partners__date {
+  position: absolute;
+  left: calc(100% / var(--grid-cols));
+  top: 50%;
+  transform: translateY(-50%);
   font-weight: 400;
+  font-size: 16px;
 }
 
-/* --- Десктоп: ОДНА СТРОКА (как на первом фото) --- */
-@media (min-width: 769px) {
-  .partners__grid {
-    display: flex;
-    flex-wrap: nowrap; /* Строго в одну строку */
-    gap: var(--space-md); /* Равномерные отступы между карточками */
-    justify-content: center; /* Центрируем всю строку, если она не на 100% */
-  }
-
-  .partners__item {
-    aspect-ratio: 1 / 1;
-    width: 157px;
-    height: 115px;
-    background: var(--color-bg-white);
-    border-radius: var(--space-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-sm);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-
-  .partners__item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(16, 24, 40, 0.1);
-  }
-
-  .partners__logo {
-    max-width: 80%;
-    max-height: 80%;
-    object-fit: contain;
-    display: block;
-  }
-
-  /* Кнопка на десктопе: просто карточка с текстом */
-  .partners__item--all {
-    background: transparent;
-    border: 1px solid var(--color-border-default);
-    cursor: pointer;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .partners__item--all:hover {
-    border-color: var(--color-text-heading);
-    box-shadow: none;
-    transform: none;
-  }
-
-  .partners__item--all .text-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
+/* ---------- Десктоп: один ряд из 8 элементов ---------- */
+.partners__row {
+  display: flex;
+  gap: var(--space-md);
+  align-items: stretch;
 }
 
-/* --- Мобильный: СЕТКА 2 КОЛОНКИ + КНОПКА ВНИЗУ (как на втором фото) --- */
-@media (max-width: 768px) {
+/* грид растворяется: карточки и кнопка — прямые дети ряда */
+.partners__grid {
+  display: contents;
+}
+
+.partners__item {
+  /* 12.5% минус один гэп: восемь элементов + 7 гэпов дают ровно 100% ряда */
+  flex: 0 0 calc(12.5% - var(--space-md));
+  min-width: 0;
+  aspect-ratio: 157 / 115;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.partners__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(16, 24, 40, 0.1);
+}
+
+.partners__logo {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+  display: block;
+}
+
+.partners__all {
+  flex: 0 0 12.5%;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.partners__all:hover {
+  border-color: var(--color-text-heading);
+}
+
+.partners__all-label {
+  font-family: var(--font-onest);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+  white-space: nowrap;
+}
+
+/* ---------- Мобилка: скролл-ряд карточек + таблетка снизу ---------- */
+@media (max-width: 1024px) {
   .partners__head {
-    text-align: center;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .partners__date {
-    display: none; /* На мобильном дату убираем, чтобы не мешала */
-  }
-
-  .partners__grid {
-    /* display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md); */
-    display: flex;
     gap: var(--space-md);
   }
 
-  .partners__item {
-    aspect-ratio: auto; /* Высота под контент */
-    width: 100%;
-    min-width: 106px;
-    min-height: 78px;
-    background: var(--color-bg-white);
-    border-radius: var(--space-md);
+  .partners__date {
+    position: static;
+    transform: none;
+  }
+
+  /* обёртка — просто блок: ряд и кнопка друг под другом */
+  .partners__row {
+    display: block;
+  }
+
+  /* скроллится только ряд карточек */
+  .partners__grid {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-md);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+    gap: var(--space-md);
+
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .partners__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .partners__item {
+    flex: 0 0 106px;
+    min-height: 78px;
   }
 
   .partners__logo {
     max-width: 100%;
-    max-height: 60px; /* Ограничиваем высоту лого на мобильном */
-    object-fit: contain;
-    display: block;
+    max-height: 60px;
   }
 
-  /* Кнопка на мобильном: на всю ширину, форма таблетки */
-  .partners__item--all {
-    grid-column: span 2; /* Растягиваем на 2 колонки */
-    background: transparent;
-    border: 1px solid var(--color-border-default);
-    border-radius: 99px; /* Скругление как на макете */
-    padding: var(--space-md);
-    height: auto;
-    aspect-ratio: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+  /* кнопка-таблетка: на всю ширину, под рядом, вне скролла */
+  .partners__all {
+    margin-right: 0; /* отменяем десктопный вынос за край */
+    width: 100%;
+    min-height: 56px;
+    margin-top: var(--space-lg);
+    border-radius: var(--radius-pill);
   }
 
-  .partners__item--all:hover {
-    border-color: var(--color-text-heading);
-    box-shadow: none;
-    transform: none;
-  }
-
-  .partners__item--all .text-label {
+  .partners__all-label {
     font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-text-heading);
   }
 }
 </style>

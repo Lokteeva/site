@@ -76,6 +76,7 @@
 <style scoped>
 .landing-main {
   padding: 0 var(--space-xl);
+  margin-top: 32px;
 }
 
 .landing-main__grid {

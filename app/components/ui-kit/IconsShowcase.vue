@@ -8,7 +8,7 @@
           :key="name"
           class="card icon-card"
         >
-          <svg class="icon-card__svg" viewBox="0 0 24 24">
+          <svg class="icon-card__svg">
             <use :href="`#icon-${name}`" />
           </svg>
           <div class="icon-card__name text-body-subtle">{{ name }}</div>
