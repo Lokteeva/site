@@ -79,7 +79,7 @@ const partners = [
 /* ---------- Десктоп: один ряд из 8 элементов ---------- */
 .partners__row {
   display: flex;
-  gap: var(--space-md);
+  gap: 12px;
   align-items: stretch;
 }
 
@@ -90,11 +90,11 @@ const partners = [
 
 .partners__item {
   /* 12.5% минус один гэп: восемь элементов + 7 гэпов дают ровно 100% ряда */
-  flex: 0 0 calc(12.5% - var(--space-md));
+  flex: 0 0 calc(12.5% - 12px);
   min-width: 0;
   aspect-ratio: 157 / 115;
   background: var(--color-bg-white);
-  border-radius: var(--radius-xl);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +121,7 @@ const partners = [
   min-width: 0;
   background: transparent;
   border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;

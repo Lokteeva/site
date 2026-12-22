@@ -310,6 +310,13 @@ async function onSubmit() {
   padding: var(--space-lg) 0;
   background: url("/image/bg/bg1.png") center / cover no-repeat;
   overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.apply__bg {
+  position: absolute;
+  inset: 0;
 }
 
 /* ---------- Декор: лента ---------- */
@@ -709,18 +716,5 @@ async function onSubmit() {
     right: 10%;
     width: 75px;
   }
-}
-
-.apply__inner {
-  position: relative;
-  border-radius: var(--space-l);
-  padding: var(--space-lg) 0;
-  background: #0a0a12;
-  overflow: hidden;
-}
-
-.apply__bg {
-  position: absolute;
-  inset: 0;
 }
 </style>

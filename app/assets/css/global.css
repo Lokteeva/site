@@ -74,6 +74,12 @@
   }
 }
 
+/* @media (min-width: 1441px) {
+  :root {
+    --space-xxl: 120px;
+  }
+} */
+
 /* Reset */
 *,
 *::before,
@@ -326,6 +332,13 @@ body {
   line-height: 22.4px;
 }
 
+.text-somic-12 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 15.6px;
+}
+
 /* ---------- Color utility classes ---------- */
 .text-color {
   color: var(--color-gray-900);
@@ -453,46 +466,6 @@ body {
 .section--dark .text-heading {
   color: var(--color-bg-neutral-soft);
 }
-
-/* Метка-категория слева от заголовка («✦ Преимущества») */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  font-family: var(--font-neo);
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--color-text-body-subtle);
-}
-
-.section-label__icon {
-  width: 18px;
-  height: 18px;
-  color: var(--color-bg-brand);
-}
-
-/* Чипы-теги («Направления»: Аналитика, Разработчики…) */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--color-bg-white);
-  color: var(--color-bg-dark);
-  font-family: var(--font-somic);
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* ---------- End Dark landing sections ----------  */
 
 /* ---------- Обёртка секций лендинга ---------- */
 .landing-section__inner {

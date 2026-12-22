@@ -153,6 +153,9 @@
     <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitTag variant="light">Я тэг</UiKitTag>
     </div>
+       <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitTag variant="white">Я тэг</UiKitTag>
+    </div>
   </div>
 </template>
 

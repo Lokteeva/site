@@ -1,6 +1,8 @@
 <template>
-  <section id="business-solutions" class="landing-section landing-section--alt">
-    <div class="landing-section__inner solutions-wrapper">
+  <section id="business-solutions" class="solutions">
+    <UiKitTitleBlock top-text="Готовые решения" title="Решения для бизнеса" />
+
+    <div class="solutions-wrapper">
       <!-- Левая колонка: Иконка + Философия -->
       <div v-reveal class="solutions__aside fade-in">
         <div class="solutions__icon-wrapper">
@@ -9,30 +11,43 @@
             <span aria-hidden="true">⚡</span>
           </div>
         </div>
-        <h3 class="text-h4 text-heading mt-24">
-          Готовые решения
-        </h3>
+        <h3 class="text-h4 text-heading mt-24">Готовые решения</h3>
         <p class="text-body text-body-subtle mt-12">
           Каждый проект, за который мы беремся, рассчитан на долгосрочный успех
         </p>
       </div>
 
       <!-- Правая часть: 3 карточки в ряд -->
-      <div v-reveal class="solutions__main fade-in" :style="{ '--reveal-delay': '100ms' }">
+      <div
+        v-reveal
+        class="solutions__main fade-in"
+        :style="{ '--reveal-delay': '100ms' }"
+      >
         <div class="solutions__grid">
           <div
             v-for="(item, index) in solutions"
             :key="item.id"
             v-reveal
             class="solution-card fade-in"
-            :class="item.variant === 'highlight' ? 'solution-card--highlight' : ''"
+            :class="
+              item.variant === 'highlight' ? 'solution-card--highlight' : ''
+            "
             :style="{ '--reveal-delay': `\${(index + 1) * 100}ms` }"
           >
             <div class="solution-card__header">
               <h3 class="text-h3 text-heading">{{ item.title }}</h3>
               <span class="solution-card__arrow">
                 <!-- Простая стрелка через псевдоэлемент или SVG -->
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -44,9 +59,12 @@
             </p>
 
             <!-- Декоративный 3D объект только для выделенной карточки -->
-            <div v-if="item.variant === 'highlight'" class="solution-card__3d-object">
+            <div
+              v-if="item.variant === 'highlight'"
+              class="solution-card__3d-object"
+            >
               <!-- Это место под 3D-модель или PNG с прозрачностью -->
-              <span aria-hidden="true">🎭</span> 
+              <span aria-hidden="true">🎭</span>
             </div>
           </div>
         </div>
@@ -59,30 +77,32 @@
 const solutions = [
   {
     id: 1,
-    title: 'Продукты',
-    description: 'Собственные IT-решения для автоматизации бизнеса и цифровой трансформации. Мы создаем продукты, с которыми компании работают быстрее, безопаснее и эффективнее.',
-    variant: 'default',
+    title: "Продукты",
+    description:
+      "Собственные IT-решения для автоматизации бизнеса и цифровой трансформации. Мы создаем продукты, с которыми компании работают быстрее, безопаснее и эффективнее.",
+    variant: "default",
   },
   {
     id: 2,
-    title: 'Услуги',
-    description: 'Комплексные ИТ-решения под задачи вашего бизнеса. Берем на себя полный цикл: от аналитики и архитектуры до внедрения и поддержки.',
-    variant: 'default',
+    title: "Услуги",
+    description:
+      "Комплексные ИТ-решения под задачи вашего бизнеса. Берем на себя полный цикл: от аналитики и архитектуры до внедрения и поддержки.",
+    variant: "default",
   },
   {
     id: 3,
-    title: 'Готовые команды разработки',
-    description: 'Выделенные команды специалистов полного цикла. Быстрый запуск проектов и глубокая интеграция в процессы заказчика.',
-    variant: 'highlight', // Триггер для синего фона и 3D объекта
+    title: "Готовые команды разработки",
+    description:
+      "Выделенные команды специалистов полного цикла. Быстрый запуск проектов и глубокая интеграция в процессы заказчика.",
+    variant: "highlight", // Триггер для синего фона и 3D объекта
   },
-]
+];
 </script>
 
 <style scoped>
-.landing-section__inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-xl);
+.solutions {
+  padding: 0 var(--space-xl);
+  margin-top: 200px;
 }
 
 .solutions-wrapper {
@@ -91,6 +111,7 @@ const solutions = [
   grid-template-columns: 1fr 3fr;
   gap: var(--space-xl);
   align-items: start;
+  margin-top: 100px;
 }
 
 /* --- Левая колонка (Aside) --- */
@@ -135,7 +156,9 @@ const solutions = [
   flex-direction: column;
   height: 100%;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .solution-card:hover {
@@ -175,7 +198,11 @@ const solutions = [
 
 /* --- Выделенная карточка (Highlight) --- */
 .solution-card--highlight {
-  background: linear-gradient(135deg, #1F2937 0%, #0F172A 100%); /* Темно-синий градиент как на макете */
+  background: linear-gradient(
+    135deg,
+    #1f2937 0%,
+    #0f172a 100%
+  ); /* Темно-синий градиент как на макете */
   color: var(--color-text-white);
   border: none;
 }
@@ -194,7 +221,7 @@ const solutions = [
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
-  
+
   .solutions__aside {
     border-right: none;
     border-bottom: 1px solid var(--color-border-default);
@@ -212,16 +239,16 @@ const solutions = [
   .solutions__grid {
     grid-template-columns: 1fr;
   }
-  
+
   .solution-card--highlight {
     background: var(--color-bg-white);
     color: var(--color-text-heading);
   }
-  
+
   .solution-card--highlight .text-body {
     color: var(--color-text-body-subtle);
   }
-  
+
   .solution-card--highlight .solution-card__3d-object {
     display: none; /* На мобильном 3D объект часто мешает верстке */
   }

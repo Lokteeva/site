@@ -5,22 +5,11 @@
   >
     <div v-reveal class="landing-section__inner fade-in">
       <header class="advantages__header">
-        <span class="section-label">
-          <svg
-            class="section-label__icon"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 1l1.8 5.2L15 8l-5.2 1.8L8 15l-1.8-5.2L1 8l5.2-1.8L8 1z"
-              fill="currentColor"
-            />
-          </svg>
-          Преимущества
-        </span>
-        <h2 class="text-h2 text-heading advantages__title">
-          Почему нас выбирают
-        </h2>
+        <UiKitTitleBlock
+          top-text="Преимущества"
+          title="Почему нас выбирают"
+          white
+        />
       </header>
 
       <ul class="advantages__list">
@@ -30,17 +19,77 @@
           class="advantages__item"
           :class="{ 'advantages__item--open': openId === item.id }"
         >
-          <button
-            type="button"
-            class="advantages__trigger"
-            :aria-expanded="openId === item.id"
-            :aria-controls="`advantages-panel-${item.id}`"
-            @click="toggle(item.id)"
-          >
-            <span class="advantages__number">{{ pad(index + 1) }}</span>
-            <span class="advantages__name">{{ item.title }}</span>
-            <span class="advantages__control" aria-hidden="true">
-              <svg viewBox="0 0 16 16">
+          <div class="advantages__row" @click="toggle(item.id)">
+            <span class="section-label">{{ pad(index + 1) }}</span>
+
+            <div class="advantages__body">
+              <!-- Звезда: закрывается в ноль по ширине и высоте -->
+              <div class="advantages__star" aria-hidden="true">
+                <img
+                  src="/image/main/1.png"
+                  alt=""
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+
+              <div class="advantages__text">
+                <h3
+                  class="text-heading advantages__title"
+                  :class="
+                    openId === item.id ? 'text-somic-30' : 'text-somic-22'
+                  "
+                >
+                  {{ item.title }}
+                </h3>
+
+                <!-- Описание: один ребёнок внутри клипа — 0fr сворачивает его целиком -->
+                <div
+                  class="advantages__panel"
+                  :class="{ 'advantages__panel--open': openId === item.id }"
+                >
+                  <div class="advantages__panel-inner">
+                    <p
+                      class="text-body text-body-subtle text-somic-16 advantages__description"
+                    >
+                      {{ item.description }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Тэги: у клипа ровно один ребёнок -->
+            <div
+              class="advantages__tags"
+              :class="{ 'advantages__tags--open': openId === item.id }"
+            >
+              <div class="advantages__tags-clip">
+                <div class="advantages__tags-content">
+                  <span class="text-somic-12 advantages__tags-label"
+                    >Направления</span
+                  >
+                  <div class="advantages__tags-grid">
+                    <UiKitTag
+                      v-for="tag in item.tags"
+                      :key="tag"
+                      variant="white"
+                    >
+                      {{ tag }}
+                    </UiKitTag>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="advantages__control"
+              :aria-expanded="openId === item.id"
+              :aria-label="item.title"
+              @click.stop="toggle(item.id)"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
                 <line
                   x1="3"
                   y1="8"
@@ -59,52 +108,7 @@
                   stroke-width="1.5"
                 />
               </svg>
-            </span>
-          </button>
-
-          <div
-            :id="`advantages-panel-${item.id}`"
-            class="advantages__panel"
-            :class="{ 'advantages__panel--open': openId === item.id }"
-          >
-            <div class="advantages__panel-inner">
-              <div class="advantages__star" aria-hidden="true">
-                <svg viewBox="0 0 64 64">
-                  <path
-                    d="M32 4l7 21 21 7-21 7-7 21-7-21-21-7 21-7 7-21z"
-                    fill="url(#star-gradient)"
-                  />
-                  <defs>
-                    <linearGradient
-                      id="star-gradient"
-                      x1="0"
-                      y1="0"
-                      x2="1"
-                      y2="1"
-                    >
-                      <stop offset="0%" stop-color="#f4f6fa" />
-                      <stop offset="100%" stop-color="#8a93a6" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-h3 text-heading advantages__item-title">
-                  {{ item.title }}
-                </h3>
-                <p class="text-body text-body-subtle advantages__text">
-                  {{ item.description }}
-                </p>
-              </div>
-              <div v-if="item.tags.length" class="advantages__tags">
-                <span class="advantages__tags-label">Направления</span>
-                <ul class="chips">
-                  <li v-for="tag in item.tags" :key="tag" class="chip">
-                    {{ tag }}
-                  </li>
-                </ul>
-              </div>
-            </div>
+            </button>
           </div>
         </li>
       </ul>
@@ -170,76 +174,123 @@ function pad(index: number) {
 </script>
 
 <style scoped>
+/* full-bleed: фон от края до края экрана */
+.landing-section--full {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: clip;
+  background: url("/image/bg/bg4.jpg") center / cover no-repeat;
+  margin-top: 150px;
+}
+
 .advantages__header {
   display: flex;
   align-items: baseline;
   gap: var(--space-lg);
-}
-
-.advantages__title {
-  margin: 0;
-  font-size: clamp(32px, 5vw, 64px);
+  margin-top: 80px;
 }
 
 .advantages__list {
-  margin-top: var(--space-lg);
+  margin-top: 80px;
+  margin-bottom: 40px;
   padding: 0;
   list-style: none;
 }
 
-.advantages__item {
-  border-top: 1px solid var(--color-border-on-dark);
-}
-
-.advantages__item:last-child {
-  border-bottom: 1px solid var(--color-border-on-dark);
-}
-
-.advantages__trigger {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
+.section-label {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-md);
-  width: 100%;
-  padding: var(--space-md) 0;
-  background: none;
-  border: 0;
-  color: inherit;
-  font-family: var(--font-onest);
-  font-size: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.advantages__number {
-  font-family: var(--font-somic);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  gap: var(--space-xs);
+  font-family: var(--font-neo);
+  font-size: 16px;
+  font-weight: 400;
   color: var(--color-text-body-subtle);
 }
 
-.advantages__control {
-  display: inline-flex;
+.section-label__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-bg-brand);
+}
+
+.advantages__item {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.advantages__item:first-child {
+  border-top: none;
+}
+
+.advantages__item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Единая сетка для обоих состояний: колонки не меняются */
+.advantages__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.3fr) minmax(0, 1.2fr) minmax(0, 1fr) 46px;
+  gap: var(--space-md);
   align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
+  padding: var(--space-md) 0;
+  cursor: pointer;
 }
 
-.advantages__control svg {
-  width: 16px;
-  height: 16px;
+/* Раскрытый пункт — контент по верхнему краю, кнопка по центру строки */
+.advantages__item--open .advantages__row {
+  align-items: start;
 }
 
-.advantages__trigger:hover .advantages__control {
-  background-color: rgba(255, 255, 255, 0.1);
+.advantages__item--open .advantages__control {
+  align-self: center;
 }
 
-/* Плавное раскрытие через grid-template-rows: анимируется без JS-измерения высоты */
+.advantages__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+.advantages__item--open .advantages__body {
+  gap: var(--space-lg);
+}
+
+/* Звезда: закрыта — ноль по ширине и высоте, раскрыта — 100px */
+.advantages__star {
+  width: 0;
+  height: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition:
+    width 0.3s ease,
+    max-height 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.advantages__item--open .advantages__star {
+  width: 100px;
+  height: auto;
+  max-height: 140px;
+  opacity: 1;
+}
+
+.advantages__star img {
+  display: block;
+  width: 100px;
+  height: auto;
+}
+
+.advantages__text {
+  min-width: 0;
+}
+
+/* Заголовок живёт в ряду всегда, плавно меняет размер */
+.advantages__title {
+  transition: font-size 0.3s ease;
+}
+
+/* Описание: тот же трюк, что в исходной панели */
 .advantages__panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -252,49 +303,88 @@ function pad(index: number) {
 
 .advantages__panel-inner {
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--space-md);
-  align-items: start;
-  padding-bottom: 0;
-  transition: padding-bottom 0.3s ease;
+  min-height: 0;
 }
 
-.advantages__panel--open .advantages__panel-inner {
-  padding-bottom: var(--space-lg);
+.advantages__description {
+  max-width: 46ch;
 }
 
-.advantages__star {
-  width: 72px;
-  margin-top: var(--space-xs);
+.advantages__panel--open .advantages__description {
+  padding-top: var(--space-xs);
 }
 
-.advantages__star svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.advantages__item-title {
-  margin: 0;
-  font-size: 28px;
-}
-
-.advantages__text {
-  margin-top: var(--space-sm);
-  max-width: 52ch;
-}
-
+/* Тэги: клип сворачивается одним треком, потому что внутри один ребёнок */
 .advantages__tags {
-  justify-self: end;
-  max-width: 320px;
+  align-self: start;
+  min-width: 0;
+}
+
+.advantages__tags-clip {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.advantages__tags--open .advantages__tags-clip {
+  grid-template-rows: 1fr;
+}
+
+.advantages__tags-content {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.advantages__tags--open .advantages__tags-content {
+  opacity: 1;
 }
 
 .advantages__tags-label {
   display: block;
   margin-bottom: var(--space-sm);
-  font-size: 13px;
   color: var(--color-text-body-subtle);
+}
+
+.advantages__tags-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.advantages__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.advantages__control svg {
+  height: 28px;
+  width: 28px;
+}
+
+.advantages__row:hover .advantages__control {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advantages__star,
+  .advantages__title,
+  .advantages__panel,
+  .advantages__tags-clip,
+  .advantages__tags-content {
+    transition: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -303,20 +393,24 @@ function pad(index: number) {
     gap: var(--space-sm);
   }
 
-  .advantages__panel-inner {
-    grid-template-columns: 1fr;
+  .advantages__row {
+    grid-template-columns: 40px 1fr 46px;
+    row-gap: var(--space-sm);
   }
 
-  .advantages__trigger {
-    grid-template-columns: 40px 1fr auto;
+  /* тэги уходят на вторую строку, под контент */
+  .advantages__tags {
+    grid-column: 2 / 3;
+    grid-row: 2;
+  }
+
+  .advantages__control {
+    grid-column: 3 / 4;
+    grid-row: 1;
   }
 
   .advantages__star {
     display: none;
-  }
-
-  .advantages__tags {
-    justify-self: start;
   }
 }
 </style>

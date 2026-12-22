@@ -1,17 +1,17 @@
 <template>
-  <div class="hr-title-block">
+  <div class="title-block" :class="rootClass">
     <!-- Левая колонка: метка сверху, кнопка прижата к низу -->
-    <div class="hr-title-block__side">
-      <div class="hr-title-block__label">
-        <svg class="svg18 hr-title-block__icon" aria-hidden="true">
+    <div class="title-block__side">
+      <div class="title-block__label">
+        <svg class="svg18 title-block__icon" aria-hidden="true">
           <use href="#icon-logo-small"></use>
         </svg>
-        <span class="hr-title-block__top-text">{{ topText }}</span>
+        <span class="title-block__top-text">{{ topText }}</span>
       </div>
 
       <UiKitButton
         v-if="buttonText"
-        class="hr-title-block__button"
+        class="title-block__button"
         variant="outline"
         size="md"
         :uppercase="buttonUppercase"
@@ -25,15 +25,15 @@
     </div>
 
     <!-- Центр: заголовок (чёрный + серый текст в одном потоке) и описание -->
-    <div class="hr-title-block__content">
-      <h2 class="hr-title-block__heading">
-        <span class="hr-title-block__title">{{ title }}</span>
-        <span v-if="subtitle" class="hr-title-block__subtitle">{{
+    <div class="title-block__content">
+      <h2 class="title-block__heading">
+        <span class="title-block__title">{{ title }}</span>
+        <span v-if="subtitle" class="title-block__subtitle">{{
           subtitle
         }}</span>
       </h2>
 
-      <p v-if="description" class="hr-title-block__description">
+      <p v-if="description" class="title-block__description">
         {{ description }}
       </p>
     </div>
@@ -41,7 +41,7 @@
     <!-- Правая часть: картинка / два слоя / одна иконка -->
     <img
       v-if="image"
-      class="hr-title-block__image"
+      class="title-block__image"
       :class="animationClass"
       :style="iconStyle"
       :src="image"
@@ -52,18 +52,18 @@
 
     <div
       v-else-if="icon && iconSecond"
-      class="hr-title-block__sprite-wrap"
+      class="title-block__sprite-wrap"
       :style="iconStyle"
       aria-hidden="true"
     >
       <svg
-        class="hr-title-block__sprite hr-title-block__sprite--layer hr-title-block__sprite--layer-base"
+        class="title-block__sprite title-block__sprite--layer title-block__sprite--layer-base"
       >
         <use :href="`#${icon}`"></use>
       </svg>
 
       <svg
-        class="hr-title-block__sprite hr-title-block__sprite--layer hr-title-block__sprite--layer-top"
+        class="title-block__sprite title-block__sprite--layer title-block__sprite--layer-top"
         :class="animationClass"
       >
         <use :href="`#${iconSecond}`"></use>
@@ -72,7 +72,7 @@
 
     <svg
       v-else-if="icon"
-      class="hr-title-block__sprite"
+      class="title-block__sprite"
       :class="animationClass"
       :style="iconStyle"
       aria-hidden="true"
@@ -98,6 +98,7 @@ interface Props {
   buttonIcon?: string; // иконка в кнопке: 'icon-arrow-up' и т.п.
   buttonUppercase?: boolean;
   animation?: "rotate" | "float" | "pulse" | "none";
+  white?: boolean; // весь текст белый — для тёмных секций
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -117,7 +118,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const animationClass = computed(() =>
-  props.animation === "none" ? "" : `hr-title-block--anim-${props.animation}`,
+  props.animation === "none" ? "" : `title-block--anim-${props.animation}`,
 );
 
 const iconStyle = computed(() =>
@@ -125,19 +126,32 @@ const iconStyle = computed(() =>
     ? { width: `${props.iconSize}px`, height: `${props.iconSize}px` }
     : undefined,
 );
+
+const hasVisual = computed(() => Boolean(props.image || props.icon));
+
+const rootClass = computed(() => ({
+  'title-block--white': props.white,
+  'title-block--no-visual': !hasVisual.value,
+}));
+
 </script>
 
 <style scoped>
 /* Три колонки: метка/кнопка — контент — иконка */
-.hr-title-block {
+.title-block {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr) auto;
   gap: var(--space-xl);
   align-items: stretch;
 }
 
+/* Нет иконки/картинки — две колонки: контент забирает всё место */
+.title-block--no-visual {
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
 /* Левая колонка: метка сверху, кнопка снизу */
-.hr-title-block__side {
+.title-block__side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -146,40 +160,44 @@ const iconStyle = computed(() =>
 }
 
 /* Метка: иконка + текст, как section-label из global */
-.hr-title-block__label {
+.title-block__label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
 }
 
-.hr-title-block__icon {
+.title-block__icon {
   color: var(--color-bg-brand);
   flex-shrink: 0;
 }
 
-.hr-title-block__top-text {
+.title-block__top-text {
   font-family: var(--font-neo);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   letter-spacing: -0.3px;
   line-height: 1.3;
   color: var(--color-text-heading);
 }
 
-.hr-title-block__button {
+.title-block__button {
   align-self: flex-start;
 }
 
 /* Центральная колонка */
-.hr-title-block__content {
+.title-block__content {
   min-width: 0;
   max-width: 590px;
+}
+
+.title-block--no-visual .title-block__content {
+  max-width: 100%;
 }
 
 /* Заголовок и серая часть — в одном текстовом потоке:
    короткие («Новости компании») встают в строку,
    длинные («Надежные решения / для вашего бизнеса») переносятся сами */
-.hr-title-block__heading {
+.title-block__heading {
   margin: 0;
   font-family: var(--font-somic);
   font-weight: 700;
@@ -188,15 +206,15 @@ const iconStyle = computed(() =>
   letter-spacing: -0.02em;
 }
 
-.hr-title-block__title {
+.title-block__title {
   color: var(--color-text-heading);
 }
 
-.hr-title-block__subtitle {
+.title-block__subtitle {
   color: var(--color-text-body-subtle);
 }
 
-.hr-title-block__description {
+.title-block__description {
   margin: var(--space-md) 0 0;
   max-width: 490px;
   font-family: var(--font-onest);
@@ -206,7 +224,7 @@ const iconStyle = computed(() =>
 }
 
 /* Картинка справа (файл из паблика) */
-.hr-title-block__image {
+.title-block__image {
   flex-shrink: 0;
   max-width: 320px;
   max-height: 270px;
@@ -216,7 +234,7 @@ const iconStyle = computed(() =>
 }
 
 /* Иконка из спрайта */
-.hr-title-block__sprite {
+.title-block__sprite {
   flex-shrink: 0;
   width: 320px;
   height: 240px;
@@ -226,7 +244,7 @@ const iconStyle = computed(() =>
 }
 
 /* Обёртка для двух наложенных иконок */
-.hr-title-block__sprite-wrap {
+.title-block__sprite-wrap {
   position: relative;
   flex-shrink: 0;
   width: 320px;
@@ -236,7 +254,7 @@ const iconStyle = computed(() =>
 }
 
 /* Слои: одинаковые габариты, центрирование через margin: auto */
-.hr-title-block__sprite--layer {
+.title-block__sprite--layer {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -244,19 +262,19 @@ const iconStyle = computed(() =>
 }
 
 /* Нижний слой: статичный, уменьшенный, под верхним */
-.hr-title-block__sprite--layer-base {
+.title-block__sprite--layer-base {
   /* transform: scale(0.85); */
   z-index: 0;
 }
 
 /* Верхний слой: поверх нижнего */
-.hr-title-block__sprite--layer-top {
+.title-block__sprite--layer-top {
   z-index: 1;
 }
 
 /* ---------- Анимации картинки ---------- */
 
-@keyframes hr-title-spin {
+@keyframes title-spin {
   from {
     transform: rotate(0deg);
   }
@@ -265,7 +283,7 @@ const iconStyle = computed(() =>
   }
 }
 
-@keyframes hr-title-float {
+@keyframes title-float {
   0%,
   100% {
     transform: translateY(0);
@@ -275,7 +293,7 @@ const iconStyle = computed(() =>
   }
 }
 
-@keyframes hr-title-pulse {
+@keyframes title-pulse {
   0%,
   100% {
     transform: scale(1);
@@ -285,56 +303,73 @@ const iconStyle = computed(() =>
   }
 }
 
-.hr-title-block--anim-rotate {
-  animation: hr-title-spin 14s linear infinite;
+.title-block--anim-rotate {
+  animation: title-spin 14s linear infinite;
 }
 
-.hr-title-block--anim-float {
-  animation: hr-title-float 4s ease-in-out infinite;
+.title-block--anim-float {
+  animation: title-float 4s ease-in-out infinite;
 }
 
-.hr-title-block--anim-pulse {
-  animation: hr-title-pulse 3s ease-in-out infinite;
+.title-block--anim-pulse {
+  animation: title-pulse 3s ease-in-out infinite;
+}
+
+/* ---------- Белая тема: для тёмных секций ---------- */
+.title-block--white .title-block__top-text,
+.title-block--white .title-block__title,
+.title-block--white .title-block__description {
+  color: var(--color-bg-white);
+}
+
+/* серая часть заголовка — белая с прозрачностью, сохраняет двухцветность */
+.title-block--white .title-block__subtitle {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* иконка в метке тоже белеет */
+.title-block--white .title-block__icon {
+  color: var(--color-bg-white);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hr-title-block--anim-rotate,
-  .hr-title-block--anim-float,
-  .hr-title-block--anim-pulse {
+  .title-block--anim-rotate,
+  .title-block--anim-float,
+  .title-block--anim-pulse {
     animation: none;
   }
 }
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
-  .hr-title-block {
+  .title-block {
     position: relative;
     grid-template-columns: 1fr;
     align-items: start;
   }
 
-  .hr-title-block__side {
+  .title-block__side {
     gap: var(--space-md);
   }
 
   /* кнопка — после контента, а не прижата к низу колонки */
-  .hr-title-block__side {
+  .title-block__side {
     order: 0;
   }
 
-  .hr-title-block__content {
+  .title-block__content {
     order: 1;
     max-width: 100%;
   }
 
-  .hr-title-block__side .hr-title-block__button {
+  .title-block__side .title-block__button {
     order: 2;
     margin-top: var(--space-md);
   }
 
-  .hr-title-block__image,
-  .hr-title-block__sprite,
-  .hr-title-block__sprite-wrap {
+  .title-block__image,
+  .title-block__sprite,
+  .title-block__sprite-wrap {
     position: absolute;
     top: -10px;
     right: 0;
@@ -345,16 +380,16 @@ const iconStyle = computed(() =>
   }
 
   /* inline-размеры из iconStyle перекрываем — слои ужмутся вместе с обёрткой */
-  .hr-title-block__sprite--layer {
+  .title-block__sprite--layer {
     width: 96px;
     height: 96px;
   }
 
-  .hr-title-block__top-text {
+  .title-block__top-text {
     font-size: 14px;
   }
 
-  .hr-title-block__heading {
+  .title-block__heading {
     font-size: clamp(30px, 5vw, 60px);
   }
 }
