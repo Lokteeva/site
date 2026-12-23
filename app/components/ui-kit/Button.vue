@@ -24,6 +24,7 @@ const props = withDefaults(
       | "icon" // только иконка, без фона
       | "icon-outline" // только иконка, с обводкой
       | "icon-white" // только иконка, белый фон
+      | "icon-dark" // только иконка для тёмного фона: белая стрелка
       | "hero"; // белая (для тёмных фонов)
     /** Размер */
     size?: "xl" | "lg" | "md" | "sm";
@@ -192,7 +193,8 @@ const buttonClass = computed(() =>
 /* === Icon-варианты: общий каркас === */
 .btn--icon,
 .btn--icon-outline,
-.btn--icon-white {
+.btn--icon-white,
+.btn--icon-dark {
   width: 44px;
   height: 44px;
   padding: 0;
@@ -201,7 +203,8 @@ const buttonClass = computed(() =>
 }
 
 .btn--icon,
-.btn--icon-outline {
+.btn--icon-outline,
+.btn--icon-dark {
   background: transparent;
 }
 
@@ -216,7 +219,8 @@ const buttonClass = computed(() =>
 }
 
 .btn--icon svg,
-.btn--icon-outline svg {
+.btn--icon-outline svg,
+.btn--icon-dark svg {
   width: 18px;
   height: 18px;
 }
@@ -235,6 +239,16 @@ const buttonClass = computed(() =>
 .btn--icon-white svg {
   width: 16px;
   height: 16px;
+}
+
+/* Для тёмного фона: прозрачная кнопка, белая стрелка */
+.btn--icon-dark {
+  color: var(--color-bg-white);
+}
+
+.btn--icon-dark:hover {
+  background: var(--color-bg-white);
+  color: var(--color-text-heading);
 }
 
 /* === Hero (белая для тёмных фонов) === */

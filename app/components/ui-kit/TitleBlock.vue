@@ -130,10 +130,9 @@ const iconStyle = computed(() =>
 const hasVisual = computed(() => Boolean(props.image || props.icon));
 
 const rootClass = computed(() => ({
-  'title-block--white': props.white,
-  'title-block--no-visual': !hasVisual.value,
+  "title-block--white": props.white,
+  "title-block--no-visual": !hasVisual.value,
 }));
-
 </script>
 
 <style scoped>

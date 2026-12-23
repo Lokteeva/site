@@ -5,68 +5,48 @@
     <div class="solutions-wrapper">
       <!-- Левая колонка: Иконка + Философия -->
       <div v-reveal class="solutions__aside fade-in">
-        <div class="solutions__icon-wrapper">
-          <div class="solutions__icon-bg">
-            <!-- Сюда лучше вставить SVG вместо эмодзи -->
-            <span aria-hidden="true">⚡</span>
-          </div>
-        </div>
-        <h3 class="text-h4 text-heading mt-24">Готовые решения</h3>
-        <p class="text-body text-body-subtle mt-12">
+        <svg aria-hidden="true">
+          <use width="180" height="180" href="#icon-mark-2" />
+        </svg>
+
+        <p class="text-body text-body-subtle">
           Каждый проект, за который мы беремся, рассчитан на долгосрочный успех
         </p>
       </div>
 
-      <!-- Правая часть: 3 карточки в ряд -->
+      <!-- Правая часть: 3 карточки -->
       <div
         v-reveal
         class="solutions__main fade-in"
         :style="{ '--reveal-delay': '100ms' }"
       >
-        <div class="solutions__grid">
-          <div
-            v-for="(item, index) in solutions"
-            :key="item.id"
-            v-reveal
-            class="solution-card fade-in"
-            :class="
-              item.variant === 'highlight' ? 'solution-card--highlight' : ''
-            "
-            :style="{ '--reveal-delay': `\${(index + 1) * 100}ms` }"
-          >
-            <div class="solution-card__header">
-              <h3 class="text-h3 text-heading">{{ item.title }}</h3>
-              <span class="solution-card__arrow">
-                <!-- Простая стрелка через псевдоэлемент или SVG -->
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
+        <div
+          v-for="(item, index) in solutions"
+          :key="item.id"
+          v-reveal
+          class="solution-card fade-in"
+          :style="{ '--reveal-delay': `${(index + 1) * 100}ms` }"
+        >
+          <div class="solution-card__header">
+            <h3 class="text-somic-40">{{ item.title }}</h3>
 
-            <p class="text-body text-body-subtle mt-16">
-              {{ item.description }}
-            </p>
-
-            <!-- Декоративный 3D объект только для выделенной карточки -->
-            <div
-              v-if="item.variant === 'highlight'"
-              class="solution-card__3d-object"
-            >
-              <!-- Это место под 3D-модель или PNG с прозрачностью -->
-              <span aria-hidden="true">🎭</span>
-            </div>
+            <!-- Стрелка в правом верхнем углу карточки -->
+            <UiKitButton variant="icon" class="solution-card__header-arrow">
+              <svg class="svg24" aria-hidden="true">
+                <use href="#icon-arrow-up" />
+              </svg>
+            </UiKitButton>
           </div>
+
+          <!-- Картинка: сразу под заголовком, прижата к правому краю -->
+          <div class="solution-card__object">
+            <img :src="item.image" alt="" loading="lazy" draggable="false" />
+          </div>
+
+          <!-- Описание: прижато к низу карточки -->
+          <p class="text-body text-body-subtle solution-card__description">
+            {{ item.description }}
+          </p>
         </div>
       </div>
     </div>
@@ -80,21 +60,21 @@ const solutions = [
     title: "Продукты",
     description:
       "Собственные IT-решения для автоматизации бизнеса и цифровой трансформации. Мы создаем продукты, с которыми компании работают быстрее, безопаснее и эффективнее.",
-    variant: "default",
+    image: "/image/main/3.png",
   },
   {
     id: 2,
     title: "Услуги",
     description:
       "Комплексные ИТ-решения под задачи вашего бизнеса. Берем на себя полный цикл: от аналитики и архитектуры до внедрения и поддержки.",
-    variant: "default",
+    image: "/image/main/2.png",
   },
   {
     id: 3,
     title: "Готовые команды разработки",
     description:
       "Выделенные команды специалистов полного цикла. Быстрый запуск проектов и глубокая интеграция в процессы заказчика.",
-    variant: "highlight", // Триггер для синего фона и 3D объекта
+    image: "/image/main/1-1.png",
   },
 ];
 </script>
@@ -105,57 +85,49 @@ const solutions = [
   margin-top: 200px;
 }
 
+/* Внутренняя сетка повторяет общую разметку лендинга */
 .solutions-wrapper {
   display: grid;
-  /* 1fr 3fr — чтобы слева было ~25%, справа ~75% под 3 карточки */
-  grid-template-columns: 1fr 3fr;
-  gap: var(--space-xl);
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
   align-items: start;
   margin-top: 100px;
 }
 
-/* --- Левая колонка (Aside) --- */
+/* --- Левая колонка --- */
 .solutions__aside {
+  grid-column: 1 / 2;
   display: flex;
   flex-direction: column;
-  padding-top: 40px; /* Подгонка под высоту карточек, если нужно */
-  border-right: 1px solid var(--color-border-default);
-  padding-right: var(--space-lg);
-}
-
-.solutions__icon-wrapper {
-  width: 64px;
-  height: 64px;
-}
-
-.solutions__icon-bg {
-  width: 100%;
+  justify-content: flex-end; /* текст прижат к низу */
+  gap: 140px;
   height: 100%;
-  background: var(--color-bg-neutral-soft);
-  border-radius: var(--space-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-heading);
-  font-size: 32px;
 }
 
-/* --- Правая часть (Main) --- */
-.solutions__grid {
+/* --- Правая часть --- */
+.solutions__main {
+  grid-column: 2 / -1;
   display: grid;
-  /* 3 равные колонки */
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: subgrid;
+  column-gap: 10px;
+  height: 100%;
 }
 
+@supports not (grid-template-columns: subgrid) {
+  .solutions__main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- Карточка --- */
 .solution-card {
   background: var(--color-bg-white);
-  border-radius: var(--space-md);
-  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
   display: flex;
   flex-direction: column;
   height: 100%;
   position: relative;
+  overflow: hidden; /* скругления обрезают картинку и фон */
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -163,94 +135,144 @@ const solutions = [
 
 .solution-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(16, 24, 40, 0.08);
+  box-shadow: 0 16px 32px rgba(16, 24, 40, 0.1);
 }
 
-.solution-card__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: var(--space-md);
+/* Синий фон при наведении: через ::before, чтобы анимировать opacity */
+.solution-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/image/bg/bg5.jpg") center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
-.solution-card__arrow {
-  color: var(--color-text-heading);
-  opacity: 0.6;
-  transition: opacity 0.2s;
-}
-
-.solution-card:hover .solution-card__arrow {
+.solution-card:hover::before {
   opacity: 1;
 }
 
-.solution-card__3d-object {
-  position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 120px;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 48px;
+/* Контент — над синим фоном */
+.solution-card__header,
+.solution-card__object,
+.solution-card__description {
+  position: relative;
   z-index: 1;
 }
 
-/* --- Выделенная карточка (Highlight) --- */
-.solution-card--highlight {
-  background: linear-gradient(
-    135deg,
-    #1f2937 0%,
-    #0f172a 100%
-  ); /* Темно-синий градиент как на макете */
-  color: var(--color-text-white);
-  border: none;
+/* --- Шапка карточки: заголовок слева, стрелка в правом верхнем углу --- */
+.solution-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--color-gray-900);
+  transition: color 0.3s ease;
 }
 
-.solution-card--highlight .text-body {
+/* Заголовок — сжимаемый: занимает всё место, но уступает стрелке */
+.solution-card__header h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: clamp(32px, 1vw, 40px);
+  line-height: 1.2;
+}
+
+.solution-card:hover .solution-card__header h3 {
+  color: var(--color-bg-white);
+}
+
+/* --- Стрелка: без ховера карточки — тёмная (variant="icon"),
+     при ховере карточки — белая (как icon-dark).
+     Белый круг при ховере самой кнопки даёт родной ховер variant="icon". */
+.solution-card__header-arrow {
+  flex-shrink: 0;
+  color: var(--color-gray-900);
+}
+
+.solution-card:hover .solution-card__header-arrow {
+  color: var(--color-bg-white);
+}
+
+/* Ховер самой кнопки при активном ховере карточки:
+   как icon-dark — белый круг, тёмная стрелка */
+.solution-card:hover .solution-card__header-arrow:hover {
+  color: var(--color-text-heading);
+}
+
+/* --- Картинка: абсолют в правом нижнем углу, вплотную к краю --- */
+.solution-card__object {
+  position: absolute;
+  right: 0;
+  top: 70px;
+  width: 35%;
+  max-width: 200px;
+  pointer-events: none;
+  opacity: 0.35;
+  filter: saturate(0.3) brightness(1.05);
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+
+.solution-card:hover .solution-card__object {
+  opacity: 1;
+  filter: none;
+}
+
+.solution-card__object img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --- Описание: прижато к низу карточки, не наезжает на картинку --- */
+.solution-card__description {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  color: var(--color-text-body-subtle);
+  transition: color 0.3s ease;
+}
+
+.solution-card:hover .solution-card__description {
   color: rgba(255, 255, 255, 0.8);
 }
 
-.solution-card--highlight .solution-card__arrow svg {
-  stroke: var(--color-text-white);
+/* --- Тело текста --- */
+.text-body {
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-/* --- Адаптив --- */
 @media (max-width: 1024px) {
   .solutions-wrapper {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    gap: 0;
+    margin-top: 44px;
   }
 
   .solutions__aside {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border-default);
-    padding-bottom: var(--space-lg);
-    padding-right: 0;
-    padding-top: var(--space-md);
+    display: none;
   }
 
-  .solutions__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .solutions__grid {
-    grid-template-columns: 1fr;
+  .solutions__main {
+    grid-column: 1 / -1;
+    row-gap: 10px;
   }
 
-  .solution-card--highlight {
-    background: var(--color-bg-white);
-    color: var(--color-text-heading);
+  .solution-card {
+    grid-column: 1 / -1;
   }
 
-  .solution-card--highlight .text-body {
-    color: var(--color-text-body-subtle);
+  .solution-card__object {
+    width: 30%;
   }
 
-  .solution-card--highlight .solution-card__3d-object {
-    display: none; /* На мобильном 3D объект часто мешает верстке */
+  .solution-card__description {
+    padding-right: 25%;
+    padding-top: 65px;
   }
 }
 </style>

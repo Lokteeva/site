@@ -145,19 +145,25 @@ const items: Advantage[] = [
     id: "client",
     title: "Ориентация на клиента",
     description: "Описание преимущества.",
-    tags: [],
+    tags: [  "Тестировщики",
+      "DevOps-инженеры",
+      "Менеджеры",],
   },
   {
     id: "reliability",
     title: "Ответственность и надежность",
     description: "Описание преимущества.",
-    tags: [],
+    tags: [  "Тестировщики",
+      "DevOps-инженеры",
+      "Менеджеры",],
   },
   {
     id: "people",
     title: "Люди прежде всего",
     description: "Описание преимущества.",
-    tags: [],
+    tags: [  "Тестировщики",
+      "DevOps-инженеры",
+      "Менеджеры",],
   },
 ];
 
@@ -387,30 +393,115 @@ function pad(index: number) {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .landing-section--full {
+    margin-top: 88px;
+    background-image: linear-gradient(
+      208deg,
+      #0f33fc 0%,
+      #051a8f 7%,
+      #03091a 20%
+    );
+  }
+
   .advantages__header {
     flex-direction: column;
     gap: var(--space-sm);
+    margin-top: 56px;
   }
 
+  .advantages__list {
+    margin-top: 28px;
+    margin-bottom: 0;
+  }
+
+  /* Пять строк: номер → заголовок+кнопка → звезда → описание → теги */
   .advantages__row {
-    grid-template-columns: 40px 1fr 46px;
-    row-gap: var(--space-sm);
+    grid-template-columns: minmax(0, 1fr) 46px;
+    grid-template-areas:
+      "num   num"
+      "title control"
+      "star  star"
+      "text  text"
+      "tags  tags";
+    padding: 0 0 24px;
   }
 
-  /* тэги уходят на вторую строку, под контент */
-  .advantages__tags {
-    grid-column: 2 / 3;
-    grid-row: 2;
+  /* Обёртки растворяются: их дети становятся элементами сетки строки */
+  .advantages__body,
+  .advantages__text {
+    display: contents;
+  }
+
+  .section-label {
+    grid-area: num;
+    margin-top: 16px;
+  }
+
+  .advantages__title {
+    grid-area: title;
+    align-self: center;
+    font-weight: 400;
   }
 
   .advantages__control {
-    grid-column: 3 / 4;
-    grid-row: 1;
+    grid-area: control;
+    justify-self: end;
+    align-self: center;
   }
 
   .advantages__star {
-    display: none;
+    grid-area: star;
+    margin: 0;
+  }
+
+  .advantages__item--open .advantages__star {
+    width: 96px;
+    height: auto;
+    max-height: none;
+    margin: 16px 0 0;
+  }
+
+  .advantages__star img {
+    width: 70px;
+  }
+
+  .advantages__panel {
+    grid-area: text;
+  }
+
+  .advantages__panel--open {
+    margin-top: 12px;
+  }
+
+  .advantages__panel--open .advantages__description {
+    font-size: 14px;
+  }
+
+  .advantages__tags {
+    grid-area: tags;
+  }
+
+  .advantages__tags--open {
+    margin-top: 20px;
+  }
+
+  .advantages__title.text-somic-30 {
+    font-size: 22px;
+  }
+
+  .advantages__control {
+    width: 40px;
+    height: 40px;
+  }
+
+  .advantages__control svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .advantages__item:last-child {
+    border-bottom: none;
   }
 }
 </style>

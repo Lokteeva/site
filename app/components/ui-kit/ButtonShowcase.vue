@@ -21,6 +21,15 @@
       <span>44×44<br />variant="icon"</span>
     </div>
 
+    <div class="buttons-demo__item buttons-demo__item--dark">
+      <UiKitButton variant="icon-dark">
+        <svg class="svg24" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+      <span>44×44<br />variant="icon-dark"</span>
+    </div>
+
     <!-- Только иконка с белым фоном -->
     <div class="buttons-demo__item">
       <UiKitButton to="/site-b" variant="icon-white">
@@ -139,7 +148,7 @@
       <span>40px<br />variant="dark" uppercase</span>
     </div>
 
-      <div class="buttons-demo__item">
+    <div class="buttons-demo__item">
       <UiKitButton variant="dark" uppercase size="lg">Подробнее</UiKitButton>
       <span>48px<br />variant="dark" uppercase size="lg"</span>
     </div>
@@ -153,12 +162,11 @@
     <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitTag variant="light">Я тэг</UiKitTag>
     </div>
-       <div class="buttons-demo__item buttons-demo__item--dark">
+    <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitTag variant="white">Я тэг</UiKitTag>
     </div>
   </div>
 </template>
-
 
 <style scoped>
 .buttons-demo {
