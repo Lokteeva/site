@@ -225,8 +225,8 @@ const rootClass = computed(() => ({
 /* Картинка справа (файл из паблика) */
 .title-block__image {
   flex-shrink: 0;
-  max-width: 320px;
-  max-height: 270px;
+  max-width: 160px;
+  max-height: 160px;
   object-fit: contain;
   pointer-events: none;
   user-select: none;
@@ -235,8 +235,8 @@ const rootClass = computed(() => ({
 /* Иконка из спрайта */
 .title-block__sprite {
   flex-shrink: 0;
-  width: 320px;
-  height: 240px;
+  width: 160px;
+  height: 160px;
   pointer-events: none;
   user-select: none;
   color: var(--color-bg-brand);
@@ -351,45 +351,18 @@ const rootClass = computed(() => ({
     gap: var(--space-md);
   }
 
-  /* кнопка — после контента, а не прижата к низу колонки */
-  .title-block__side {
-    order: 0;
-  }
-
-  .title-block__content {
-    order: 1;
-    max-width: 100%;
-  }
-
-  .title-block__side .title-block__button {
-    order: 2;
-    margin-top: var(--space-md);
-  }
-
-  .title-block__image,
-  .title-block__sprite,
-  .title-block__sprite-wrap {
-    position: absolute;
-    top: -10px;
-    right: 0;
-    max-width: 96px;
-    max-height: 96px;
-    width: 96px;
-    height: 96px;
-  }
-
-  /* inline-размеры из iconStyle перекрываем — слои ужмутся вместе с обёрткой */
-  .title-block__sprite--layer {
-    width: 96px;
-    height: 96px;
-  }
-
-  .title-block__top-text {
+  .title-block__top-text,
+  .title-block__description {
     font-size: 14px;
   }
 
   .title-block__heading {
     font-size: clamp(30px, 5vw, 60px);
+  }
+
+  .title-block__button,
+  .title-block__sprite {
+    display: none;
   }
 }
 </style>
