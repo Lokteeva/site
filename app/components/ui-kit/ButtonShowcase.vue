@@ -158,12 +158,20 @@
   <div class="mt-64 flex gap-16">
     <div class="buttons-demo__item">
       <UiKitTag variant="dark">Я тэг</UiKitTag>
+      variant="dark"
     </div>
     <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitTag variant="light">Я тэг</UiKitTag>
+      variant="light"
     </div>
     <div class="buttons-demo__item buttons-demo__item--dark">
       <UiKitTag variant="white">Я тэг</UiKitTag>
+      variant="white"
+    </div>
+
+    <div class="buttons-demo__item">
+      <UiKitTag variant="grey">Я тэг </UiKitTag>
+      variant="grey"
     </div>
   </div>
 </template>

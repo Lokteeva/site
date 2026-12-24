@@ -68,6 +68,7 @@
         </figure>
       </div>
     </div>
+      <UiKitButton variant="outline" uppercase class="cases__button">Все кейсы</UiKitButton>
   </section>
 </template>
 
@@ -228,13 +229,25 @@ const activeItem = computed(
   inset: 0;
 }
 
-@media (max-width: 900px) {
+.cases__button {
+  display: none;
+}
+
+@media (max-width: 1024px) {
   .cases__body {
     grid-template-columns: 1fr;
+    gap: var(--space-md);
   }
 
   .cases__media {
+    order: -1;
     min-height: 350px;
+  }
+
+  .cases__button {
+    display: flex;
+    width: calc(100% - 2 * var(--space-xl));
+    margin: 24px auto 0;
   }
 }
 </style>

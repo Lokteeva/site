@@ -206,6 +206,7 @@ const items: Priority[] = [
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--color-text-heading);
+  width: 70%;
 }
 
 .priorities__card-img {

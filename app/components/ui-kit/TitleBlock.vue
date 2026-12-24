@@ -139,8 +139,8 @@ const rootClass = computed(() => ({
 /* Три колонки: метка/кнопка — контент — иконка */
 .title-block {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) auto;
-  gap: var(--space-xl);
+  grid-template-columns: 0.4fr minmax(0, 1fr) auto;
+  gap: 24px;
   align-items: stretch;
 }
 

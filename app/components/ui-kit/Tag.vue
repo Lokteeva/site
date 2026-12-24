@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 interface Props {
-  variant?: "dark" | "light" | "white";
+  variant?: "dark" | "light" | "white" | "grey";
 }
 
 withDefaults(defineProps<Props>(), {
@@ -64,6 +64,21 @@ withDefaults(defineProps<Props>(), {
 }
 
 .tag--white:hover {
+  background: var(--color-gray-900);
+  color: var(--color-bg-white);
+}
+
+.tag--grey {
+  border: 1px solid var(--color-bg-white);
+  color: var(--color-gray-900);
+  background: #f5f5f5;
+  text-transform: none;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 16.8px;
+}
+
+.tag--grey:hover {
   background: var(--color-gray-900);
   color: var(--color-bg-white);
 }

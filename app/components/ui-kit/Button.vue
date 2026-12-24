@@ -308,7 +308,11 @@ const buttonClass = computed(() =>
 /* === Принудительный апперкейс === */
 .btn.btn--uppercase {
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing:0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
+  padding: 11px 40px;
 }
 
 /* === Принудительное отключение === */
