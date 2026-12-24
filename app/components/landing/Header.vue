@@ -20,7 +20,7 @@
 
       <div class="flex gap-8">
         <UiKitButton variant="dark" size="lg" uppercase to="/hr/vacancies">
-          Оставить отзыв
+          Отправить резюме
           <svg class="svg16" aria-hidden="true">
             <use href="#icon-arrow-up" />
           </svg>
