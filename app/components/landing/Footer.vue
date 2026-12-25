@@ -91,12 +91,6 @@
         </div>
 
         <div class="footer__banner">
-          <img
-            src="/image/main/10.png"
-            alt=""
-            class="footer__banner-img"
-            loading="lazy"
-          />
           <p class="footer__banner-text">
             Помогаем вам соответствовать технологическим требованиям завтрашнего
             дня
@@ -107,6 +101,13 @@
               <use href="#icon-arrow-up" />
             </svg>
           </UiKitButton>
+          <!-- Картинка теперь здесь: после кнопки, но внутри баннера -->
+          <img
+            src="/image/main/10.png"
+            alt=""
+            class="footer__banner-img"
+            loading="lazy"
+          />
         </div>
 
         <div class="footer__bottom">
@@ -301,7 +302,7 @@ const certs = ["iso1", "iso2", "iso3"];
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 48px;
+  margin-bottom: 60px;
 }
 
 .footer__grid {
@@ -426,7 +427,7 @@ const certs = ["iso1", "iso2", "iso3"];
   margin: 0;
   max-width: 420px;
   font-family: var(--font-somic);
-  font-size: clamp(20px, 1.6vw, 26px);
+  font-size: clamp(24px, 1.6vw, 26px);
   line-height: 1.3;
   font-weight: 700;
   color: var(--color-bg-white);
@@ -505,21 +506,10 @@ const certs = ["iso1", "iso2", "iso3"];
 }
 
 @media (max-width: 1024px) {
-  .footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "about   services"
-      "products press"
-      "contacts career"
-      "legal   legal"
-      "banner  banner"
-      "social  certs";
-    column-gap: 24px;
-    row-gap: 40px;
+  .footer__container {
+    padding: 32px var(--space-xl) 40px;
   }
-}
 
-@media (max-width: 600px) {
   .footer__grid {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -529,10 +519,9 @@ const certs = ["iso1", "iso2", "iso3"];
       "press"
       "contacts"
       "career"
-      "banner"
       "legal"
-      "social"
-      "certs";
+      "banner"
+      "bottom";
     row-gap: 32px;
   }
 
@@ -541,12 +530,32 @@ const certs = ["iso1", "iso2", "iso3"];
   }
 
   .footer__banner {
+    gap: 95px;
+  }
+
+  .footer__bottom {
     flex-direction: column;
     align-items: flex-start;
+    gap: 24px;
   }
 
   .footer__certs {
-    justify-content: flex-start;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__banner-img {
+    right: -15%;
+    bottom: -5%;
+    width: auto;
+    height: 70%;
+  }
+
+  .footer__logo {
+    width: 200%;
+    margin: 0 0 60px -96%;
   }
 }
 
