@@ -323,4 +323,16 @@ const buttonClass = computed(() =>
   text-transform: none;
   letter-spacing: normal;
 }
+
+@media (max-width: 1140px) {
+  .btn.btn--uppercase {
+    padding: 7px 32px;
+  }
+}
+
+@media (max-width: 1057px) {
+  .btn.btn--uppercase {
+    padding: 5px 16px;
+  }
+}
 </style>

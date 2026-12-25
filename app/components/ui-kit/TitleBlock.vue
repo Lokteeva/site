@@ -361,6 +361,7 @@ const rootClass = computed(() => ({
   }
 
   .title-block__button,
+  .title-block__sprite-wrap,
   .title-block__sprite {
     display: none;
   }

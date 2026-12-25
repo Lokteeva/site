@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1024px) {
   .landing-section {
-    margin-top: 24px;
+    margin-top: 44px;
   }
 
   .stats__grid {

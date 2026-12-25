@@ -119,6 +119,12 @@
           </nav>
 
           <div class="menu__footer">
+            <UiKitButton variant="dark" size="lg" uppercase to="/hr/vacancies">
+              Отправить заявку
+              <svg class="svg24" aria-hidden="true">
+                <use href="#icon-arrow-up" />
+              </svg>
+            </UiKitButton>
             <a href="tel:+74951616111" class="menu__phone"
               >+7 (495) 161-61-11</a
             >
@@ -347,7 +353,13 @@ onBeforeUnmount(() => {
   .header__container {
     padding-left: 0;
   }
+
+  .header__button,
+  .header__ru {
+    display: none;
+  }
 }
+
 @media (max-width: 795px) {
   .header__tagline {
     display: none;

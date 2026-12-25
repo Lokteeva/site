@@ -13,6 +13,15 @@
         button-uppercase
       />
 
+      <div class="career__button mt-24">
+            <UiKitButton variant="outline" uppercase class="career__nav-all">
+              Карьера Centicore
+              <svg class="svg24" aria-hidden="true">
+                <use href="#icon-arrow-up" />
+              </svg>
+            </UiKitButton>
+      </div>
+
       <div
         ref="videoBoxEl"
         class="video mt-64"
@@ -286,7 +295,10 @@ const totalPages = computed(() =>
   Math.max(1, Math.ceil(jobs.length / perPage.value)),
 );
 const visibleJobs = computed(() =>
-  jobs.slice(page.value * perPage.value, page.value * perPage.value + perPage.value),
+  jobs.slice(
+    page.value * perPage.value,
+    page.value * perPage.value + perPage.value,
+  ),
 );
 
 // Общее число открытых вакансий — заглушка под макет, потом придёт с бэка
@@ -316,7 +328,6 @@ function prevPage() {
 function nextPage() {
   if (page.value < totalPages.value - 1) page.value++;
 }
-
 </script>
 
 <style scoped>
@@ -326,6 +337,10 @@ function nextPage() {
   align-items: stretch;
   margin-top: 100px;
   gap: 40px;
+}
+
+.career__button {
+  display: none;
 }
 
 .career__aside {
@@ -457,7 +472,11 @@ function nextPage() {
 @media (max-width: 1024px) {
   .career-wrapper {
     gap: 0;
-    margin-top: 44px;
+    margin-top: 36px !important;
+  }
+
+  .career__button {
+    display: block;
   }
 
   .career__aside {
@@ -476,10 +495,10 @@ function nextPage() {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
     row-gap: 10px;
-    margin-top: 10px;
+    margin-top: 24px;
   }
 
-    /* Карусель на мобиле: без анимации появления снизу при листании */
+  /* Карусель на мобиле: без анимации появления снизу при листании */
   .career__card.fade-in {
     animation: none;
     opacity: 1;
@@ -612,5 +631,38 @@ function nextPage() {
   border-left: none;
   border-top: none;
   border-bottom-right-radius: 10px;
+}
+
+@media (max-width: 1357px) and (min-width: 1025px) {
+  .career-wrapper {
+    gap: 0;
+    margin-top: 64px;
+  }
+
+  .career__aside {
+    grid-column: 1 / -1;
+    height: auto;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .career__nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .career__main {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    margin-top: 24px;
+  }
+
+  .career__card.fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 </style>

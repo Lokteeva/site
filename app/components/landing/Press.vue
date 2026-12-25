@@ -315,16 +315,14 @@ function nextPage() {
   margin: 0;
 }
 
-@media (min-width: 1025px) {
-  .press__card-title {
-    font-size: clamp(22px, 1.4vw, 28px);
-  }
-}
-
 @media (max-width: 1024px) {
+  .landing-section {
+    padding-top: 32px;
+  }
+
   .press-wrapper {
     gap: 0;
-    margin-top: 44px;
+    margin-top: 24px;
   }
 
   .press__aside {
@@ -343,7 +341,6 @@ function nextPage() {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
     row-gap: 24px;
-    margin-top: 16px;
   }
 
   .press__card.fade-in {
@@ -353,13 +350,47 @@ function nextPage() {
     transition: none;
   }
 
-  /* На мобильном карточки не растягиваем, чтобы не было огромных пустот */
   .press__main {
     align-items: start;
   }
 
   .press__card-body {
     margin-top: 0;
+  }
+}
+
+@media (max-width: 1357px) and (min-width: 1025px) {
+  .press-wrapper {
+    gap: 24px;
+  }
+
+  .press__aside {
+    grid-column: 1 / -1;
+    height: auto;
+    justify-content: flex-start;
+  }
+
+  .press__nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .press__main {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .career__card.fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 1025px) {
+  .press__card-title {
+    font-size: clamp(22px, 1.4vw, 28px);
   }
 }
 </style>

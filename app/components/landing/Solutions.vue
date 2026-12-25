@@ -248,6 +248,10 @@ const solutions = [
 }
 
 @media (max-width: 1024px) {
+  .solutions {
+    margin-top: 88px;
+  }
+
   .solutions-wrapper {
     gap: 0;
     margin-top: 44px;

@@ -59,7 +59,7 @@
 /* ---------- Mobile (max-width: 393px) ---------- */
 @media (max-width: 1024px) {
   :root {
-    --space-x: 56px;
+    --space-x:88px;
     --space-xx: 44px;
     --space-xxl: 24px;
     --space-xl: 20px;
