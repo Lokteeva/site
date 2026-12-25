@@ -39,14 +39,19 @@ const props = withDefaults(
 
 const NuxtLink = resolveComponent("NuxtLink");
 
-// Размер по умолчанию зависит от варианта, но всегда можно задать явно
-const resolvedSize = computed(
-  () =>
-    props.size ??
-    (props.variant === "dark" || props.variant === "dark-outline"
-      ? "md"
-      : "lg"),
-);
+// Размер по умолчанию зависит от варианта, но всегда можно задать явно:
+// иконки — md (40px), тёмные обычные — md, остальные — lg
+const resolvedSize = computed(() => {
+  if (props.size) return props.size;
+
+  if (props.variant.startsWith("icon") || props.variant === "dark-icon") {
+    return "md";
+  }
+
+  return props.variant === "dark" || props.variant === "dark-outline"
+    ? "md"
+    : "lg";
+});
 
 const buttonClass = computed(() =>
   [
@@ -100,7 +105,6 @@ const buttonClass = computed(() =>
 }
 
 /* === Размеры === */
-/* lg — по умолчанию: 60px, 12px, uppercase */
 
 .btn--size-md {
   --btn-height: 40px;
@@ -158,7 +162,6 @@ const buttonClass = computed(() =>
   filter: brightness(1.5);
 }
 
-/* === Dark с обводкой (инверсия dark: прозрачный фон, тёмный текст) === */
 /* === Dark с обводкой (для тёмных фонов: прозрачный фон, белая обводка) === */
 .btn--dark-outline {
   background: transparent;
@@ -171,12 +174,12 @@ const buttonClass = computed(() =>
   border-color: var(--color-bg-white);
 }
 
-/* === Icon Sm (круглая 40×40) === */
+/* === Круглая тёмная иконка === */
 .btn--dark-icon {
   background: var(--color-text-heading);
   color: var(--color-bg-white);
-  width: 40px;
-  height: 40px;
+  width: var(--btn-height, 40px);
+  height: var(--btn-height, 40px);
   padding: 11px;
   border-radius: 50%;
 }
@@ -195,8 +198,8 @@ const buttonClass = computed(() =>
 .btn--icon-outline,
 .btn--icon-white,
 .btn--icon-dark {
-  width: 44px;
-  height: 44px;
+  width: var(--btn-height, 40px);
+  height: var(--btn-height, 40px);
   padding: 0;
   border-radius: 50%;
   color: var(--color-text-heading);
@@ -308,7 +311,7 @@ const buttonClass = computed(() =>
 /* === Принудительный апперкейс === */
 .btn.btn--uppercase {
   text-transform: uppercase;
-  letter-spacing:0;
+  letter-spacing: 0;
   font-weight: 600;
   font-size: 14px;
   line-height: 100%;

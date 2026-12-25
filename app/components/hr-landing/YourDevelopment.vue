@@ -1,9 +1,8 @@
 <template>
   <section id="development" class="development">
-    <div
-      v-reveal
-      class="development__content fade-in"
-    >
+    <UiKitLavaBlob class="development__bg" />
+
+    <div v-reveal class="development__content fade-in">
       <!-- Декор: сердечко -->
       <img
         src="/image/hr/11.png"
@@ -54,6 +53,11 @@
   display: flex;
   justify-content: center;
   overflow: hidden;
+}
+
+.development__bg {
+  position: absolute;
+  inset: 0;
 }
 
 /* ---------- Декор ---------- */

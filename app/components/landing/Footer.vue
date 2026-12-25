@@ -1,147 +1,144 @@
 <template>
-  <footer v-reveal class="landing-footer fade-in">
-    <div class="landing-section__inner">
-      <div class="landing-grid footer__inner">
-        <!-- Вордмарк: TICORE ↗ CENTICORE на все 4 колонки -->
-        <div class="footer__wordmark" aria-hidden="true">
-          <span class="footer__wordmark-part footer__wordmark-part--ghost">TICORE</span>
-          <svg class="footer__wordmark-arrow" viewBox="0 0 48 48" aria-hidden="true">
-            <path
-              d="M10 38L38 10M18 10h20v20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span class="footer__wordmark-part">CENTICORE</span>
-        </div>
+  <footer id="footer" class="footer mt-120">
+    <div class="footer__container">
+      <img
+        src="/image/footer/logo-footer.png"
+        alt="Centicore Group"
+        class="footer__logo"
+        loading="lazy"
+      />
 
-        <!-- Четыре колонки навигации: по колонке сетки -->
+      <div class="footer__grid">
         <nav
-          v-for="column in columns"
-          :key="column.title"
+          v-for="col in navColumns"
+          :key="col.title"
           class="footer__nav"
-          :aria-label="column.title"
+          :class="`footer__nav--${col.area}`"
         >
-          <h3 class="footer__nav-title">{{ column.title }}</h3>
-          <ul class="footer__nav-list">
-            <li v-for="link in column.links" :key="link.to">
-              <NuxtLink :to="link.to" class="footer__nav-link">
+          <p class="footer__heading text-somic-20 fw600">{{ col.title }}</p>
+          <ul class="footer__list">
+            <li v-for="link in col.links" :key="link.label">
+              <NuxtLink :to="link.to" class="footer__link text-somic-14">
                 {{ link.label }}
+                <svg v-if="link.external" class="svg24" aria-hidden="true">
+                  <use href="#icon-arrow-up" />
+                </svg>
               </NuxtLink>
             </li>
           </ul>
         </nav>
 
-        <!-- Юридические лица: колонки 1–2 -->
-        <section class="footer__legal">
-          <h3 class="footer__nav-title">Юридические лица</h3>
-          <div class="footer__legal-grid">
-            <address v-for="entity in entities" :key="entity.inn" class="footer__entity">
-              <span class="footer__entity-row">{{ entity.name }}</span>
-              <span class="footer__entity-row">ИНН: {{ entity.inn }}</span>
-              <span class="footer__entity-row">КПП: {{ entity.kpp }}</span>
-              <span class="footer__entity-row">ОКВЭД: {{ entity.okved }}</span>
-              <span class="footer__entity-row">Код ИТ деятельности {{ entity.itCode }}</span>
-              <span class="footer__entity-row">Код ИТ деятельности {{ entity.itCode2 }}</span>
-              <span class="footer__entity-row">{{ entity.address }}</span>
-            </address>
+        <div class="footer__legal">
+          <p class="footer__heading text-somic-20 fw600">Юридические лица</p>
+          <div class="footer__legal-cols text-somic-14">
+            <div
+              v-for="entity in legalEntities"
+              :key="entity.name"
+              class="footer__legal-col"
+            >
+              <p class="footer__legal-name">{{ entity.name }}</p>
+              <p
+                v-for="line in entity.lines"
+                :key="line"
+                class="footer__legal-line"
+              >
+                {{ line }}
+              </p>
+            </div>
           </div>
-        </section>
+        </div>
 
-        <!-- Контакты: колонка 3 -->
-        <section class="footer__contacts">
-          <h3 class="footer__nav-title">Контакты</h3>
-          <a :href="`tel:${phoneRaw}`" class="footer__nav-link footer__contacts-phone">
-            {{ phone }}
-          </a>
-          <a :href="`mailto:${email}`" class="footer__nav-link">{{ email }}</a>
-        </section>
+        <div class="footer__contacts">
+          <p class="footer__heading text-somic-20 fw600">Контакты</p>
+          <a
+            href="tel:+74951616111"
+            class="footer__link footer__link--plain text-somic-14"
+            >+7 (495) 161-61-11</a
+          >
+          <a
+            href="mailto:hq@centicore.ru"
+            class="footer__link footer__link--plain text-somic-14"
+            >hq@centicore.ru</a
+          >
+        </div>
 
-        <!-- Карьера + CTA-баннер: колонка 4 -->
-        <section class="footer__career">
-          <h3 class="footer__nav-title">
-            <a href="/career" class="footer__career-link">
-              Карьера
-              <svg class="footer__inline-arrow" viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M4 12L12 4M6 4h6v6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </a>
-          </h3>
-          <ul class="footer__nav-list">
+        <div class="footer__career">
+          <p class="footer__heading text-somic-20 fw600">
+            Карьера
+            <svg class="svg24" aria-hidden="true">
+              <use href="#icon-arrow-up" />
+            </svg>
+          </p>
+
+          <ul class="footer__list">
             <li>
-              <a href="/vacancies" class="footer__nav-link">Вакансии</a>
+              <NuxtLink to="/hr/vacancies" class="footer__link text-somic-14">
+                Вакансии
+                <svg class="svg16" aria-hidden="true">
+                  <use href="#icon-arrow-up" />
+                </svg>
+              </NuxtLink>
             </li>
             <li>
-              <a href="/referral" class="footer__nav-link">
+              <NuxtLink to="/hr/referral" class="footer__link text-somic-14">
                 Реферальная программа
-                <svg class="footer__inline-arrow" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M4 12L12 4M6 4h6v6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
+                <svg class="svg16" aria-hidden="true">
+                  <use href="#icon-arrow-up" />
+                </svg>
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__banner">
+          <img
+            src="/image/main/10.png"
+            alt=""
+            class="footer__banner-img"
+            loading="lazy"
+          />
+          <p class="footer__banner-text">
+            Помогаем вам соответствовать технологическим требованиям завтрашнего
+            дня
+          </p>
+          <UiKitButton variant="hero" size="lg" uppercase to="/contacts">
+            Оставить заявку
+            <svg class="svg24" aria-hidden="true">
+              <use href="#icon-arrow-up" />
+            </svg>
+          </UiKitButton>
+        </div>
+
+        <div class="footer__bottom">
+          <ul class="footer__socials">
+            <li v-for="social in socials" :key="social.icon">
+              <a
+                :href="social.href"
+                target="_blank"
+                rel="noopener"
+                :aria-label="social.label"
+                class="footer__social"
+              >
+                <svg :class="social.iconClass" aria-hidden="true">
+                  <use :href="`#${social.icon}`" />
                 </svg>
               </a>
             </li>
           </ul>
-        </section>
 
-        <!-- CTA-баннер: колонки 3–4 -->
-        <div class="footer__cta">
-          <p class="footer__cta-text">
-            Помогаем вам соответствовать технологическим требованиям завтрашнего дня
-          </p>
-          <a href="/request" class="footer__cta-btn">
-            Оставить заявку
-            <svg class="footer__cta-btn-arrow" viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M4 12L12 4M6 4h6v6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+          <div class="footer__certs">
+            <svg class="footer__social-icon--sk" aria-hidden="true">
+              <use href="#icon-sk" />
             </svg>
-          </a>
-          <!-- Декоративный знак </> — в макете тут 3D-арт, замени при появлении -->
-          <svg class="footer__cta-glyph" viewBox="0 0 80 64" aria-hidden="true">
-            <path
-              d="M22 12L8 32l14 20M58 12l14 20-14 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
 
-        <!-- Нижняя строка: соцсети слева, бейджи справа -->
-        <div class="footer__bottom">
-          <ul class="footer__social" aria-label="Социальные сети">
-            <li v-for="social in socials" :key="social.label">
-              <a :href="social.to" class="footer__social-link" :aria-label="social.label">
-                {{ social.short }}
-              </a>
-            </li>
-          </ul>
-          <div class="footer__badges">
-            <span class="footer__badge footer__badge--sk">Sk<br />Участник</span>
-            <span v-for="n in 3" :key="n" class="footer__badge">ISO</span>
+            <svg
+              v-for="cert in certs"
+              :key="cert"
+              class="footer__cert"
+              aria-hidden="true"
+            >
+              <use :href="`#icon-${cert}`" />
+            </svg>
           </div>
         </div>
       </div>
@@ -150,363 +147,413 @@
 </template>
 
 <script setup lang="ts">
-const columns = [
-  {
-    title: 'О нас',
-    links: [
-      { to: '/about', label: 'Наша история' },
-      { to: '/clients', label: 'Клиенты' },
-      { to: '/partners', label: 'Партнёры' },
-      { to: '/docs', label: 'Документы' },
-      { to: '/accreditation', label: 'ИТ-аккредитация' }
-    ]
-  },
-  {
-    title: 'Услуги',
-    links: [
-      { to: '/services/mobile', label: 'Разработка mob приложений' },
-      { to: '/services/erp', label: 'Внедрение 1С' },
-      { to: '/services/engineering', label: 'Платформенный инжиниринг' },
-      { to: '/services/consulting', label: 'Консалтинг и бизнес-аналитика' },
-      { to: '/services/web', label: 'WEB приложения' },
-      { to: '/services/support', label: 'Поддержка Обслуживания' },
-      { to: '/services/licensing', label: 'Поставка лицензий' },
-      { to: '/services/dev-centers', label: 'Выделенные центры разработки' },
-      { to: '/services/design', label: 'Проектная разработка' }
-    ]
-  },
-  {
-    title: 'Продукты',
-    links: [
-      { to: '/products/messages', label: 'Шторм Сообщения' },
-      { to: '/products/packets', label: 'Шторм Пакеты' },
-      { to: '/products/ops', label: 'Штормбай' }
-    ]
-  },
-  {
-    title: 'Пресс-центр',
-    links: [
-      { to: '/blog', label: 'Блог' },
-      { to: '/news', label: 'Новости' },
-      { to: '/merch', label: 'Медиакит' }
-    ]
-  }
-]
+interface FooterLink {
+  label: string;
+  to: string;
+  external?: boolean;
+}
 
-const entities = [
+interface NavColumn {
+  title: string;
+  area: string;
+  links: FooterLink[];
+}
+
+const navColumns: NavColumn[] = [
   {
-    name: 'Общество с ограниченной ответственностью «ОБЪЕДИНЕННАЯ СЕТЕВАЯ КОМПАНИЯ» — ЮгК',
-    inn: '7709304672',
-    kpp: '771401001',
-    okved: '62.01',
-    itCode: '1.01',
-    itCode2: '2.01',
-    address: '127015, г. МОСКВА, ВН.ТЕР.Г. МУНИЦИПАЛЬНЫЙ ОКРУГ БЕГОВОЙ, ПРОЕЗД БУМАЖНЫЙ, Д. 19, ПОМЕЩ. 7/3В'
+    title: "О нас",
+    area: "about",
+    links: [
+      { label: "Наша история", to: "/about/history" },
+      { label: "Клиенты", to: "/about/clients" },
+      { label: "Партнёры", to: "/about/partners" },
+      { label: "Документы", to: "/about/docs" },
+      { label: "ИТ-аккредитация", to: "/about/accreditation" },
+    ],
   },
   {
-    name: 'Общество с ограниченной ответственностью «СЕНТИКОР СОЛЮШНС»',
-    inn: '9709032707',
-    kpp: '771401001',
-    okved: '62.01',
-    itCode: '1.01',
-    itCode2: '2.01',
-    address: '127015, г. МОСКВА, ВН.ТЕР.Г. МУНИЦИПАЛЬНЫЙ ОКРУГ БЕГОВОЙ, ПРОЕЗД БУМАЖНЫЙ, Д. 19, ПОМЕЩ. 7/5В'
-  }
-]
+    title: "Услуги",
+    area: "services",
+    links: [
+      { label: "Разработка моб приложений", to: "/services/mobile" },
+      { label: "Внедрение 1С", to: "/services/1c" },
+      { label: "Платформенный инжиниринг", to: "/services/platform" },
+      { label: "Консалтинг и бизнес-аналитика", to: "/services/consulting" },
+      { label: "WEB приложения", to: "/services/web" },
+      { label: "Продажа оборудования", to: "/services/hardware" },
+      { label: "Поставка лицензий", to: "/services/licenses" },
+      { label: "Выделенные центры разработки", to: "/services/odc" },
+      { label: "Проектная разработка", to: "/services/projects" },
+    ],
+  },
+  {
+    title: "Продукты",
+    area: "products",
+    links: [
+      { label: "Шторм Сообщения", to: "/products/messages" },
+      { label: "Шторм Платежи", to: "/products/payments" },
+      { label: "Штормчейн", to: "/products/crm" },
+    ],
+  },
+  {
+    title: "Пресс-центр",
+    area: "press",
+    links: [
+      { label: "Блог", to: "/press/blog" },
+      { label: "Новости", to: "/press" },
+      { label: "Медиа-кит", to: "/press/mediakit" },
+    ],
+  },
+];
 
-const phone = '+7 (495) 161-61-11'
-const phoneRaw = '+74951616111'
-const email = 'hq@centicore.ru'
+const legalEntities = [
+  {
+    name: "ООО «ОСК — ЮГ»",
+    lines: [
+      "ИНН: 7703046772",
+      "КПП: 771401001",
+      "ОКВЭД: 62.01",
+      "Код ИТ деятельности 1.01",
+      "Код ИТ деятельности 2.01",
+      "",
+      "127015, г. Москва, вн.тер.г. муниципальный округ Беговой, проезд Бумажный, д. 19, помещ. 7/3В".toUpperCase(),
+    ],
+  },
+  {
+    name: "ООО «СЕНТИКОР СОЛЮШНС»",
+    lines: [
+      "ИНН: 9709032707",
+      "КПП: 771401001",
+      "ОКВЭД: 62.01",
+      "Код ИТ деятельности 1.01",
+      "Код ИТ деятельности 2.01",
+      "",
+      "127015, г. Москва, вн.тер.г. муниципальный округ Беговой, проезд Бумажный, д. 19, помещ. 7/5В".toUpperCase(),
+    ],
+  },
+];
 
-const socials = [
-  { to: 'https://t.me/centicore', label: 'Telegram', short: 'TG' },
-  { to: 'https://vk.com/centicore', label: 'VK', short: 'VK' },
-  { to: 'https://youtube.com/@centicore', label: 'YouTube', short: 'YT' },
-  { to: 'https://hh.ru/employer/centicore', label: 'HeadHunter', short: 'hh' },
-  { to: 'https://habr.com/ru/company/centicore', label: 'Habr', short: 'habr' },
-  { to: 'https://rt.ru', label: 'РТК', short: 'РТК' }
-]
+interface Social {
+  icon: string;
+  href: string;
+  label: string;
+  iconClass: string;
+}
+
+const socials: Social[] = [
+  {
+    icon: "icon-tg",
+    href: "https://t.me/centicore",
+    label: "Telegram",
+    iconClass: "footer__social-icon--tg",
+  },
+  {
+    icon: "icon-vk",
+    href: "https://vk.com/centicore",
+    label: "ВКонтакте",
+    iconClass: "footer__social-icon--vk",
+  },
+  {
+    icon: "icon-vk-video",
+    href: "https://vk-video.com/@centicore",
+    label: "vk-video",
+    iconClass: "footer__social-icon--vk-video",
+  },
+  {
+    icon: "icon-hh",
+    href: "https://hh.ru/employer/centicore",
+    label: "HeadHunter",
+    iconClass: "footer__social-icon--hh",
+  },
+  {
+    icon: "icon-habr",
+    href: "https://habr.com/ru/companies/centicore/",
+    label: "Хабр",
+    iconClass: "footer__social-icon--habr",
+  },
+  {
+    icon: "icon-vc",
+    href: "https://vc.ru/u/centicore",
+    label: "VC.ru",
+    iconClass: "footer__social-icon--vc",
+  },
+];
+
+const certs = ["iso1", "iso2", "iso3"];
 </script>
 
 <style scoped>
-.landing-footer {
-  background:
-    radial-gradient(120% 90% at 80% 0%, rgba(31, 60, 180, 0.35), transparent 60%),
-    #05070d;
-  color: var(--color-bg-white);
-}
+.footer {
+  background: black;
 
-/* ---------- Вордмарк ---------- */
-.footer__wordmark {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: baseline;
-  gap: clamp(16px, 3vw, 48px);
+  color: var(--color-bg-white);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   overflow: hidden;
-  white-space: nowrap;
-  line-height: 1;
-  margin-bottom: var(--space-xl);
 }
 
-.footer__wordmark-part {
-  font-family: var(--font-onest, sans-serif);
-  font-size: clamp(48px, 8.5vw, 120px);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.footer__container {
+  max-width: calc(1440px - 2 * var(--space-xl));
+  margin: 0 auto;
+  padding: 90px var(--space-xl) 100px;
 }
 
-/* Слева слово уходит в тень — как «TICORE» на макете */
-.footer__wordmark-part--ghost {
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25), #000 70%);
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25), #000 70%);
-}
-
-.footer__wordmark-arrow {
-  width: clamp(28px, 4vw, 56px);
+.footer__logo {
+  display: block;
+  width: 100%;
   height: auto;
-  flex-shrink: 0;
+  margin-bottom: 48px;
 }
 
-/* ---------- Навигация ---------- */
-.footer__inner {
-  row-gap: var(--space-xl);
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "about   services products press"
+    "legal   legal    contacts career"
+    "legal   legal    banner   banner"
+    "bottom  bottom   bottom   bottom";
+  column-gap: 40px;
+  row-gap: 56px;
+  align-items: start;
 }
 
-.footer__nav,
-.footer__legal,
-.footer__contacts,
+.footer__nav--about {
+  grid-area: about;
+}
+.footer__nav--services {
+  grid-area: services;
+}
+.footer__nav--products {
+  grid-area: products;
+}
+.footer__nav--press {
+  grid-area: press;
+}
+
+.footer__legal {
+  grid-area: legal;
+}
+.footer__contacts {
+  grid-area: contacts;
+}
 .footer__career {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
+  grid-area: career;
+}
+.footer__banner {
+  grid-area: banner;
+}
+.footer__social {
+  grid-area: social;
+}
+.footer__certs {
+  grid-area: certs;
 }
 
-.footer__nav-title {
-  margin: 0;
-  font-family: var(--font-onest, sans-serif);
-  font-size: 17px;
-  font-weight: 600;
+.footer__heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
   color: var(--color-bg-white);
 }
 
-.footer__nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+.footer__list {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.footer__nav-link {
-  color: var(--color-bg-white);
-  text-decoration: none;
-  font-size: 14px;
-  line-height: 1.45;
-  opacity: 0.8;
-  transition: opacity 0.15s;
-}
-
-.footer__nav-link:hover {
-  opacity: 1;
-}
-
-.footer__inline-arrow {
-  width: 12px;
-  height: 12px;
-  margin-left: 4px;
-  vertical-align: -1px;
-}
-
-/* ---------- Юрлица ---------- */
-.footer__legal {
-  grid-column: 1 / 3;
-}
-
-.footer__legal-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
-  width: 100%;
-}
-
-.footer__entity {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-width: 34ch;
-  font-style: normal;
+  gap: 10px;
 }
 
-.footer__entity-row {
-  font-size: 12px;
-  line-height: 1.4;
-  opacity: 0.65;
-}
-
-/* ---------- Контакты и карьера ---------- */
-.footer__contacts-phone {
-  font-size: 15px;
-  opacity: 1;
-}
-
-.footer__career-link {
-  color: inherit;
-  text-decoration: none;
-  font: inherit;
-}
-
-.footer__career-link:hover {
-  text-decoration: underline;
-}
-
-/* ---------- CTA-баннер ---------- */
-.footer__cta {
-  grid-column: 3 / -1;
-  position: relative;
-  padding: var(--space-lg);
-  border-radius: 16px;
-  background: linear-gradient(140deg, #2a46d4 0%, #101a4a 55%, #0a0f2e 100%);
-  overflow: hidden;
-}
-
-.footer__cta-text {
-  margin: 0;
-  max-width: 26ch;
-  font-family: var(--font-onest, sans-serif);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.footer__cta-btn {
-  margin-top: var(--space-lg);
+.footer__link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  padding: 12px 28px;
-  border-radius: 999px;
-  background: var(--color-bg-white);
-  color: #05070d;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 4px;
+  color: var(--color-grey-light);
   text-decoration: none;
-  transition: transform 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.footer__cta-btn:hover {
-  transform: translateY(-2px);
+.footer__link:hover {
+  color: var(--color-bg-white);
 }
 
-.footer__cta-btn-arrow {
-  width: 14px;
-  height: 14px;
+.footer__link--plain {
+  display: block;
+  margin-bottom: 8px;
 }
 
-.footer__cta-glyph {
+.footer__legal-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footer__legal-name {
+  margin: 0 0 12px;
+  color: var(--color-grey-light);
+}
+
+.footer__legal-line {
+  margin: 0 0 6px;
+  color: var(--color-grey-light);
+}
+
+.footer__banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 52px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: blue;
+}
+
+.footer__banner-img {
   position: absolute;
-  right: var(--space-lg);
-  bottom: var(--space-md);
-  width: 110px;
-  color: rgba(255, 255, 255, 0.85);
+  right: 0;
+  bottom: -15%;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
 }
 
-/* ---------- Нижняя строка ---------- */
+.footer__banner-text {
+  margin: 0;
+  max-width: 420px;
+  font-family: var(--font-somic);
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-bg-white);
+}
+
 .footer__bottom {
-  grid-column: 1 / -1;
+  grid-area: bottom;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  flex-wrap: wrap;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  height: 40px;
 }
 
 .footer__social {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer__social-link {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  min-width: 32px;
-  height: 32px;
-  color: inherit;
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 700;
-  opacity: 0.8;
-  transition: opacity 0.15s;
+  color: var(--color-bg-white);
+  transition: opacity 0.2s ease;
 }
 
-.footer__social-link:hover {
-  opacity: 1;
+.footer__social:hover {
+  opacity: 0.7;
 }
 
-.footer__badges {
+.footer__certs {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 20px;
 }
 
-.footer__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  font-size: 9px;
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-  opacity: 0.8;
+.footer__cert {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
 }
 
-/* ---------- Мобильная версия ---------- */
-@media (max-width: 768px) {
-  .footer__wordmark {
-    flex-wrap: wrap;
-    white-space: normal;
-    margin-bottom: var(--space-lg);
+.footer__social-icon--tg,
+.footer__social-icon--vk {
+  width: 32px;
+  height: 32px;
+}
+
+.footer__social-icon--vk-video {
+  width: 32px;
+  height: auto;
+}
+
+.footer__social-icon--hh {
+  width: 27px;
+  height: auto;
+}
+
+.footer__social-icon--habr {
+  width: 27px;
+  height: auto;
+}
+
+.footer__social-icon--vc {
+  width: 17px;
+  height: auto;
+}
+
+.footer__social-icon--sk {
+  width: 60px;
+  height: 46px;
+}
+
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "about   services"
+      "products press"
+      "contacts career"
+      "legal   legal"
+      "banner  banner"
+      "social  certs";
+    column-gap: 24px;
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "about"
+      "services"
+      "products"
+      "press"
+      "contacts"
+      "career"
+      "banner"
+      "legal"
+      "social"
+      "certs";
+    row-gap: 32px;
   }
 
-  .footer__nav,
-  .footer__contacts,
-  .footer__career {
-    grid-column: 1 / -1;
-  }
-
-  .footer__legal {
-    grid-column: 1 / -1;
-  }
-
-  .footer__legal-grid {
+  .footer__legal-cols {
     grid-template-columns: 1fr;
   }
 
-  .footer__cta {
-    grid-column: 1 / -1;
-  }
-
-  .footer__cta-glyph {
-    width: 72px;
-  }
-
-  .footer__bottom {
+  .footer__banner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer__certs {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1441px) {
+  .footer {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
   }
 }
 </style>

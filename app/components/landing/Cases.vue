@@ -68,7 +68,9 @@
         </figure>
       </div>
     </div>
-      <UiKitButton variant="outline" uppercase class="cases__button">Все кейсы</UiKitButton>
+    <div class="cases__button">
+      <UiKitButton variant="outline" uppercase class="w100">Все кейсы</UiKitButton>
+    </div>
   </section>
 </template>
 
@@ -245,9 +247,11 @@ const activeItem = computed(
   }
 
   .cases__button {
-    display: flex;
+    display: block;
     width: calc(100% - 2 * var(--space-xl));
     margin: 24px auto 0;
   }
+
+  
 }
 </style>

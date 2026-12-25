@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const images = Array.from({ length: 16 }, (_, i) => ({
-  src: `/image/hr-main/${i + 1}.jpg`,
-  alt: `Работа ${i + 1}`,
+  src: `/image/img/${i + 5}.jpg`,
+  alt: `Фото ${i + 5}`,
 }));
 
 const bgEl = ref<HTMLElement | null>(null);

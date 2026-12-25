@@ -1,330 +1,365 @@
 <template>
-  <section id="press" class="landing-section">
-    <div v-reveal class="landing-section__inner fade-in press">
-      <header class="press__header">
-        <div class="press__header-aside">
-          <span class="section-label section-label--light">
-            <svg class="section-label__icon" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="8" cy="8" r="2" fill="currentColor" />
-            </svg>
-            О нас пишут
-          </span>
+  <section id="press" class="landing-section landing-section--alt mt-120">
+    <div v-reveal class="landing-section__inner fade-in">
+      <UiKitTitleBlock
+        top-text="О нас пишут"
+        title="Новости "
+        subtitle="компании"
+      />
 
+      <div class="press-wrapper">
+        <!-- Левая колонка: навигация по центру высоты карточек -->
+        <div v-reveal class="press__aside fade-in">
           <div class="press__nav">
-            <a href="#" class="btn btn--outline press__all">Все новости</a>
-            <button
-              type="button"
-              class="press__arrow"
-              :disabled="!canPrev"
-              aria-label="Предыдущие новости"
-              @click="prev"
-            >
-              <svg viewBox="0 0 16 16">
-                <path
-                  d="M10 3L5 8l5 5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="press__arrow"
-              :disabled="!canNext"
-              aria-label="Следующие новости"
-              @click="next"
-            >
-              <svg viewBox="0 0 16 16">
-                <path
-                  d="M6 3l5 5-5 5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
+            <UiKitButton variant="outline" uppercase class="press__nav-all">
+              Все новости
+            </UiKitButton>
+
+            <div class="flex gap-8">
+              <UiKitButton
+                variant="icon-white"
+                class="press__nav-arrow"
+                :class="{ 'press__nav-arrow--disabled': page === 0 }"
+                aria-label="Предыдущая страница"
+                @click="prevPage"
+              >
+                <svg class="svg24 icon-arrow-left" aria-hidden="true">
+                  <use href="#icon-arrow-right" />
+                </svg>
+              </UiKitButton>
+
+              <UiKitButton
+                variant="icon-white"
+                class="press__nav-arrow"
+                :class="{
+                  'press__nav-arrow--disabled': page === totalPages - 1,
+                }"
+                aria-label="Следующая страница"
+                @click="nextPage"
+              >
+                <svg class="svg24" aria-hidden="true">
+                  <use href="#icon-arrow-right" />
+                </svg>
+              </UiKitButton>
+            </div>
           </div>
         </div>
 
-        <h2 class="text-h2 text-heading press__title">
-          Новости <span class="press__title-sub">компании</span>
-        </h2>
-      </header>
-
-      <!-- Карточки: колонки 2–4 сетки лендинга -->
-      <div class="press__viewport">
-        <ul
-          class="press__track"
-          :style="{ transform: `translateX(calc(-${offset} * (100% + var(--press-gap))))` }"
+        <!-- Правая колонка: карточки новостей -->
+        <div
+          v-reveal
+          class="press__main fade-in"
+          :style="{ '--reveal-delay': '100ms' }"
         >
-          <li v-for="item in items" :key="item.id" class="press__item">
-            <article class="press-card">
-              <a href="#" class="press-card__link" :aria-label="item.title">
-                <div class="press-card__media">
-                  <img
-                    v-if="item.image"
-                    :src="item.image"
-                    :alt="item.title"
-                    class="press-card__img"
-                    loading="lazy"
-                  />
-                  <div v-else class="press-card__placeholder" aria-hidden="true"></div>
-                </div>
-                <time class="text-caption press-card__date" :datetime="item.dateIso">
+          <article
+            v-for="(item, index) in visibleNews"
+            :key="`${page}-${item.id}`"
+            v-reveal
+            class="press__card fade-in"
+            :style="{ '--reveal-delay': `\${(index + 1) * 100}ms` }"
+          >
+            <NuxtLink :to="item.link" class="press__card-link">
+              <div class="press__card-media">
+                <img
+                  :src="item.image"
+                  :alt="item.title"
+                  class="press__card-img"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="press__card-body">
+                <time
+                  class="press__card-date text-somic-16"
+                  :datetime="item.dateIso"
+                >
                   {{ item.date }}
                 </time>
-                <h3 class="text-heading press-card__title">{{ item.title }}</h3>
-              </a>
-            </article>
-          </li>
-        </ul>
+
+                <h3 class="press__card-title">{{ item.title }}</h3>
+              </div>
+            </NuxtLink>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-
 interface NewsItem {
-  id: string
-  date: string
-  dateIso: string
-  title: string
-  image: string
+  id: number;
+  date: string;
+  dateIso: string;
+  title: string;
+  image: string;
+  link: string;
 }
 
-const items: NewsItem[] = [
+const news: NewsItem[] = [
   {
-    id: 'award-2026',
-    date: '22-23 мая, 2026',
-    dateIso: '2026-05-22',
-    title: 'Centicore Group заняла 2 место в премии CX WORLD AWARDS',
-    image: ''
+    id: 1,
+    date: "22-23 мая, 2026",
+    dateIso: "2026-05-22",
+    title: "Centicore Group заняла 2 место в премии CX WORLD AWARDS",
+    image: "/image/img/news1.png",
+    link: "/press/1",
   },
   {
-    id: 'analyst-days',
-    date: '22-23 мая, 2026',
-    dateIso: '2026-05-22',
-    title: 'Centicore Group на конференции Analyst Days 2026',
-    image: ''
+    id: 2,
+    date: "22-23 мая, 2026",
+    dateIso: "2026-05-22",
+    title: "Centicore Group на конференции Analyst Days 2026",
+    image: "/image/img/news2.jpg",
+    link: "/press/2",
   },
   {
-    id: 'award-2026-2',
-    date: '22-23 мая, 2026',
-    dateIso: '2026-05-22',
-    title: 'Centicore Group заняла 2 место в премии CX WORLD AWARDS',
-    image: ''
-  }
-]
+    id: 3,
+    date: "22-23 мая, 2026",
+    dateIso: "2026-05-22",
+    title: "Centicore Group заняла 2 место в премии CX WORLD AWARDS",
+    image: "/image/img/news1.png",
+    link: "/press/3",
+  },
+  {
+    id: 4,
+    date: "14 мая, 2026",
+    dateIso: "2026-05-14",
+    title: "Выступили на конференции по клиентскому опыту",
+    image: "/image/img/news4.png",
+    link: "/press/4",
+  },
+  {
+    id: 5,
+    date: "02 мая, 2026",
+    dateIso: "2026-05-02",
+    title: "Подвели итоги квартала и поделились планами",
+    image: "/image/img/news5.png",
+    link: "/press/5",
+  },
+  {
+    id: 6,
+    date: "18 апреля, 2026",
+    dateIso: "2026-04-18",
+    title: "Запустили новый сервис для клиентов компании",
+    image: "/image/img/news6.png",
+    link: "/press/6",
+  },
+  {
+    id: 7,
+    date: "05 апреля, 2026",
+    dateIso: "2026-04-05",
+    title: "Centicore Group вошла в рейтинг ИТ-компаний",
+    image: "/image/img/news7.png",
+    link: "/press/7",
+  },
+  {
+    id: 8,
+    date: "21 марта, 2026",
+    dateIso: "2026-03-21",
+    title: "Открыли новый офис разработки",
+    image: "/image/img/news8.png",
+    link: "/press/8",
+  },
+  {
+    id: 9,
+    date: "10 марта, 2026",
+    dateIso: "2026-03-10",
+    title: "Провели ежегодную конференцию для партнёров",
+    image: "/image/img/news9.png",
+    link: "/press/9",
+  },
+];
 
-// На десктопе видно 3 карточки, прокрутка идёт по одной
-const visible = ref(3)
-const offset = ref(0)
+const isMobile = ref(false);
 
-const canPrev = computed(() => offset.value > 0)
-const canNext = computed(() => offset.value < items.length - visible.value)
-
-function prev() {
-  if (canPrev.value) offset.value--
+if (typeof window !== "undefined") {
+  const mq = window.matchMedia("(max-width: 1024px)");
+  isMobile.value = mq.matches;
+  mq.addEventListener("change", (e) => {
+    isMobile.value = e.matches;
+  });
 }
 
-function next() {
-  if (canNext.value) offset.value++
+const perPage = computed(() => (isMobile.value ? 1 : 3));
+const page = ref(0);
+const totalPages = computed(() =>
+  Math.max(1, Math.ceil(news.length / perPage.value)),
+);
+const visibleNews = computed(() =>
+  news.slice(
+    page.value * perPage.value,
+    page.value * perPage.value + perPage.value,
+  ),
+);
+
+watch(perPage, () => {
+  if (page.value > totalPages.value - 1) page.value = 0;
+});
+
+function prevPage() {
+  if (page.value > 0) page.value--;
+}
+
+function nextPage() {
+  if (page.value < totalPages.value - 1) page.value++;
 }
 </script>
 
 <style scoped>
-.press {
-  /* Локальная сетка: 4 колонки, как у .landing (паддинг inner'а уже даёт краевые 50px) */
+.press-wrapper {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 var(--space-md);
-  --press-gap: var(--space-sm);
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  align-items: stretch;
+  margin-top: 80px;
+  gap: 40px;
 }
 
-/* ---------- Шапка ---------- */
-.press__header {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-}
-
-.press__header-aside {
+/* Левая колонка: навигация по центру высоты карточек */
+.press__aside {
   grid-column: 1 / 2;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  min-height: 220px;
-}
-
-/* Навигация: кнопка и стрелки в столбик внизу слева, как в макете */
-.press__nav {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-xs);
-}
-
-.press__all {
-  padding: 14px 32px;
-}
-
-.press__arrow {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--color-border-default);
-  border-radius: 50%;
-  background: var(--color-bg-white);
-  color: var(--color-text-heading);
-  cursor: pointer;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.press__arrow svg {
-  width: 16px;
-  height: 16px;
-}
-
-.press__arrow:hover:not(:disabled) {
-  border-color: var(--color-text-heading);
-}
-
-.press__arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.press__title {
-  grid-column: 2 / -1;
-  margin: 0;
-}
-
-.press__title-sub {
-  color: var(--color-text-body-subtle);
-}
-
-/* ---------- Карточки ---------- */
-.press__viewport {
-  grid-column: 2 / -1;
-  margin-top: var(--space-xl);
-  overflow: hidden;
-}
-
-.press__track {
-  display: flex;
-  gap: var(--press-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transition: transform 0.4s ease;
-}
-
-.press__item {
-  /* Три карточки в ряд; 1fr внутри области колонок 2–4 */
-  flex: 0 0 calc((100% - 2 * var(--press-gap)) / 3);
-  min-width: 0;
-}
-
-.press-card {
+  align-items: center;
   height: 100%;
 }
 
-.press-card__link {
+.press__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* justify-content: center; */
+  gap: 8px;
+}
+
+.press__nav-arrow--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.icon-arrow-left {
+  transform: rotate(180deg);
+}
+
+/* Правая колонка: карточки в ряд, одинаковой высоты */
+.press__main {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  column-gap: 10px;
+  align-items: stretch; /* Ключевое: растягивает карточки на всю высоту ряда */
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .press__main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Карточка: занимает всю высоту ячейки */
+.press__card {
+  background: transparent;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  position: relative;
+  height: 100%;
+}
+
+.press__card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   color: inherit;
   text-decoration: none;
 }
 
-.press-card__media {
+/* Фото: фиксированные пропорции, одинаковая высота */
+.press__card-media {
   border-radius: 12px;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--color-card-graphite);
+  aspect-ratio: 380 / 205; /* Пропорции из макета */
+  flex-shrink: 0;
 }
 
-.press-card__img {
+.press__card-img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
 }
 
-.press-card__link:hover .press-card__img {
-  transform: scale(1.03);
+.press__card-link:hover .press__card-img {
+  transform: scale(1.04);
 }
 
-.press-card__placeholder {
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(70% 70% at 60% 35%, rgba(31, 80, 254, 0.35), transparent 70%),
-    #101828;
+/* Текст: прижимаем к низу, чтобы красная линия была по нижнему краю */
+.press__card-body {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto; /* Ключевое: прижимает блок к низу карточки */
 }
 
-.press-card__date {
-  margin-top: var(--space-xs);
-  font-size: 13px;
-  color: var(--color-text-body-subtle);
+.press__card-date {
+  color: var(--color-text-secondary);
 }
 
-.press-card__title {
+.press__card-title {
+  font-family: var(--font-somic);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--color-text-heading);
   margin: 0;
-  font-family: var(--font-onest);
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.3;
 }
 
-/* ---------- Мобильная версия: 3 колонки сетки ---------- */
-@media (max-width: 768px) {
-  .press {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    --press-gap: var(--space-xs);
+@media (min-width: 1025px) {
+  .press__card-title {
+    font-size: clamp(22px, 1.4vw, 28px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .press-wrapper {
+    gap: 0;
+    margin-top: 44px;
   }
 
-  .press__header-aside {
+  .press__aside {
     grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 0;
-    margin-bottom: var(--space-sm);
+    height: auto;
+    justify-content: flex-start;
+    padding-bottom: 24px;
   }
 
   .press__nav {
-    flex-direction: row;
-    align-items: center;
+    justify-content: space-between;
+    width: 100%;
   }
 
-  .press__title {
+  .press__main {
     grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    margin-top: 16px;
   }
 
-  .press__viewport {
-    grid-column: 1 / -1;
+  .press__card.fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
-  .press__item {
-    /* На мобильных видно одну карточку, остальное — свайпом/стрелками */
-    flex: 0 0 100%;
+  /* На мобильном карточки не растягиваем, чтобы не было огромных пустот */
+  .press__main {
+    align-items: start;
   }
 
-  .press__all {
-    padding: 10px 20px;
+  .press__card-body {
+    margin-top: 0;
   }
 }
 </style>

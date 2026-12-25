@@ -300,7 +300,13 @@ body {
   line-height: 1.2;
 }
 
-/* 22px / 26.4px / Semibold 600 */
+.text-somic-24 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 40.8px;
+}
+
 .text-somic-22 {
   font-family: var(--font-somic);
   font-weight: 600;
@@ -329,6 +335,13 @@ body {
   font-weight: 400;
   font-size: 16px;
   line-height: 22.4px;
+}
+
+.text-somic-14 {
+  font-family: var(--font-somic);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
 }
 
 .text-somic-12 {
@@ -549,6 +562,14 @@ body {
   --svg-width: 24px;
   --svg-height: 24px;
 }
+
+.svg32 {
+  width: 32px;
+  height: 32px;
+  --svg-width: 32px;
+  --svg-height: 32px;
+}
+
 
 /*  */
 .fw500 {

@@ -4,36 +4,41 @@
       <svg width="172" class="header__logo-svg" aria-hidden="true">
         <use href="#icon-logo" />
       </svg>
+      <p class="header__tagline">
+        Мы строим успешное цифровое<span class="header__tagline-accent"
+          >будущее</span
+        >компаний
+      </p>
 
-      <nav class="header__nav">
-        <p class="header__tagline">
-          Мы строим успешное цифровое
-          <span class="header__tagline-accent">будущее</span> компаний
-        </p>
-        <span class="gap-4 ">
+      <div class="flex gap-8">
+        <span class="gap-4 text-somic-16 header__ru">
           RU
           <svg class="svg16" aria-hidden="true">
             <use href="#icon-down" />
           </svg>
         </span>
-      </nav>
-
-      <div class="flex gap-8">
-        <UiKitButton variant="dark" size="lg" uppercase to="/hr/vacancies">
-          Отправить резюме
-          <svg class="svg16" aria-hidden="true">
+        <UiKitButton
+          variant="dark"
+          size="lg"
+          uppercase
+          to="/hr/vacancies"
+          class="header__button"
+        >
+          Отправить заявку
+          <svg class="svg24" aria-hidden="true">
             <use href="#icon-arrow-up" />
           </svg>
         </UiKitButton>
         <UiKitButton
           class="header__burger"
           variant="dark-icon"
+          size="lg"
           :aria-label="menuOpen ? 'Закрыть меню' : 'Открыть меню'"
           :aria-expanded="menuOpen"
           @click="menuOpen = !menuOpen"
         >
-          <svg v-if="!menuOpen" class="svg18" aria-hidden="true">
-            <use href="#icon-menu" />
+          <svg v-if="!menuOpen" class="svg32" aria-hidden="true">
+            <use href="#icon-menu-2" />
           </svg>
           <svg v-else class="svg18" aria-hidden="true">
             <use href="#icon-x" />
@@ -182,7 +187,8 @@ onBeforeUnmount(() => {
 }
 
 .header__logo-svg {
-  height: 48px;
+  max-height: 48px;
+  margin-left: 8px;
 }
 
 .header__container {
@@ -191,21 +197,25 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   width: 100%;
   margin: 0 auto;
-  padding: 12px var(--space-lg);
+  padding: 12px;
+  gap: 16px;
 }
 
-.header__nav {
+.header__ru {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 28px;
 }
 
 .header__tagline {
   margin: 0;
   font-family: var(--font-somic);
-  font-size: clamp(18px, 1.7vw, 24px);
-  line-height: 40.8px;
+  font-size: clamp(18px, 1vw, 24px);
   color: var(--color-text-heading);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 8px;
 }
 
 .header__tagline-accent {
@@ -232,6 +242,10 @@ onBeforeUnmount(() => {
 .menu__nav {
   display: flex;
   flex-direction: column;
+}
+
+.header__button {
+  min-width: 256px;
 }
 
 .menu__item {
@@ -332,6 +346,11 @@ onBeforeUnmount(() => {
 
   .header__container {
     padding-left: 0;
+  }
+}
+@media (max-width: 795px) {
+  .header__tagline {
+    display: none;
   }
 }
 

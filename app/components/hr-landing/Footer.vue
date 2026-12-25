@@ -205,10 +205,10 @@ const socials: Social[] = [
     iconClass: "footer__social-icon--vk",
   },
   {
-    icon: "icon-youtube",
-    href: "https://youtube.com/@centicore",
-    label: "YouTube",
-    iconClass: "footer__social-icon--youtube",
+    icon: "icon-vk-video",
+    href: "https://vk-video.com/@centicore",
+    label: "vk-video",
+    iconClass: "footer__social-icon--vk-video",
   },
   {
     icon: "icon-hh",
@@ -235,7 +235,7 @@ const certs = ["iso1", "iso2", "iso3"];
 const legalEntities = [
   {
     inn: "7707804672",
-    name: "Общество с ограниченной ответственностью «ОБЪЕДИНЕННАЯ СЕТЕВАЯ КОМПАНИЯ — ЮГ»",
+    name: "ООО «ОСК — ЮГ»",
     details: [
       "ИНН: 7707804672",
       "КПП: 771401001",
@@ -248,7 +248,7 @@ const legalEntities = [
   },
   {
     inn: "9709032707",
-    name: "Общество с ограниченной ответственностью «СЕНТИКОР СОЛЮШНС»",
+    name: "ООО «СЕНТИКОР СОЛЮШНС»",
     details: [
       "ИНН: 9709032707",
       "КПП: 771401001",
@@ -368,7 +368,7 @@ const legalEntities = [
 
 .footer__legal-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-xl);
   margin-top: var(--space-md);
 }
@@ -437,28 +437,28 @@ const legalEntities = [
 /* Круглые иконки */
 .footer__social-icon--tg,
 .footer__social-icon--vk {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
 }
 
-.footer__social-icon--youtube {
-  width: 40px;
+.footer__social-icon--vk-video {
+  width: 34px;
   height: auto;
 }
 
 /* Текстовые логотипы: ширина своя, высота — auto, чтобы не сжимались */
 .footer__social-icon--hh {
-  width: 29px;
+  width: 25px;
   height: auto;
 }
 
 .footer__social-icon--habr {
-  width: 52px;
+  width: 48px;
   height: auto;
 }
 
 .footer__social-icon--vc {
-  width: 33px;
+  width: 30px;
   height: auto;
 }
 
@@ -511,7 +511,7 @@ const legalEntities = [
     gap: var(--space-md);
   }
 
-   /* «События» тоже растворяем */
+  /* «События» тоже растворяем */
   .footer__col:nth-child(3) {
     display: contents;
   }
@@ -601,7 +601,7 @@ const legalEntities = [
     height: 32px;
   }
 
-  .footer__social-icon--youtube {
+  .footer__social-icon--vk-video {
     width: 32px;
     height: auto;
   }
