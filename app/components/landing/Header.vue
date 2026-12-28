@@ -119,18 +119,24 @@
           </nav>
 
           <div class="menu__footer">
-            <UiKitButton variant="dark" size="lg" uppercase to="/hr/vacancies">
+            <a href="tel:+74951616111" class="menu__phone"
+              >+7 (495) 161-61-11</a
+            >
+            <a href="mailto:hq@centicore.ru" class="menu__email mb-24">
+              hq@centicore.ru
+            </a>
+            <UiKitButton
+              variant="dark"
+              size="lg"
+              uppercase
+              to="/hr/vacancies"
+              class="header__button-footer"
+            >
               Отправить заявку
               <svg class="svg24" aria-hidden="true">
                 <use href="#icon-arrow-up" />
               </svg>
             </UiKitButton>
-            <a href="tel:+74951616111" class="menu__phone"
-              >+7 (495) 161-61-11</a
-            >
-            <a href="mailto:hq@centicore.ru" class="menu__email">
-              hq@centicore.ru
-            </a>
           </div>
         </div>
       </div>
@@ -340,6 +346,10 @@ onBeforeUnmount(() => {
   transform: translateY(-8px);
 }
 
+.header__button-footer {
+  display: none;
+}
+
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
   .header__nav {
@@ -367,8 +377,8 @@ onBeforeUnmount(() => {
 }
 
 @media (min-width: 1025px) {
-  .header .header__burger {
-    display: none;
+  .header__button-footer {
+    display: flex;
   }
 }
 </style>

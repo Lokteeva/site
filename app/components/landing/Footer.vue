@@ -280,7 +280,7 @@ const socials: Social[] = [
   },
 ];
 
-const certs = ["iso1", "iso2", "iso3"];
+const certs = ["iso1", "iso3", "iso2"];
 </script>
 
 <style scoped>
@@ -540,7 +540,7 @@ const certs = ["iso1", "iso2", "iso3"];
   }
 
   .footer__certs {
-    justify-content: space-between;
+    /* justify-content: space-between; */
     width: 100%;
   }
 }

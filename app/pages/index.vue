@@ -1,22 +1,28 @@
 <template>
-  <div class="landing">
+  <div class="landing-page">
     <LandingHeader />
-    <LandingMain />
-    <LandingAbout />
-    <LandingPartners />
-    <LandingSolutions />
-    <LandingAdvantages />
-    <LandingCases />
-    <LandingPriorities />
-    <LandingCareer />
-    <LandingPress />
-    <LandingFooter />
+    <div class="landing">
+      <LandingMain />
+      <LandingAbout />
+      <LandingPartners />
+      <LandingSolutions />
+      <LandingAdvantages />
+      <LandingCases />
+      <LandingPriorities />
+      <LandingCareer />
+      <LandingPress />
+      <LandingFooter />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts"></script>
 
 <style scoped>
+.landing-page {
+  position: relative;
+}
+
 .landing {
   /* Сетка: край — минимум 50px, 4 равные колонки, край — минимум 50px */
   --grid-margin: var(--space-xl); /* 50px десктоп, 20px мобильные */

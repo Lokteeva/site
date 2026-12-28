@@ -5,31 +5,21 @@
         <use href="#icon-logo" />
       </svg>
 
-      <nav class="header__nav">
-        <span class="text-caption">Главная</span>
-        <span class="text-caption gap-4 align-items-center">
-          О нас
-          <svg class="svg16" aria-hidden="true">
-            <use href="#icon-down" />
-          </svg>
-        </span>
-        <span class="text-caption gap-4 align-items-center"
-          >Карьера
-          <svg class="svg16" aria-hidden="true">
-            <use href="#icon-down" />
-          </svg>
-        </span>
-        <span class="text-caption">События</span>
-        <span class="text-caption gap-4 align-items-center">
-          Cenricore Group
-          <svg class="svg16" aria-hidden="true">
-            <use href="#icon-arrow-up" />
-          </svg>
-        </span>
+      <nav class="header__nav text-somic-14 fw600">
+        <NuxtLink to="/" class="header__nav-link">Главная</NuxtLink>
+
+        <UiKitDropdown title="О нас" :items="aboutItems" />
+
+        <UiKitDropdown title="Карьера" :items="careerItems" />
+
+        <NuxtLink to="/events" class="header__nav-link">События</NuxtLink>
+        <NuxtLink to="/group" class="header__nav-link"
+          >Centicore Group</NuxtLink
+        >
       </nav>
 
       <div class="flex gap-8">
-        <UiKitButton variant="dark" to="/hr/vacancies">
+        <UiKitButton variant="dark" to="/hr/vacancies" class="header__button">
           Вакансии
           <svg class="svg16" aria-hidden="true">
             <use href="#icon-arrow-up" />
@@ -130,6 +120,17 @@
             <a href="mailto:hq@centicore.ru" class="menu__email">
               hq@centicore.ru
             </a>
+
+            <UiKitButton
+              variant="dark"
+              to="/hr/vacancies"
+              class="header__button-footer mt-24"
+            >
+              Смотреть вакансии
+              <svg class="svg16" aria-hidden="true">
+                <use href="#icon-arrow-up" />
+              </svg>
+            </UiKitButton>
           </div>
         </div>
       </div>
@@ -165,6 +166,17 @@ onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeydown);
   document.body.style.overflow = "";
 });
+
+const aboutItems = [
+  { label: "Наша компания", href: "#about", icon: "icon-team" },
+  { label: "Ценности", href: "#principles", icon: "icon-star" },
+  { label: "Работа у нас", href: "#care", icon: "icon-briefcase" },
+];
+
+const careerItems = [
+  { label: "Вакансии", href: "#vacancies", icon: "icon-briefcase" },
+  { label: "Реферальная программа", href: "#form", icon: "icon-present" },
+];
 </script>
 
 <style scoped>
@@ -206,7 +218,22 @@ onBeforeUnmount(() => {
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 14px;
+}
+
+.header__nav > * {
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header__nav > *:hover {
+  background: var(--color-bg-brand-soft, rgba(37, 84, 239, 0.08));
+  color: var(--color-bg-brand);
+  cursor: pointer;
+}
+
+.header__nav-link {
+  padding: 11px 14px;
 }
 
 /* ---------- Мобильное меню ---------- */
@@ -317,6 +344,10 @@ onBeforeUnmount(() => {
   transform: translateY(-8px);
 }
 
+.header__button-footer {
+  display: none;
+}
+
 /* ---------- Адаптив ---------- */
 @media (max-width: 1024px) {
   .header__nav {
@@ -329,6 +360,16 @@ onBeforeUnmount(() => {
 
   .header__container {
     padding-left: 0;
+  }
+}
+
+@media (max-width: 365px) {
+  .header__button {
+    display: none;
+  }
+
+  .header__button-footer {
+    display: flex;
   }
 }
 

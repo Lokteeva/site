@@ -23,6 +23,8 @@
   --color-bg-brand-dark: #0a2fb8; /* тёмно-синий для градиентов */
   --color-border-on-dark: rgba(0, 0, 0, 0.4);
 
+  --color-344F85: #344f85;
+
   /* Spacing */
   --space-x: 120px;
   --space-xx: 100px;
@@ -59,7 +61,7 @@
 /* ---------- Mobile (max-width: 393px) ---------- */
 @media (max-width: 1024px) {
   :root {
-    --space-x:88px;
+    --space-x: 88px;
     --space-xx: 44px;
     --space-xxl: 24px;
     --space-xl: 20px;
@@ -569,7 +571,6 @@ body {
   --svg-width: 32px;
   --svg-height: 32px;
 }
-
 
 /*  */
 .fw500 {

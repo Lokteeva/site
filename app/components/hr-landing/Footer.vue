@@ -230,7 +230,7 @@ const socials: Social[] = [
   },
 ];
 
-const certs = ["iso1", "iso2", "iso3"];
+const certs = ["iso1", "iso3", "iso2"];
 
 const legalEntities = [
   {
