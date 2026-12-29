@@ -82,6 +82,7 @@
 .landing-main__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  margin-top: 70px;
 }
 
 /* ---------- Hero ---------- */

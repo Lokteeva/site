@@ -3,6 +3,8 @@
     :is="to ? NuxtLink : 'button'"
     :to="to"
     :type="to ? undefined : 'button'"
+    :disabled="to ? undefined : disabled || undefined"
+    :aria-disabled="to ? disabled || undefined : undefined"
     :class="buttonClass"
   >
     <slot />
@@ -31,6 +33,7 @@ const props = withDefaults(
     /** Ссылка */
     to?: string;
     uppercase?: boolean;
+    disabled?: boolean;
   }>(),
   {
     variant: "primary",
@@ -86,8 +89,6 @@ const buttonClass = computed(() =>
   border: none;
   background: none;
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
     background 0.2s,
     border-color 0.2s,
     color 0.2s,
@@ -119,7 +120,7 @@ const buttonClass = computed(() =>
   --btn-font-size: 14px;
 }
 
-/* === Primary === */
+/* === Primary (ховер не меняем) === */
 .btn--primary {
   background: var(--color-bg-brand);
   color: var(--color-bg-white);
@@ -129,7 +130,7 @@ const buttonClass = computed(() =>
   filter: brightness(0.8);
 }
 
-/* === Outline === */
+/* === Outline: подсветка снизу === */
 .btn--outline {
   background: transparent;
   border: 1.5px solid var(--color-border-on-dark);
@@ -137,11 +138,14 @@ const buttonClass = computed(() =>
 }
 
 .btn--outline:hover {
-  border-color: var(--color-text-heading);
-  background: var(--color-bg-neutral-soft);
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(185, 204, 255, 0.45) 100%
+  );
 }
 
-/* === Ghost === */
+/* === Ghost (ховер не меняем) === */
 .btn--ghost {
   background: transparent;
   color: var(--color-text-heading);
@@ -159,10 +163,10 @@ const buttonClass = computed(() =>
 }
 
 .btn--dark:hover {
-  filter: brightness(1.5);
+  background: linear-gradient(180deg, #11192b 30%, #1f50fe 100%);
 }
 
-/* === Dark с обводкой (для тёмных фонов: прозрачный фон, белая обводка) === */
+/* === Dark с обводкой (для тёмных фонов) === */
 .btn--dark-outline {
   background: transparent;
   border: 1.5px solid rgba(255, 255, 255, 0.4);
@@ -171,7 +175,12 @@ const buttonClass = computed(() =>
 }
 
 .btn--dark-outline:hover {
-  border-color: var(--color-bg-white);
+  border-color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(31, 80, 254, 0.45) 100%
+  );
 }
 
 /* === Круглая тёмная иконка === */
@@ -190,7 +199,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--dark-icon:hover {
-  filter: brightness(1.5);
+  background: linear-gradient(180deg, #11192b 30%, #1f50fe 100%);
 }
 
 /* === Icon-варианты: общий каркас === */
@@ -215,10 +224,20 @@ const buttonClass = computed(() =>
   border: 1.5px solid var(--color-border-on-dark);
 }
 
-.btn--icon:hover,
-.btn--icon-outline:hover {
+/* icon — не меняем */
+.btn--icon:hover {
   border-color: var(--color-text-heading);
   background: var(--color-bg-white);
+}
+
+/* icon-outline — подсветка снизу, как у outline */
+.btn--icon-outline:hover {
+  border-color: rgba(31, 80, 254, 0.4);
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(185, 204, 255, 0.45) 100%
+  );
 }
 
 .btn--icon svg,
@@ -228,7 +247,7 @@ const buttonClass = computed(() =>
   height: 18px;
 }
 
-/* === Icon White === */
+/* === Icon White (ховер не меняем) === */
 .btn--icon-white {
   background: var(--color-bg-white);
   color: #0a0f1e;
@@ -236,7 +255,6 @@ const buttonClass = computed(() =>
 
 .btn--icon-white:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .btn--icon-white svg {
@@ -244,7 +262,7 @@ const buttonClass = computed(() =>
   height: 16px;
 }
 
-/* Для тёмного фона: прозрачная кнопка, белая стрелка */
+/* Для тёмного фона: прозрачная кнопка, белая стрелка (не меняем) */
 .btn--icon-dark {
   color: var(--color-bg-white);
 }
@@ -266,8 +284,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--hero:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, #ffffff 30%, #b9ccff 100%);
 }
 
 /* белая 38 */
@@ -287,8 +304,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--white-sm:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, #ffffff 30%, #b9ccff 100%);
 }
 
 /* === Размеры === */

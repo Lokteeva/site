@@ -165,7 +165,7 @@ const items = [
     right: var(--space-md);
     top: 50%;
     transform: translateY(-50%);
-    width: 30%;
+    width: 10%;
     max-width: none;
     max-height: none;
     height: auto;
@@ -182,6 +182,24 @@ const items = [
     line-height: 1.5;
     max-width: none;
     padding-right: 35%;
+  }
+
+  @media (max-width: 920px) {
+    .values__img {
+      width: 13%;
+    }
+  }
+
+  @media (max-width: 740px) {
+    .values__img {
+      width: 20%;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .values__img {
+      width: 30%;
+    }
   }
 }
 </style>

@@ -6,7 +6,7 @@
       </svg>
 
       <nav class="header__nav text-somic-14 fw600">
-        <NuxtLink to="/" class="header__nav-link">Главная</NuxtLink>
+        <NuxtLink to="/hr" class="header__nav-link">Главная</NuxtLink>
 
         <UiKitDropdown title="О нас" :items="aboutItems" />
 
@@ -174,7 +174,7 @@ const aboutItems = [
 ];
 
 const careerItems = [
-  { label: "Вакансии", href: "#vacancies", icon: "icon-briefcase" },
+  { label: "Вакансии", href: "/hr/vacancies", icon: "icon-briefcase" },
   { label: "Реферальная программа", href: "#form", icon: "icon-present" },
 ];
 </script>

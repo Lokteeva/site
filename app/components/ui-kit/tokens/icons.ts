@@ -296,11 +296,13 @@ export const iconsSprite = `
   <path fill="currentColor" fill-rule="evenodd" d="M5.417 3.364c-1.049.059-1.71.226-2.185.7-.732.732-.732 1.91-.732 4.268v5c0 2.357 0 3.535.732 4.268s1.911.732 4.268.732h5c2.357 0 3.535 0 4.268-.732.732-.733.732-1.911.732-4.268v-5c0-2.357 0-3.536-.732-4.268-.475-.474-1.136-.641-2.185-.7v.386a2.5 2.5 0 0 1-2.5 2.5H7.917a2.5 2.5 0 0 1-2.5-2.5zm.416 4.761a.625.625 0 0 0 0 1.25h.417a.625.625 0 1 0 0-1.25zm2.917 0a.625.625 0 1 0 0 1.25h5.417a.625.625 0 0 0 0-1.25zm-2.917 2.917a.625.625 0 0 0 0 1.25h.417a.625.625 0 1 0 0-1.25zm2.917 0a.625.625 0 0 0 0 1.25h5.417a.625.625 0 0 0 0-1.25zm-2.917 2.916a.625.625 0 1 0 0 1.25h.417a.625.625 0 1 0 0-1.25zm2.917 0a.625.625 0 1 0 0 1.25h5.417a.625.625 0 0 0 0-1.25z" clip-rule="evenodd"/>
 </symbol>
 
+<symbol id="icon-arrow-down" viewBox="0 0 16 16" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"/></symbol>
 
 </svg>
 ` as const;
 
 export const iconNames = [
+  "arrow-down",
   "arrow-right",
   "home",
   "search",

@@ -24,6 +24,7 @@
   --color-border-on-dark: rgba(0, 0, 0, 0.4);
 
   --color-344F85: #344f85;
+  --color-E5EFF9: #e5eff9;
 
   /* Spacing */
   --space-x: 120px;
@@ -351,6 +352,15 @@ body {
   font-weight: 400;
   font-size: 12px;
   line-height: 15.6px;
+}
+
+/* NEO */
+
+.text-neo-14 {
+  font-family: var(--font-neo);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 120%;
 }
 
 /* ---------- Color utility classes ---------- */

@@ -60,7 +60,9 @@ onBeforeUnmount(() => {
         масштабные проекты и помогает бизнесу развиваться.
       </p>
 
-      <a href="#" class="hero__cta">Познакомиться с Centicore</a>
+      <UiKitButton variant="dark" to="#form" class="hero__cta">
+        Познакомиться с Centicore
+      </UiKitButton>
 
       <div ref="carouselEl" class="hero__carousel">
         <UiKitImageCarousel :images="images" />
@@ -102,11 +104,12 @@ onBeforeUnmount(() => {
   max-width: 48rem;
   font-family: var(--font-onest);
   font-size: 4rem;
-  font-color: var(--color-gray-900);
+  color: var(--color-gray-900);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 120%;
   color: var(--color-gray-900);
+  margin-top: 70px;
 }
 
 .hero__subtitle {
@@ -129,17 +132,6 @@ onBeforeUnmount(() => {
 
 .hero__cta {
   margin-top: var(--space-md);
-  padding: 12px 24px;
-  border-radius: var(--radius-pill);
-  background: var(--color-gray-900);
-  color: var(--color-bg-white);
-  font-family: var(--font-onest);
-  font-size: 14px;
-  font-weight: 500;
-  transition: opacity 0.15s;
-}
-.hero__cta:hover {
-  opacity: 0.85;
 }
 
 .hero__carousel {
@@ -158,7 +150,7 @@ onBeforeUnmount(() => {
     padding: 150px 0 100px;
     max-width: 100rem;
   }
-    .hero__subtitle {
+  .hero__subtitle {
     max-width: 60rem;
     padding-bottom: 20px;
   }
