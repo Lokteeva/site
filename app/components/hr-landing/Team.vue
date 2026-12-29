@@ -13,8 +13,6 @@
       <article
         ref="videoBoxEl"
         class="team__card team__card--video"
-        @mousemove="onMove"
-        @mouseleave="onLeave"
         @click="openPlayer"
       >
         <p class="team__quote team__quote--video">
@@ -33,7 +31,6 @@
           <button
             type="button"
             class="team__play"
-            :style="playStyle"
             aria-label="Смотреть видео"
             @click.stop="openPlayer"
           >
@@ -257,41 +254,6 @@ function onSliderScroll() {
   );
 }
 
-/* ---------- Убегающая кнопка play (десктоп) ---------- */
-const videoBoxEl = ref<HTMLElement | null>(null);
-const offset = ref({ x: 0, y: 0 });
-
-const playStyle = computed(() => ({
-  transform: `translate(calc(-50% + ${offset.value.x}px), calc(-50% + ${offset.value.y}px))`,
-}));
-
-const DODGE_RADIUS = 120;
-const DODGE_MAX = 50;
-
-function onMove(e: MouseEvent) {
-  const box = videoBoxEl.value;
-  if (!box || playing.value) return;
-
-  const rect = box.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-
-  const dx = cx - e.clientX;
-  const dy = cy - e.clientY;
-  const dist = Math.hypot(dx, dy);
-
-  if (dist > 0 && dist < DODGE_RADIUS) {
-    const f = ((DODGE_RADIUS - dist) / DODGE_RADIUS) * DODGE_MAX;
-    offset.value = { x: (dx / dist) * f, y: (dy / dist) * f };
-  } else {
-    offset.value = { x: 0, y: 0 };
-  }
-}
-
-function onLeave() {
-  offset.value = { x: 0, y: 0 };
-}
-
 /* ---------- Плеер ---------- */
 function openPlayer() {
   playing.value = true;
@@ -459,6 +421,7 @@ onBeforeUnmount(() => {
   position: absolute;
   left: 50%;
   top: 50%;
+  transform: translate(-50%, -50%);
   width: 76px;
   height: 76px;
   border: 0;
@@ -467,8 +430,6 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.18s ease-out;
-  will-change: transform;
 }
 
 .team__play svg {

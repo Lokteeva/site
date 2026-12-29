@@ -4,6 +4,7 @@
       type="button"
       class="dropdown__trigger text-somic-14 fw600"
       :aria-expanded="open"
+      :class="{ 'dropdown__trigger--active': active }"
       @click="toggle"
     >
       {{ title }}
@@ -24,6 +25,9 @@
           :key="item.label"
           v-bind="item.to ? { to: item.to } : { href: item.href }"
           class="dropdown__item"
+          :class="{
+            'dropdown__item--active': isItemActive(item),
+          }"
           role="menuitem"
           @click="close"
         >
@@ -46,17 +50,20 @@ interface DropdownItem {
   to?: string;
   /** id иконки из спрайта, например "icon-team" */
   icon?: string;
+  active?: boolean;
 }
 
 withDefaults(
   defineProps<{
     title: string;
     items: DropdownItem[];
+    active?: boolean;
   }>(),
   {},
 );
 
 const NuxtLink = resolveComponent("NuxtLink");
+const route = useRoute();
 
 const open = ref(false);
 const rootEl = ref<HTMLElement | null>(null);
@@ -67,6 +74,23 @@ function toggle() {
 
 function close() {
   open.value = false;
+}
+
+// Проверка активности пункта меню
+function isItemActive(item: DropdownItem): boolean {
+  if (item.to) {
+    return route.path === item.to;
+  }
+  if (item.href) {
+    if (item.href.startsWith('#')) {
+      // Якорь на текущей странице
+      return route.hash === item.href;
+    }
+    // Полный путь с якорем: /hr#about
+    const [p, anchor] = item.href.split('#');
+    return route.path === p && route.hash === '#' + anchor;
+  }
+  return false;
 }
 
 // клик вне компонента закрывает
@@ -179,6 +203,37 @@ onBeforeUnmount(() => {
   height: 20px;
   flex-shrink: 0;
   color: var(--color-344F85);
+}
+
+.dropdown__trigger--active {
+  color: var(--color-bg-brand);
+  position: relative;
+}
+
+.dropdown__trigger--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-bg-brand);
+  transform: translateX(-50%);
+}
+
+.dropdown__item--active {
+  color: var(--color-bg-brand);
+  background: var(--color-bg-white);
+}
+
+.dropdown__item--active .dropdown__icon {
+  color: var(--color-bg-brand);
+}
+
+.dropdown__item.router-link-exact-active {
+  color: var(--color-bg-brand);
+  background: var(--color-bg-white);
 }
 
 /* Анимация */

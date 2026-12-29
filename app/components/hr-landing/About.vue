@@ -40,11 +40,7 @@
         />
         <div class="video__shade" />
 
-        <button
-          type="button"
-          class="video__play"
-          aria-label="Смотреть видео"
-        >
+        <button type="button" class="video__play" aria-label="Смотреть видео">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9.5 7.5v9l7-4.5z" />
           </svg>
@@ -72,7 +68,6 @@ const poster = "/image/bg/video.jpg";
 
 const playing = ref(false);
 const videoEl = ref<HTMLVideoElement | null>(null);
-
 
 function start() {
   if (!playing.value) playing.value = true;
@@ -136,7 +131,9 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .video__play svg {

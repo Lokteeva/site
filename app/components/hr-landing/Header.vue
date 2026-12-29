@@ -8,9 +8,18 @@
       <nav class="header__nav text-somic-14 fw600">
         <NuxtLink to="/hr" class="header__nav-link">Главная</NuxtLink>
 
-        <UiKitDropdown title="О нас" :items="aboutItems" />
-
-        <UiKitDropdown title="Карьера" :items="careerItems" />
+        <UiKitDropdown
+          title="О нас"
+          :items="aboutItems"
+          :active="isAboutActive"
+          :active-anchor="activeAnchor"
+        />
+        <UiKitDropdown
+          title="Карьера"
+          :items="careerItems"
+          :active="isCareerActive"
+          :active-anchor="activeAnchor"
+        />
 
         <NuxtLink to="/events" class="header__nav-link">События</NuxtLink>
         <NuxtLink to="/group" class="header__nav-link"
@@ -43,13 +52,12 @@
     </div>
   </header>
 
-  <!-- Полноэкранное меню — телепортируем в body, чтобы fixed не ограничивался хедером -->
   <Teleport to="body">
     <Transition name="menu">
       <div v-if="menuOpen" class="menu" role="dialog" aria-modal="true">
         <div class="menu__inner">
           <nav class="menu__nav">
-            <NuxtLink to="/hr" class="menu__item" @click="close">
+            <NuxtLink to="/hr" class="menu__item" :class="{ 'menu__item--active': isActivePath('/hr') }" @click="close">
               Главная
             </NuxtLink>
 
@@ -69,13 +77,13 @@
                 </svg>
               </button>
               <div v-show="openSection === 'about'" class="menu__sublist">
-                <a href="#about" class="menu__sublink" @click="close"
+                <a href="/hr#about" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#about') }" @click="close"
                   >Наша компания</a
                 >
-                <a href="#principles" class="menu__sublink" @click="close"
+                <a href="/hr#principles" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#principles') }" @click="close"
                   >Ценности</a
                 >
-                <a href="#care" class="menu__sublink" @click="close"
+                <a href="/hr#care" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#care') }" @click="close"
                   >Работа и жизнь</a
                 >
               </div>
@@ -97,10 +105,10 @@
                 </svg>
               </button>
               <div v-show="openSection === 'career'" class="menu__sublist">
-                <a href="#vacancies" class="menu__sublink" @click="close"
-                  >Вакансии</a
+                <NuxtLink to="/hr/vacancies" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr/vacancies') }" @click="close"
+                  >Вакансии</NuxtLink
                 >
-                <a href="#form" class="menu__sublink" @click="close"
+                <a href="/hr#form" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#form') }" @click="close"
                   >Отправить резюме</a
                 >
               </div>
@@ -141,6 +149,40 @@
 <script setup lang="ts">
 const menuOpen = ref(false);
 const openSection = ref<"about" | "career" | null>(null);
+const route = useRoute();
+
+const isCareerActive = computed(() => route.path.startsWith("/hr/vacancies"));
+const activeAnchor = ref<string | null>(null);
+let observer: IntersectionObserver | null = null;
+
+function isActivePath(path: string): boolean {
+  if (path.includes('#')) {
+    const [p, anchor] = path.split('#');
+    return route.path === p && route.hash === '#' + anchor;
+  }
+  return route.path === path;
+}
+
+onMounted(() => {
+  observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+      if (visible) activeAnchor.value = `#${visible.target.id}`;
+    },
+    { rootMargin: "-96px 0px -66% 0px" },
+  );
+
+  document
+    .querySelectorAll<HTMLElement>("[data-menu-section]")
+    .forEach((el) => observer?.observe(el));
+});
+
+const isAboutActive = computed(() =>
+  ["#about", "#principles", "#care"].includes(activeAnchor.value ?? ""),
+);
 
 function toggleSection(name: "about" | "career") {
   openSection.value = openSection.value === name ? null : name;
@@ -165,17 +207,18 @@ onMounted(() => window.addEventListener("keydown", onKeydown));
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeydown);
   document.body.style.overflow = "";
+  observer?.disconnect();
 });
 
 const aboutItems = [
-  { label: "Наша компания", href: "#about", icon: "icon-team" },
-  { label: "Ценности", href: "#principles", icon: "icon-star" },
-  { label: "Работа у нас", href: "#care", icon: "icon-briefcase" },
+  { label: "Наша компания", href: "/hr#about", icon: "icon-team" },
+  { label: "Ценности", href: "/hr#principles", icon: "icon-star" },
+  { label: "Работа у нас", href: "/hr#care", icon: "icon-briefcase" },
 ];
 
 const careerItems = [
-  { label: "Вакансии", href: "/hr/vacancies", icon: "icon-briefcase" },
-  { label: "Реферальная программа", href: "#form", icon: "icon-present" },
+  { label: "Вакансии", to: "/hr/vacancies", icon: "icon-briefcase" },
+  { label: "Реферальная программа", href: "/hr#form", icon: "icon-present" },
 ];
 </script>
 
@@ -187,6 +230,7 @@ const careerItems = [
   right: 0;
   margin-inline: auto;
   max-width: calc(1440px - 2 * var(--space-xl));
+  margin: 0 var(--space-xl);
   z-index: 100;
   background: rgba(255, 255, 255, 0.1);
 
@@ -238,6 +282,29 @@ const careerItems = [
 
 .header__nav-link {
   padding: 11px 14px;
+  color: var(--color-text-heading);
+  text-decoration: none;
+}
+
+.header__nav-link:hover {
+  color: var(--color-bg-brand);
+}
+
+.header__nav-link.router-link-exact-active {
+  color: var(--color-bg-brand);
+  position: relative;
+}
+
+.header__nav-link.router-link-exact-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-bg-brand);
+  transform: translateX(-50%);
 }
 
 /* ---------- Мобильное меню ---------- */
@@ -260,6 +327,27 @@ const careerItems = [
 .menu__nav {
   display: flex;
   flex-direction: column;
+}
+
+.menu__item--active {
+  color: var(--color-bg-brand);
+  position: relative;
+}
+
+.menu__item--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-bg-brand);
+}
+
+.menu__sublink--active {
+  color: var(--color-bg-brand);
 }
 
 .menu__item {

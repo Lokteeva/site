@@ -182,6 +182,7 @@ onBeforeUnmount(() => {
   right: 0;
   margin-inline: auto;
   max-width: calc(1440px - 2 * var(--space-xl));
+  margin: 0 var(--space-xl);
   z-index: 100;
   background: rgba(255, 255, 255, 0.1);
 

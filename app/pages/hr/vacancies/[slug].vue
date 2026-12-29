@@ -1,7 +1,6 @@
 <template>
-    
-    <div class="vacancy-page">
-      <HrLandingHeader />
+  <div class="vacancy-page">
+    <HrLandingHeader />
     <!-- Левая часть: Контент -->
     <main class="vacancy-page__main">
       <UiKitVacancyCard />
@@ -20,6 +19,7 @@
   display: flex;
   gap: 48px;
   max-width: calc(1440px - 2 * var(--space-xl));
+  margin: 0 var(--space-xl);
   margin: 0 auto;
 }
 

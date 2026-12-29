@@ -205,6 +205,7 @@ const tagsVariant = computed(() => (props.tone === "white" ? "dark" : "light"));
   flex-wrap: wrap;
   gap: 8px;
   max-width: 100%;
+  list-style: none;
 }
 
 /* ---------- Адаптив ---------- */
