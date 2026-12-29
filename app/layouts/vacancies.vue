@@ -23,8 +23,8 @@
       </main>
     </div>
     <HrLandingForm />
-    <HrLandingFooter class="vacancies-footer" />
   </div>
+  <HrLandingFooter class="vacancies-footer" />
 </template>
 
 <script setup lang="ts">
@@ -36,9 +36,8 @@ const { total, directionsCount } = groupVacancies(mockVacancies, 3);
 
 <style scoped>
 .vacancies-wrapper {
-  max-width: 1440px;
+  max-width: calc(1440px - 2 * var(--space-xl));
   margin: 0 auto;
-  padding: 0 var(--grid-margin);
 }
 
 .vacancies-hero {
@@ -88,12 +87,9 @@ const { total, directionsCount } = groupVacancies(mockVacancies, 3);
 .vacancies-layout__content {
   flex: 1;
   min-width: 0;
-  /* padding-bottom: var(--space-xl); */
 }
 
 .vacancies-footer {
   margin-top: var(--space-x);
-  margin-left: calc(-1 * var(--grid-margin));
-  margin-right: calc(-1 * var(--grid-margin));
 }
 </style>

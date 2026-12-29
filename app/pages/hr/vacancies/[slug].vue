@@ -1,6 +1,7 @@
 <template>
-    <HrLandingHeader />
-  <div class="vacancy-page">
+    
+    <div class="vacancy-page">
+      <HrLandingHeader />
     <!-- Левая часть: Контент -->
     <main class="vacancy-page__main">
       <UiKitVacancyCard />
@@ -18,8 +19,7 @@
 .vacancy-page {
   display: flex;
   gap: 48px;
-  padding: 140px var(--grid-margin) 0;
-  max-width: 1440px;
+  max-width: calc(1440px - 2 * var(--space-xl));
   margin: 0 auto;
 }
 
@@ -36,7 +36,7 @@
 @media (max-width: 1024px) {
   .vacancy-page {
     flex-direction: column;
-    padding: 32px var(--grid-margin);
+    /* padding: 32px var(--grid-margin); */
     gap: 32px;
   }
 
