@@ -57,7 +57,12 @@
       <div v-if="menuOpen" class="menu" role="dialog" aria-modal="true">
         <div class="menu__inner">
           <nav class="menu__nav">
-            <NuxtLink to="/hr" class="menu__item" :class="{ 'menu__item--active': isActivePath('/hr') }" @click="close">
+            <NuxtLink
+              to="/hr"
+              class="menu__item"
+              :class="{ 'menu__item--active': isActivePath('/hr') }"
+              @click="close"
+            >
               Главная
             </NuxtLink>
 
@@ -77,13 +82,29 @@
                 </svg>
               </button>
               <div v-show="openSection === 'about'" class="menu__sublist">
-                <a href="/hr#about" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#about') }" @click="close"
+                <a
+                  href="/hr#about"
+                  class="menu__sublink"
+                  :class="{
+                    'menu__sublink--active': isActivePath('/hr#about'),
+                  }"
+                  @click="close"
                   >Наша компания</a
                 >
-                <a href="/hr#principles" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#principles') }" @click="close"
+                <a
+                  href="/hr#principles"
+                  class="menu__sublink"
+                  :class="{
+                    'menu__sublink--active': isActivePath('/hr#principles'),
+                  }"
+                  @click="close"
                   >Ценности</a
                 >
-                <a href="/hr#care" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#care') }" @click="close"
+                <a
+                  href="/hr#care"
+                  class="menu__sublink"
+                  :class="{ 'menu__sublink--active': isActivePath('/hr#care') }"
+                  @click="close"
                   >Работа и жизнь</a
                 >
               </div>
@@ -105,10 +126,20 @@
                 </svg>
               </button>
               <div v-show="openSection === 'career'" class="menu__sublist">
-                <NuxtLink to="/hr/vacancies" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr/vacancies') }" @click="close"
+                <NuxtLink
+                  to="/hr/vacancies"
+                  class="menu__sublink"
+                  :class="{
+                    'menu__sublink--active': isActivePath('/hr/vacancies'),
+                  }"
+                  @click="close"
                   >Вакансии</NuxtLink
                 >
-                <a href="/hr#form" class="menu__sublink" :class="{ 'menu__sublink--active': isActivePath('/hr#form') }" @click="close"
+                <a
+                  href="/hr#form"
+                  class="menu__sublink"
+                  :class="{ 'menu__sublink--active': isActivePath('/hr#form') }"
+                  @click="close"
                   >Отправить резюме</a
                 >
               </div>
@@ -156,9 +187,9 @@ const activeAnchor = ref<string | null>(null);
 let observer: IntersectionObserver | null = null;
 
 function isActivePath(path: string): boolean {
-  if (path.includes('#')) {
-    const [p, anchor] = path.split('#');
-    return route.path === p && route.hash === '#' + anchor;
+  if (path.includes("#")) {
+    const [p, anchor] = path.split("#");
+    return route.path === p && route.hash === "#" + anchor;
   }
   return route.path === path;
 }
@@ -226,17 +257,16 @@ const careerItems = [
 .header {
   position: fixed;
   top: var(--space-sm);
-  left: 0;
-  right: 0;
-  margin-inline: auto;
+  left: var(--space-xl);
+  right: var(--space-xl);
   max-width: calc(1440px - 2 * var(--space-xl));
-  margin: 0 var(--space-xl);
+  margin-inline: auto;
   z-index: 100;
   background: rgba(255, 255, 255, 0.1);
-
   border-radius: var(--radius-pill);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
+
 
 .header::before {
   content: "";

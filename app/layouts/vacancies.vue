@@ -36,8 +36,9 @@ const { total, directionsCount } = groupVacancies(mockVacancies, 3);
 
 <style scoped>
 .vacancies-wrapper {
-  max-width: calc(1440px - 2 * var(--space-xl));
-  margin: 0 var(--space-xl);
+  max-width: 1440px;
+  padding: var(--space-xl);
+  margin: 0 auto;
 }
 
 .vacancies-hero {

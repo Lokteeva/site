@@ -2,7 +2,7 @@
   <section id="form" class="apply mt-120">
     <div class="apply__inner">
       <UiKitLiquidGradient class="apply__bg" />
-      
+
       <!-- Декор: красная лента -->
       <img
         src="/image/bg/bg3.png"
@@ -353,12 +353,13 @@ async function onSubmit() {
 }
 
 /* ---------- Контент над декором ---------- */
+
 .apply__content {
   position: relative;
   z-index: 1;
   max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: var(--space-xl);
+  margin: 0 auto;
+  padding: var(--space-xl);
 }
 
 /* ---------- Метка «Отправить резюме» ---------- */
@@ -649,8 +650,8 @@ async function onSubmit() {
   }
 
   .apply__content {
-    max-width: 100%;
-    padding-inline: 0;
+    max-width: calc(1440px - 2 * var(--space-xl));
+    padding: var(--space-xl);
   }
 
   .apply__decor {

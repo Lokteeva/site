@@ -14,12 +14,12 @@
       />
 
       <div class="career__button mt-24">
-            <UiKitButton variant="outline" uppercase class="career__nav-all">
-              Карьера Centicore
-              <svg class="svg24" aria-hidden="true">
-                <use href="#icon-arrow-up" />
-              </svg>
-            </UiKitButton>
+        <UiKitButton variant="outline" uppercase class="career__nav-all">
+          Карьера Centicore
+          <svg class="svg24" aria-hidden="true">
+            <use href="#icon-arrow-up" />
+          </svg>
+        </UiKitButton>
       </div>
 
       <div
@@ -373,10 +373,6 @@ function nextPage() {
 .career__nav-arrow--disabled {
   opacity: 0.5;
   pointer-events: none;
-}
-
-.icon-arrow-left {
-  transform: rotate(180deg);
 }
 
 .career__main {

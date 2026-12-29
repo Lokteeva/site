@@ -173,6 +173,11 @@
       <UiKitTag variant="grey">Я тэг </UiKitTag>
       variant="grey"
     </div>
+
+    <div class="buttons-demo__item">
+      <UiKitTag variant="brand">Я тэг </UiKitTag>
+      variant="grey"
+    </div>
   </div>
 </template>
 

@@ -493,7 +493,7 @@ body {
 
 /* ---------- Обёртка секций лендинга ---------- */
 .landing-section__inner {
-  max-width: none;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 var(--space-xl);
 }
@@ -589,4 +589,8 @@ body {
 
 .fw600 {
   font-weight: 600;
+}
+
+.icon-arrow-left {
+  transform: rotate(180deg);
 }

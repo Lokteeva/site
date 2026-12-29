@@ -1,85 +1,91 @@
 <template>
   <section class="vacancy-benefits">
-    <h2 class="vacancy-benefits__title">Мы предлагаем больше, чем зарплату</h2>
+    <UiKitHrTitleBlock
+      v-reveal
+      class="fade-in"
+      top-text="Условия"
+      title="Мы предлагаем "
+      subtitle="больше, чем зарплату"
+    />
+
     <div class="vacancy-benefits__grid">
       <VacancyBenefitCard
-        icon="code"
-        title="ИТ-аккредитация"
-        text="Работа в аккредитованной ИТ-компании со всеми льготами."
-      />
-      <VacancyBenefitCard
-        icon="shield"
-        title="ДМС"
-        text="ДМС со стоматологией, спортивные программы и программа лояльности."
-      />
-      <VacancyBenefitCard
-        icon="clock"
-        title="Гибкий формат"
-        text="Удаленно, гибрид или офис и гибкий начало рабочего дня."
-      />
-      <VacancyBenefitCard
-        icon="star"
-        title="Best Benefits"
-        text="Корпоративная платформа со скидками, бонусами и предложениями от партнеров."
-      />
-      <VacancyBenefitCard
-        icon="people"
-        title="Реферальная программа"
-        text="Денежный бонус за рекомендацию друзей и знакомых на открытые вакансии."
-      />
-      <VacancyBenefitCard
-        icon="book"
-        title="Обучение английскому"
-        text="15% корп. скидка на занятия Skyeng."
-      />
-      <VacancyBenefitCard
-        icon="lightbulb"
-        title="Делиться экспертизой"
-        text="Митапы, конференции, техноблог и внутренние сообщества."
-      />
-      <VacancyBenefitCard
-        icon="chat"
-        title="Комьюнити"
-        text="Корпоративные мероприятия и полезные активности."
+        v-for="(item, i) in benefits"
+        :key="item.title"
+        :index="i + 1"
+        :title="item.title"
+        :text="item.text"
       />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-// Импортируем компонент карточки, если он вынесен отдельно, 
-// или можно оставить логику внутри этого файла, если не хочется множить файлы.
-// Для примера предполагаем, что он есть.
-import VacancyBenefitCard from './VacancyBenefitCard.vue';
+import VacancyBenefitCard from "./VacancyBenefitCard.vue";
+
+interface Benefit {
+  title: string;
+  text: string;
+}
+
+const benefits: Benefit[] = [
+  {
+    title: "ИТ-аккредитация",
+    text: "Работа в аккредитованной ИТ-компании со всеми льготами.",
+  },
+  {
+    title: "ДМС",
+    text: "ДМС со стоматологией, спортивные программы и программа лояльности.",
+  },
+  {
+    title: "Гибкий формат",
+    text: "Удаленно, гибрид или офис и гибкое начало рабочего дня.",
+  },
+  {
+    title: "Best Benefits",
+    text: "Корпоративная платформа со скидками, бонусами и предложениями от партнеров.",
+  },
+  {
+    title: "Реферальная программа",
+    text: "Денежный бонус за рекомендацию друзей и знакомых на открытые вакансии.",
+  },
+  {
+    title: "Обучение английскому",
+    text: "15% корп скидка на занятия Skyeng.",
+  },
+  {
+    title: "Делиться экспертизой",
+    text: "Митапы, конференции, техноблог и внутренние сообщества.",
+  },
+  {
+    title: "Комьюнити",
+    text: "Корпоративные мероприятия и полезные активности.",
+  },
+];
 </script>
 
 <style scoped>
 .vacancy-benefits {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--grid-margin);
   margin-top: 80px;
-  margin-bottom: 80px;
-}
-
-.vacancy-benefits__title {
-  font-family: var(--font-somic);
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--color-text-heading);
-  margin: 0 0 40px 0;
-  text-align: center;
 }
 
 .vacancy-benefits__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
+  margin-top: 48px;
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 1200px) {
   .vacancy-benefits__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .vacancy-benefits__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 </style>

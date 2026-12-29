@@ -1,60 +1,45 @@
 <template>
   <article class="benefit-card">
-    <div class="benefit-card__icon-wrapper">
-      <!-- Здесь можно подключить SVG спрайт или компонент иконки -->
-      <div class="benefit-card__icon-placeholder">
-        {{ icon }}
-      </div>
-    </div>
-    <h3 class="benefit-card__title">{{ title }}</h3>
-    <p class="benefit-card__text">{{ text }}</p>
+    <span class="benefit-card__num text-neo-14 text-brand" aria-hidden="true">
+      {{ formattedIndex }}
+    </span>
+
+    <h3 class="benefit-card__title text-somic-24">{{ title }}</h3>
+    <p class="benefit-card__text text-somic-16">{{ text }}</p>
   </article>
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  icon: string;
+const props = defineProps<{
+  index: number;
   title: string;
   text: string;
 }>();
+
+const formattedIndex = computed(() => String(props.index).padStart(2, "0"));
 </script>
 
 <style scoped>
 .benefit-card {
-  background: var(--color-bg-white);
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 16px;
   height: 100%;
+  padding: 24px;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
 }
 
-.benefit-card__icon-wrapper {
-  width: 48px;
-  height: 48px;
-  background: rgba(31, 80, 255, 0.1);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-bg-brand);
-  font-weight: 700;
+.benefit-card__num {
+  align-self: flex-start;
+  margin-bottom: auto;
 }
 
 .benefit-card__title {
-  font-family: var(--font-somic);
-  font-size: 18px;
-  font-weight: 700;
   color: var(--color-text-heading);
-  margin: 0;
+  margin: 0 0 8px;
 }
 
 .benefit-card__text {
-  font-family: var(--font-somic);
-  font-size: 14px;
-  line-height: 1.5;
   color: var(--color-text-body);
   margin: 0;
 }

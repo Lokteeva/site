@@ -178,11 +178,11 @@ onBeforeUnmount(() => {
 .header {
   position: fixed;
   top: var(--space-sm);
-  left: 0;
-  right: 0;
+  left: var(--space-xl);
+  right: var(--space-xl);
   margin-inline: auto;
   max-width: calc(1440px - 2 * var(--space-xl));
-  margin: 0 var(--space-xl);
+  margin: 0 auto;
   z-index: 100;
   background: rgba(255, 255, 255, 0.1);
 

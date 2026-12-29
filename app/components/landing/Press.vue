@@ -238,10 +238,6 @@ function nextPage() {
   pointer-events: none;
 }
 
-.icon-arrow-left {
-  transform: rotate(180deg);
-}
-
 /* Правая колонка: карточки в ряд, одинаковой высоты */
 .press__main {
   grid-column: 2 / -1;
