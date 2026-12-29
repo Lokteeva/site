@@ -7,7 +7,7 @@
       </h2>
     </div>
 
-    <UiKitVacancyCard
+    <UiKitVacanciesCard
       v-for="vacancy in group.items"
       :key="vacancy.id"
       v-bind="vacancy"
