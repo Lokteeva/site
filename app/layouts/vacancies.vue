@@ -17,14 +17,15 @@
     </section>
 
     <div class="vacancies-layout">
-      <UiKitVacanciesFilters />
+      <UiKitVacanciesFilters v-model="filterModel" @search="onSearch" />
       <main class="vacancies-layout__content">
         <NuxtPage />
       </main>
     </div>
+
     <HrLandingForm class="margin-top-56" />
   </div>
-  <HrLandingFooter class="mt-120 margin-top-56" />
+  <HrLandingFooter class="margin-top-56" />
 </template>
 
 <script setup lang="ts">
@@ -32,12 +33,17 @@ import { mockVacancies } from "~/pages/hr/vacancies/data";
 import { groupVacancies } from "~/utils/vacancies";
 
 const { total, directionsCount } = groupVacancies(mockVacancies, 3);
+
+const filterModel = ref<Record<string, string | null>>({});
+const onSearch = (value: string) => {
+  /* фильтрация списка */
+};
 </script>
 
 <style scoped>
 .vacancies-wrapper {
   max-width: 1440px;
-  padding: var(--space-xl);
+  padding: 0 var(--space-xl) ;
   margin: 0 auto;
 }
 
@@ -93,6 +99,21 @@ const { total, directionsCount } = groupVacancies(mockVacancies, 3);
 @media (max-width: 1024px) {
   .margin-top-56 {
     margin-top: 56px;
+  }
+
+  .vacancies-hero {
+    margin: 90px 0 0;
+  }
+
+  .vacancies-hero__smile {
+    width: 25%;
+  }
+}
+
+@media (max-width: 900px) {
+  .vacancies-layout {
+    flex-direction: column;
+    gap: 40px;
   }
 }
 </style>

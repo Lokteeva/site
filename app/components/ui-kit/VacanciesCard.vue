@@ -1,7 +1,7 @@
 <template>
   <NuxtLink :to="`/hr/vacancies/${id}`" class="vacancy">
     <div class="vacancy__body">
-      <h3 class="vacancy__title">{{ title }}</h3>
+      <span class="vacancy__title">{{ title }}</span>
       <ul class="vacancy__tags">
         <li v-for="tag in tags" :key="tag">{{ tag }}</li>
       </ul>
@@ -12,7 +12,6 @@
       </svg>
     </span>
   </NuxtLink>
-  
 </template>
 
 <script setup lang="ts">
@@ -31,6 +30,10 @@ defineProps<{
   gap: 16px;
   padding: var(--space-md) 0;
   border-bottom: 1px solid var(--color-border-default);
+}
+
+.vacancy__body {
+  min-width: 0;
 }
 
 .vacancy__title {
@@ -80,5 +83,17 @@ defineProps<{
 
 .vacancy:hover .vacancy__arrow {
   background: linear-gradient(180deg, #11192b 30%, #1f50fe 100%);
+}
+
+@media (max-width: 900px) {
+  .vacancy__title {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .vacancy__tags li {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
 }
 </style>

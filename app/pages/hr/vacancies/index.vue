@@ -1,25 +1,35 @@
 <template>
-  <section v-for="group in groups" :key="group.title" class="vacancies-group">
-    <div class="vacancies-group__header">
-      <h2 class="text-h3 text-heading">
-        {{ group.title }}
-        <sup class="text-neo-14 text-brand">{{ group.items.length }}</sup>
-      </h2>
-    </div>
+  <template v-for="(group, gi) in groups" :key="group.title">
+    <section class="vacancies-group">
+      <div class="vacancies-group__header">
+        <h2 class="text-h3 text-heading">
+          {{ group.title }}
+          <sup class="text-neo-14 text-brand">{{ group.items.length }}</sup>
+        </h2>
+      </div>
 
-    <UiKitVacanciesCard
-      v-for="vacancy in group.items"
-      :key="vacancy.id"
-      v-bind="vacancy"
-    />
+      <UiKitVacanciesCard
+        v-for="vacancy in group.items"
+        :key="vacancy.id"
+        v-bind="vacancy"
+      />
 
-    <UiKitButton variant="outline" size="sm" to="#form" class="mt-24">
-      Все вакансии направления · {{ group.total }}
-      <svg class="svg16" aria-hidden="true">
-        <use href="#icon-arrow-up" />
-      </svg>
-    </UiKitButton>
-  </section>
+      <UiKitButton
+        variant="outline"
+        size="sm"
+        to="#form"
+        class="vacancies-group__all-btn mt-24"
+      >
+        Все вакансии направления · {{ group.total }}
+        <svg class="svg16" aria-hidden="true">
+          <use href="#icon-arrow-up" />
+        </svg>
+      </UiKitButton>
+    </section>
+
+  <!-- тут промо после второй группы вакансий -->
+    <UiKitVacanciesPromo v-if="gi === 1" class="vacancies-groups__promo" />
+  </template>
 </template>
 
 <script setup lang="ts">
@@ -38,20 +48,30 @@ const { groups } = groupVacancies(mockVacancies, 3);
   margin-bottom: 64px;
 }
 
-.vacancies-group:last-child {
+.vacancies-group:last-of-type {
   margin-bottom: 0;
 }
 
 .vacancies-group__header {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
   margin-bottom: var(--space-md);
 }
 
-@media (max-width: 1024px) {
+.vacancies-groups__promo {
+  display: none;
+}
+
+@media (max-width: 900px) {
   .vacancies-group {
     margin-bottom: 48px;
+  }
+
+  .vacancies-groups__promo {
+    display: block;
+    margin: 48px 0;
+  }
+
+  .vacancies-group__all-btn {
+    width: 100%;
   }
 }
 </style>

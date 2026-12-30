@@ -595,3 +595,26 @@ body {
 .icon-arrow-left {
   transform: rotate(180deg);
 }
+
+/* адаптив */
+@media (max-width: 1024px) {
+  .text-h1 {
+    font-size: 44px;
+  }
+
+  .text-h3 {
+    font-size: 24px;
+  }
+
+  .text-h4 {
+    font-size: 16px;
+  }
+
+  .text-body {
+    font-size: 16px;
+  }
+
+  .mt-120 {
+    margin-top: 56px;
+  }
+}

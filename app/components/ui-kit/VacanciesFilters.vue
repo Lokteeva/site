@@ -12,38 +12,27 @@
         />
       </label>
 
-      <UiKitSelect
-        v-for="filter in filters"
-        :key="filter.key"
-        :model-value="model[filter.key]"
-        :placeholder="filter.label"
-        :options="filter.options"
-        @update:model-value="setFilter(filter.key, $event)"
-      />
+      <div class="filters__selects">
+        <UiKitSelect
+          v-for="filter in filters"
+          :key="filter.key"
+          :model-value="model[filter.key]"
+          :placeholder="filter.label"
+          :options="filter.options"
+          @update:model-value="setFilter(filter.key, $event)"
+        />
+      </div>
 
       <UiKitButton
         variant="outline"
+        class="filters__reset-btn"
         :disabled="!hasActiveFilters"
         @click="reset"
       >
         Сбросить все фильтры
       </UiKitButton>
 
-      <div class="filters__promo">
-        <img
-          class="filters__promo-image"
-          src="/image/hr/25.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <h3 class="filters__promo-title">
-          Не нашли<br />подходящую<br />вакансию?
-        </h3>
-        <p class="filters__promo-text">
-          Отправьте резюме — мы предложим роль под ваш опыт.
-        </p>
-        <UiKitButton variant="hero" size="sm" to="#form">Отправить резюме</UiKitButton>
-      </div>
+      <UiKitVacanciesPromo class="filters__promo" />
     </div>
   </aside>
 </template>
@@ -144,6 +133,7 @@ function reset() {
 
 .filters__sticky {
   position: sticky;
+  top: 96px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -157,6 +147,11 @@ function reset() {
   height: 44px;
   border-radius: var(--radius-pill);
   background: var(--color-bg-white);
+}
+
+.filters__search svg {
+  flex-shrink: 0;
+  color: var(--color-grey-light);
 }
 
 .filters__search input {
@@ -173,65 +168,37 @@ function reset() {
   color: var(--color-grey-light);
 }
 
-.filters__reset {
-  height: 44px;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-white);
-  font-family: var(--font-somic);
-  font-size: 14px;
-  color: var(--color-text-heading);
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.filters__reset:hover:not(:disabled) {
-  background: var(--color-bg-neutral-soft);
-}
-
-.filters__reset:disabled {
-  opacity: 0.5;
-  cursor: default;
+.filters__selects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .filters__promo {
   margin-top: 12px;
-  position: relative;
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(
-      90% 80% at 80% 20%,
-      rgba(37, 80, 254, 0.9),
-      transparent 65%
-    ),
-    #11192b;
-  color: var(--color-bg-white);
-  overflow: hidden;
 }
 
-.filters__promo-image {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  pointer-events: none;
-}
+@media (max-width: 900px) {
+  .filters {
+    width: 100%;
+  }
 
-.filters__promo-title {
-  font-family: var(--font-somic);
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.2;
-}
+  .filters__sticky {
+    position: static;
+  }
 
-.filters__promo-text {
-  margin: 14px 0;
-  font-family: var(--font-somic);
-  font-size: 14px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.75);
+  .filters__selects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .filters__reset-btn {
+    width: 100%;
+  }
+
+  .filters__promo {
+    display: none;
+  }
 }
 </style>
