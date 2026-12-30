@@ -137,12 +137,12 @@ onBeforeUnmount(() => {
 }
 
 .dropdown__trigger:hover {
-  background: var(--color-bg-brand-soft, #1f50fe1a);
+  background: var(--color-bg-brand-active, #1f50fe1a);
 }
 
 .dropdown--open .dropdown__trigger,
 .dropdown__trigger:hover {
-  background: var(--color-bg-brand-soft, #1f50fe1a);
+  background: var(--color-bg-brand-active, #1f50fe1a);
   color: var(--color-bg-brand);
 }
 
@@ -222,19 +222,6 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
 }
 
-.dropdown__item--active {
-  color: var(--color-bg-brand);
-  background: var(--color-bg-white);
-}
-
-.dropdown__item--active .dropdown__icon {
-  color: var(--color-bg-brand);
-}
-
-.dropdown__item.router-link-exact-active {
-  color: var(--color-bg-brand);
-  background: var(--color-bg-white);
-}
 
 /* Анимация */
 .dropdown-enter-active,

@@ -127,7 +127,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--primary:hover {
-  filter: brightness(0.8);
+  background: linear-gradient(180deg, #11192b 30%, #1f50fe 100%);
 }
 
 /* === Outline: подсветка снизу === */
@@ -152,7 +152,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--ghost:hover {
-  background: var(--color-bg-neutral-soft);
+  background: var(--color-bg-brand-active);
 }
 
 /* === Dark (тёмный фон, белый текст) === */
@@ -227,7 +227,7 @@ const buttonClass = computed(() =>
 /* icon — не меняем */
 .btn--icon:hover {
   border-color: var(--color-text-heading);
-  background: var(--color-bg-white);
+  background: var(--color-bg-brand-active);
 }
 
 /* icon-outline — подсветка снизу, как у outline */
@@ -254,7 +254,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--icon-white:hover {
-  transform: translateY(-2px);
+  background: var(--color-bg-brand-active);
 }
 
 .btn--icon-white svg {
@@ -268,7 +268,7 @@ const buttonClass = computed(() =>
 }
 
 .btn--icon-dark:hover {
-  background: var(--color-bg-white);
+  background: var(--color-bg-brand-active);
   color: var(--color-text-heading);
 }
 

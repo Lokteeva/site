@@ -7,8 +7,8 @@
       </ul>
     </div>
     <span class="vacancy__arrow">
-      <svg class="svg16" aria-hidden="true">
-        <use href="#icon-arrow-right" />
+      <svg class="svg16" aria-hidden="true" style="transform: rotate(-90deg)">
+        <use href="#icon-arrow-down"/>
       </svg>
     </span>
   </NuxtLink>

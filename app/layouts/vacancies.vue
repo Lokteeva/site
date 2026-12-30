@@ -22,9 +22,9 @@
         <NuxtPage />
       </main>
     </div>
-    <HrLandingForm />
+    <HrLandingForm class="margin-top-56" />
   </div>
-  <HrLandingFooter class="vacancies-footer" />
+  <HrLandingFooter class="mt-120 margin-top-56" />
 </template>
 
 <script setup lang="ts">
@@ -90,7 +90,9 @@ const { total, directionsCount } = groupVacancies(mockVacancies, 3);
   min-width: 0;
 }
 
-.vacancies-footer {
-  margin-top: var(--space-x);
+@media (max-width: 1024px) {
+  .margin-top-56 {
+    margin-top: 56px;
+  }
 }
 </style>

@@ -7,7 +7,12 @@
       aria-haspopup="listbox"
       @click="toggle"
     >
-      <span :class="['select__label', { 'select__label--placeholder': !selectedLabel }]">
+      <span
+        :class="[
+          'select__label',
+          { 'select__label--placeholder': !selectedLabel },
+        ]"
+      >
         {{ selectedLabel ?? placeholder }}
       </span>
       <svg class="svg16 select__chevron" aria-hidden="true">
@@ -63,7 +68,11 @@ function select(value: string) {
 }
 
 function onClickOutside(event: MouseEvent) {
-  if (isOpen.value && root.value && !root.value.contains(event.target as Node)) {
+  if (
+    isOpen.value &&
+    root.value &&
+    !root.value.contains(event.target as Node)
+  ) {
     isOpen.value = false;
   }
 }
@@ -103,7 +112,9 @@ onBeforeUnmount(() => {
   font-size: 14px;
   color: var(--color-text-heading);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 
 .select__trigger:hover {
@@ -171,7 +182,9 @@ onBeforeUnmount(() => {
 
 .select-fade-enter-active,
 .select-fade-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .select-fade-enter-from,

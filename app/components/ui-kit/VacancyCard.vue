@@ -140,8 +140,19 @@ const handleApply = () => {
 }
 
 /* ---------- Адаптив ---------- */
-@media (min-width: 1024px) {
+@media (max-width: 1024px) {
+  .vacancy-card__project-desc {
+    margin: 0 0 32px 0;
+  }
 
+  .vacancy-card__content {
+    gap: 32px;
+    margin-bottom: 0;
+  }
+
+  .vacancy-card__actions {
+    margin-top: 32px;
+  }
 }
 
 @media (max-width: 768px) {

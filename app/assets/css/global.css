@@ -21,6 +21,7 @@
 
   /* не по макету. проверить! */
   --color-bg-brand-dark: #0a2fb8; /* тёмно-синий для градиентов */
+  --color-bg-brand-active: #dbe6ff;
   --color-border-on-dark: rgba(0, 0, 0, 0.4);
 
   --color-344F85: #344f85;

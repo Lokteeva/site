@@ -76,9 +76,15 @@ const benefits: Benefit[] = [
   margin-top: 48px;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
+  .vacancy-benefits {
+    margin-top: 64px;
+  }
+
   .vacancy-benefits__grid {
     grid-template-columns: repeat(2, 1fr);
+    margin-top: 24px;
+    gap: 12px;
   }
 }
 

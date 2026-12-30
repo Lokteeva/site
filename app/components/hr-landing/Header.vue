@@ -305,7 +305,7 @@ const careerItems = [
 }
 
 .header__nav > *:hover {
-  background: var(--color-bg-brand-soft, rgba(37, 84, 239, 0.08));
+  background: var(--color-bg-brand-active);
   color: var(--color-bg-brand);
   cursor: pointer;
 }
@@ -318,6 +318,7 @@ const careerItems = [
 
 .header__nav-link:hover {
   color: var(--color-bg-brand);
+  background: var(--color-bg-brand-active);
 }
 
 .header__nav-link.router-link-exact-active {

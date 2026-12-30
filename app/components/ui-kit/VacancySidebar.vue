@@ -11,8 +11,12 @@
         >
           <NuxtLink :to="vac.link" class="vacancy-sidebar__link">
             {{ vac.title }}
-            <svg class="vacancy-sidebar__arrow svg16" aria-hidden="true">
-              <use href="#icon-arrow-right" />
+            <svg
+              class="vacancy-sidebar__arrow svg16"
+              aria-hidden="true"
+              style="transform: rotate(-90deg)"
+            >
+              <use href="#icon-arrow-down" />
             </svg>
           </NuxtLink>
         </li>
@@ -203,6 +207,10 @@ const openTelegram = () => {
 @media (max-width: 1024px) {
   .vacancy-sidebar {
     width: 100%;
+  }
+  
+  .vacancy-sidebar__recruiter {
+    order: -1;
   }
 }
 </style>

@@ -38,8 +38,8 @@
 
     <UiKitVacancyBenefits />
   </div>
-  <HrLandingForm />
-  <HrLandingFooter class="mt-120" />
+  <HrLandingForm class="margin-top"/>
+  <HrLandingFooter class="mt-120 margin-top-56" />
 </template>
 
 <script setup lang="ts">
@@ -70,7 +70,7 @@ const handleShare = async () => {
 }
 
 .vacancy-page__hero {
-  margin-bottom: 64px;
+  margin-bottom: 120px;
 }
 
 .vacancy-page__title {
@@ -110,21 +110,35 @@ const handleShare = async () => {
 
 @media (max-width: 1024px) {
   .vacancy-page {
-    margin: 100px var(--space-xl) 0;
+    padding: 96px var(--space-xl) 0;
+  }
+
+  .vacancy-page__title {
+  margin: 20px 0;
+  max-width: 640px;
+}
+
+  .vacancy-page__hero {
+    margin-bottom: 40px;
   }
 
   .vacancy-page__layout {
     flex-direction: column;
-    gap: 32px;
+    gap: 48px;
   }
 
   .vacancy-page__sidebar {
     width: 100%;
+    gap: 12px;
   }
 
   .vacancy-page__row {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .margin-top-56 {
+    margin-top: 56px;
   }
 }
 </style>
